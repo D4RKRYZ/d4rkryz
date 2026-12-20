@@ -1,7 +1,7 @@
 /**
- * D4RKRYZ — Real-Time WebGL Crimson-Obsidian Silk & Grain Atmosphere Engine
- * Renders velvety domain-warped crimson ink folds, fine 35mm grain, diagonal
- * chiaroscuro slashes, and subtle interactive pointer ripples with Canvas2D fallback.
+ * D4RKRYZ — Real-Time WebGL Crimson-Obsidian Silk, Interactive Shockwaves & Eclipse Shader
+ * Renders velvety domain-warped crimson ink folds, fine 35mm grain, cursor-reactive
+ * glowing caustics, click-triggered expanding crimson shockwaves, and subtle orbital eclipse.
  */
 
 const VERT_SRC = `
@@ -19,11 +19,14 @@ precision highp float;
 #else
 precision mediump float;
 #endif
+
 varying vec2 vUv;
 uniform float uTime;
 uniform vec2 uRes;
 uniform vec2 uMouse;
 uniform float uScroll;
+uniform vec2 uClickPos;
+uniform float uClickAge;
 
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -48,7 +51,7 @@ float fbm(vec2 p) {
   mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
   for (int i = 0; i < 5; i++) {
     v += amp * noise(p);
-    p = rot * p * 2.02 + vec2(1.7, 9.2);
+    p = rot * p * 2.03 + vec2(1.7, 9.2);
     amp *= 0.5;
   }
   return v;
@@ -59,56 +62,71 @@ void main() {
   float aspect = uRes.x / max(uRes.y, 1.0);
   vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
 
-  float t = uTime * 0.14;
-  vec2 mouseOff = (uMouse - 0.5) * vec2(aspect, 1.0) * 0.28;
+  float t = uTime * 0.16;
+  vec2 mouseP = (uMouse - 0.5) * vec2(aspect, 1.0);
 
-  // Domain-warped organic silk turbulence
+  // Interactive expanding crimson ink ripple on click
+  vec2 clickP = (uClickPos - 0.5) * vec2(aspect, 1.0);
+  float clickDist = length(p - clickP);
+  float waveRadius = uClickAge * 0.95;
+  float ripple = exp(-abs(clickDist - waveRadius) * 18.0) * exp(-uClickAge * 2.2) * step(0.001, uClickAge);
+  vec2 rippleWarp = normalize(p - clickP + vec2(0.0001)) * ripple * 0.08;
+
+  // Domain-warped organic lacquer silk turbulence
   vec2 q = vec2(
-    fbm(p * 1.45 + vec2(0.0, t * 0.8) - mouseOff * 0.35),
-    fbm(p * 1.45 + vec2(5.2, 1.3 - t * 0.6))
+    fbm(p * 1.45 + rippleWarp + vec2(0.0, t * 0.85) - mouseP * 0.24),
+    fbm(p * 1.45 + rippleWarp + vec2(5.2, 1.3 - t * 0.62))
   );
   vec2 r = vec2(
-    fbm(p * 1.85 + 2.6 * q + vec2(1.7, 9.2) + t * 0.45),
-    fbm(p * 1.85 + 2.6 * q + vec2(8.3, 2.8) - t * 0.35)
+    fbm(p * 1.9 + 2.7 * q + vec2(1.7, 9.2) + t * 0.48),
+    fbm(p * 1.9 + 2.7 * q + vec2(8.3, 2.8) - t * 0.36)
   );
-  float f = fbm(p * 1.3 + 2.1 * r);
+  float f = fbm(p * 1.32 + 2.15 * r);
 
-  // Diagonal dramatic editorial crimson light slash (inspired by lacquer & ink)
-  float diag = smoothstep(-0.75, 0.65, uv.x * 0.92 + uv.y * 0.45 - 0.32 + (f - 0.5) * 0.42);
-  float slash = smoothstep(0.04, -0.02, abs((uv.y - 0.22) - (uv.x - 0.38) * 0.42 + (q.x - 0.5) * 0.14));
+  // Diagonal chiaroscuro crimson light slash & specular caustic ridge
+  float diag = smoothstep(-0.72, 0.62, uv.x * 0.94 + uv.y * 0.44 - 0.30 + (f - 0.5) * 0.44);
+  float slash = smoothstep(0.055, -0.015, abs((uv.y - 0.24) - (uv.x - 0.36) * 0.42 + (q.x - 0.5) * 0.15));
+  float caustic = pow(smoothstep(0.54, 0.88, f), 2.2);
+
+  // Subtle geometric crimson eclipse ring drifting near center-right
+  vec2 eclipseCenter = vec2(0.06 * aspect, 0.02) + mouseP * 0.09;
+  float ecDist = length(p - eclipseCenter);
+  float ecRing = exp(-abs(ecDist - 0.34) * 58.0) * (0.45 + 0.55 * smoothstep(-0.2, 0.35, p.x - eclipseCenter.x));
 
   // Mouse-reactive ember aura
-  float distMouse = length(p - (uMouse - 0.5) * vec2(aspect, 1.0));
-  float mouseGlow = exp(-distMouse * 2.6) * 0.28;
+  float distMouse = length(p - mouseP);
+  float mouseGlow = exp(-distMouse * 2.5) * 0.32;
 
-  // Palette blending: obsidian void -> deep lacquer -> radiant crimson -> hot ember ridge
-  vec3 voidCol = vec3(0.024, 0.014, 0.016);
-  vec3 lacquer = vec3(0.26, 0.018, 0.024);
+  // Palette: obsidian void -> deep lacquer -> radiant vermilion -> hot ember highlight
+  vec3 voidCol = vec3(0.022, 0.012, 0.015);
+  vec3 lacquer = vec3(0.29, 0.018, 0.025);
   vec3 crimson = vec3(0.843, 0.078, 0.102);
-  vec3 ember = vec3(0.98, 0.18, 0.12);
+  vec3 ember = vec3(1.0, 0.24, 0.14);
 
-  vec3 col = mix(voidCol, lacquer, smoothstep(0.18, 0.68, f));
-  col = mix(col, crimson, diag * smoothstep(0.28, 0.86, f + 0.16));
-  col += ember * slash * 0.16 * smoothstep(0.3, 0.8, f);
+  vec3 col = mix(voidCol, lacquer, smoothstep(0.16, 0.66, f));
+  col = mix(col, crimson, diag * smoothstep(0.26, 0.85, f + 0.18));
+  col += ember * slash * 0.20 * smoothstep(0.28, 0.82, f);
+  col += vec3(1.0, 0.45, 0.30) * caustic * diag * 0.18;
+  col += ember * ripple * 0.85;
+  col += vec3(0.96, 0.22, 0.18) * ecRing * 0.38;
   col += crimson * mouseGlow;
 
-  // Deep shadow vignette on left for high-contrast editorial thesis legibility
-  float leftShadow = smoothstep(0.55, -0.15, uv.x) * 0.62;
-  float vignette = smoothstep(1.25, 0.28, length(p * vec2(0.85, 1.05)));
-  col *= (1.0 - leftShadow) * (0.45 + 0.55 * vignette);
+  // Deep shadow vignette on left for razor-sharp editorial thesis legibility
+  float leftShadow = smoothstep(0.56, -0.16, uv.x) * 0.62;
+  float vignette = smoothstep(1.28, 0.26, length(p * vec2(0.84, 1.04)));
+  col *= (1.0 - leftShadow) * (0.46 + 0.54 * vignette);
 
-  // Fine drifting specular ash particles
-  vec2 starUv = uv * vec2(aspect * 110.0, 110.0) + vec2(uTime * 1.4, -uTime * 2.1);
-  float speck = step(0.9965, hash(floor(starUv)));
-  float twinkle = 0.45 + 0.55 * sin(uTime * 2.4 + hash(floor(starUv) + 3.1) * 6.28);
-  col += vec3(0.95, 0.90, 0.86) * speck * twinkle * 0.34;
+  // Fine drifting specular ash dust particles
+  vec2 starUv = uv * vec2(aspect * 115.0, 115.0) + vec2(uTime * 1.5, -uTime * 2.3);
+  float speck = step(0.996, hash(floor(starUv)));
+  float twinkle = 0.4 + 0.6 * sin(uTime * 2.6 + hash(floor(starUv) + 3.1) * 6.28);
+  col += vec3(0.97, 0.92, 0.88) * speck * twinkle * 0.38;
 
   // Tactile 35mm editorial grain (safe across mediump and highp mobile GPUs)
-  float grain = (hash(fract(uv * 320.0) * 128.0 + fract(uTime) * 37.0) - 0.5) * 0.065;
+  float grain = (hash(fract(uv * 320.0) * 128.0 + fract(uTime) * 37.0) - 0.5) * 0.062;
   col += grain;
 
-  // Gentle fade-out as hero scrolls away
-  col *= (1.0 - uScroll * 0.25);
+  col *= (1.0 - uScroll * 0.28);
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }
@@ -123,11 +141,12 @@ export function initHeroShader(canvas) {
   let rafId = 0;
   let scrollProgress = 0;
 
-  const targetMouse = { x: 0.62, y: 0.52 };
-  const smoothMouse = { x: 0.62, y: 0.52 };
+  const targetMouse = { x: 0.64, y: 0.5 };
+  const smoothMouse = { x: 0.64, y: 0.5 };
+  const clickPos = { x: 0.5, y: 0.5 };
+  let clickStart = -100;
 
   const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' });
-
   if (!gl) {
     return initHeroFallback2D(canvas);
   }
@@ -145,17 +164,13 @@ export function initHeroShader(canvas) {
 
   const vs = compile(gl.VERTEX_SHADER, VERT_SRC);
   const fs = compile(gl.FRAGMENT_SHADER, FRAG_SRC);
-  if (!vs || !fs) {
-    return initHeroFallback2D(canvas);
-  }
+  if (!vs || !fs) return initHeroFallback2D(canvas);
 
   const prog = gl.createProgram();
   gl.attachShader(prog, vs);
   gl.attachShader(prog, fs);
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    return initHeroFallback2D(canvas);
-  }
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return initHeroFallback2D(canvas);
 
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -170,6 +185,8 @@ export function initHeroShader(canvas) {
   const uRes = gl.getUniformLocation(prog, 'uRes');
   const uMouse = gl.getUniformLocation(prog, 'uMouse');
   const uScroll = gl.getUniformLocation(prog, 'uScroll');
+  const uClickPos = gl.getUniformLocation(prog, 'uClickPos');
+  const uClickAge = gl.getUniformLocation(prog, 'uClickAge');
 
   gl.useProgram(prog);
   gl.enableVertexAttribArray(aPos);
@@ -198,10 +215,13 @@ export function initHeroShader(canvas) {
     smoothMouse.y += (targetMouse.y - smoothMouse.y) * ease;
 
     const elapsed = (now - startTime) * 0.001;
+    const age = reducedMotion ? 0 : Math.max(0, elapsed - clickStart);
     gl.uniform1f(uTime, reducedMotion ? 12.4 : elapsed);
     gl.uniform2f(uRes, canvas.width, canvas.height);
     gl.uniform2f(uMouse, smoothMouse.x, 1.0 - smoothMouse.y);
     gl.uniform1f(uScroll, scrollProgress);
+    gl.uniform2f(uClickPos, clickPos.x, 1.0 - clickPos.y);
+    gl.uniform1f(uClickAge, age < 4.0 ? age : 0.0);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
     if (!reducedMotion && visible && !document.hidden) {
@@ -226,6 +246,19 @@ export function initHeroShader(canvas) {
       if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
       targetMouse.x = e.clientX / Math.max(1, window.innerWidth);
       targetMouse.y = e.clientY / Math.max(1, window.innerHeight);
+    },
+    { passive: true, signal: ac.signal }
+  );
+
+  // Trigger interactive liquid crimson shockwave when clicking anywhere in the hero
+  canvas.parentElement?.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (reducedMotion) return;
+      const rect = canvas.getBoundingClientRect();
+      clickPos.x = (e.clientX - rect.left) / Math.max(1, rect.width);
+      clickPos.y = (e.clientY - rect.top) / Math.max(1, rect.height);
+      clickStart = (performance.now() - startTime) * 0.001;
     },
     { passive: true, signal: ac.signal }
   );

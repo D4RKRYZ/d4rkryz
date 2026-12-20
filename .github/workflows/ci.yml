@@ -20,6 +20,7 @@ jobs:
           node --check src/js/studio-data.js
           node --check src/js/audio-synth.js
           node --check src/js/webgl-hero.js
+          node --check src/js/ember-burn.js
           node --check src/js/flow-vortex.js
           node --check src/js/app.js
           node --check worker/index.js
@@ -28,9 +29,11 @@ jobs:
           test -f index.html
           test -f favicon.svg
           test -f wrangler.jsonc
+          test -f src/styles/upgrades.css
           test -f assets/images/editorial-monolith.jpg
           test -f assets/images/editorial-halftone.jpg
           test -f assets/images/flow-raven.jpg
           test -f assets/images/work-kuro.jpg
           test -f assets/images/work-velox.jpg
           test -f assets/images/work-aether.jpg
+          test -f assets/images/work-nocturne.jpg

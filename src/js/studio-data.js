@@ -1,13 +1,14 @@
 /**
- * D4RKRYZ — Structured Studio Data
- * Case studies, craft approach pillars, 4-beat flow stages, and studio editions.
+ * D4RKRYZ — Structured Studio Data v2
+ * 4 Flagship Case Studies, Architectural Approach Blueprints, Studio Tiers (USD/GBP/EUR),
+ * 4-Beat Flow Choreography, and Studio Specs.
  */
 
 export const CASE_STUDIES = [
   {
     id: 'kuro-atelier',
     index: '01',
-    total: '03',
+    total: '04',
     category: 'FLAGSHIP E-COMMERCE / CONVERSION ARCHITECTURE',
     title: 'Atmosphere and conversion, unified in one unbroken flow.',
     subtitle: 'KURO ATELIER — Kyoto & London Spatial Fragrance House',
@@ -19,7 +20,7 @@ export const CASE_STUDIES = [
     year: '2026',
     role: 'Art Direction · UX Architecture · Custom Motion · Edge Commerce',
     stack: ['Editorial Grid', 'WebGL Shaders', 'Zero-Layout-Shift Checkout', 'Cloudflare Edge'],
-    scopePreset: 'Flagship Experience',
+    scopePreset: 'MONOLITH · Flagship Site',
     sections: [
       {
         heading: '01 · THE CHALLENGE',
@@ -38,7 +39,7 @@ export const CASE_STUDIES = [
   {
     id: 'velox-automotive',
     index: '02',
-    total: '03',
+    total: '04',
     category: 'BRAND IDENTITY / KINETIC LAUNCH EXPERIENCE',
     title: 'Precision carbon geometry revealed through razor crimson light.',
     subtitle: 'VELOX — Bespoke Electric Hypercar Concept Studio',
@@ -50,7 +51,7 @@ export const CASE_STUDIES = [
     year: '2026',
     role: 'Brand System · Creative Direction · 3D Wireframe WebGL · Launch Site',
     stack: ['Custom GLSL', '3D Wireframe Projection', 'Interactive Telemetry', 'Global CDN'],
-    scopePreset: 'Custom WebGL / Brand',
+    scopePreset: 'BESPOKE · Custom WebGL & Brand',
     sections: [
       {
         heading: '01 · THE CHALLENGE',
@@ -69,7 +70,7 @@ export const CASE_STUDIES = [
   {
     id: 'aether-acoustics',
     index: '03',
-    total: '03',
+    total: '04',
     category: 'PRODUCT SHOWCASE / INTERACTIVE SPATIAL WEB',
     title: 'An interface engineered with the tactile restraint of hardware.',
     subtitle: 'AETHER ACOUSTICS — Sculptural Synthesizer & Sound Instruments',
@@ -81,7 +82,7 @@ export const CASE_STUDIES = [
     year: '2026',
     role: 'Interactive Design · Generative Web Audio · Front-End Engineering',
     stack: ['Web Audio API', 'Kinetic Typography', 'Bespoke UI System', 'Static Edge'],
-    scopePreset: 'Flagship Experience',
+    scopePreset: 'MONOLITH · Flagship Site',
     sections: [
       {
         heading: '01 · THE CHALLENGE',
@@ -96,6 +97,37 @@ export const CASE_STUDIES = [
         body: 'Unified brand storytelling, technical acoustics specs, and direct pre-order flow inside a lightweight, accessible, portable codebase built to endure.'
       }
     ]
+  },
+  {
+    id: 'nocturne-archive',
+    index: '04',
+    total: '04',
+    category: 'ARCHITECTURAL JOURNAL / EDITORIAL PLATFORM',
+    title: 'Brutalist concrete, quiet negative space, and surgical typography.',
+    subtitle: 'NOCTURNE ARCHIVE — Spatial Design Monograph & Exhibition Portal',
+    summary:
+      'A serene museum-grade digital archive structured around Swiss architectural grids, dual-polarity reading modes, and razor-fast exhibition catalog exploration.',
+    image: './assets/images/work-nocturne.jpg',
+    secondaryImage: './assets/images/editorial-monolith.jpg',
+    tertiaryImage: './assets/images/work-velox.jpg',
+    year: '2026',
+    role: 'Editorial System · Typography · Interactive Archive · Edge Hosting',
+    stack: ['Swiss Grid', 'Kinetic Reading Mode', 'Instant Search', 'Zero-Cookie Analytics'],
+    scopePreset: 'MONOLITH · Flagship Site',
+    sections: [
+      {
+        heading: '01 · THE CHALLENGE',
+        body: 'Cultural publications struggle to translate physical monograph gravitas to the web without crushing mobile load times or drowning photography in cluttered chrome.'
+      },
+      {
+        heading: '02 · VISUAL & MOTION CRAFT',
+        body: 'We stripped the interface down to hairline registration marks, monumental serif spreads, crimson exhibition indices, and smooth GPU-composited gallery transitions.'
+      },
+      {
+        heading: '03 · ARCHITECTURAL OUTCOME',
+        body: 'Built an ultra-fast static archival platform engineered to hold hundreds of visual essays while keeping every page crisp, accessible, and instantaneously scannable.'
+      }
+    ]
   }
 ];
 
@@ -107,7 +139,16 @@ export const APPROACH_PILLARS = [
     headline: 'Clarity before aesthetics.',
     lead: 'Every unforgettable website begins by stripping away noise until only the brand truth remains.',
     body: 'Before opening a canvas, we map your audience psychology, conversion hierarchy, and visual territory. We align stakeholders around one sharp creative thesis so every headline, layout transition, and interactive beat serves a measurable business goal.',
-    deliverables: ['Positioning & Visual Territory', 'Information Architecture', 'Conversion Journey Mapping', 'Editorial Copy Direction']
+    deliverables: ['Positioning & Visual Territory', 'Information Architecture', 'Conversion Journey Mapping', 'Editorial Copy Direction'],
+    blueprintSvg: `
+      <svg class="blueprint-svg" viewBox="0 0 320 96" fill="none" aria-hidden="true">
+        <line class="bp-line" x1="16" y1="48" x2="304" y2="48" stroke="rgba(14,13,12,0.22)" stroke-width="1"/>
+        <circle class="bp-draw" cx="72" cy="48" r="28" stroke="#0e0d0c" stroke-width="1.2"/>
+        <circle class="bp-draw" cx="160" cy="48" r="36" stroke="#d7141a" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <rect class="bp-draw" x="224" y="22" width="52" height="52" stroke="#0e0d0c" stroke-width="1.2"/>
+        <circle cx="160" cy="48" r="4" fill="#d7141a"/>
+      </svg>
+    `
   },
   {
     id: 'design',
@@ -116,7 +157,15 @@ export const APPROACH_PILLARS = [
     headline: 'Bespoke typography, polarity, and rhythm.',
     lead: 'We design directly for live viewports—never lifeless slide decks that collapse in the browser.',
     body: 'Contrast creates memory. We choreograph dramatic shifts between luminous gallery space and deep obsidian focus, paired with expressive display typography, surgical micro-interactions, and purposeful negative space that makes your brand impossible to confuse with a template.',
-    deliverables: ['Custom Design System & Tokens', 'Expressive Type Choreography', 'Interactive Motion Prototypes', 'Responsive Mobile Precision']
+    deliverables: ['Custom Design System & Tokens', 'Expressive Type Choreography', 'Interactive Motion Prototypes', 'Responsive Mobile Precision'],
+    blueprintSvg: `
+      <svg class="blueprint-svg" viewBox="0 0 320 96" fill="none" aria-hidden="true">
+        <path class="bp-draw" d="M20 74 C80 74 96 20 160 20 C224 20 240 74 300 74" stroke="#d7141a" stroke-width="1.6"/>
+        <path class="bp-draw" d="M20 22 L300 74 M20 74 L300 22" stroke="rgba(14,13,12,0.18)" stroke-width="1"/>
+        <rect class="bp-draw" x="136" y="30" width="48" height="36" stroke="#0e0d0c" stroke-width="1.2"/>
+        <circle cx="160" cy="20" r="4" fill="#d7141a"/>
+      </svg>
+    `
   },
   {
     id: 'engineering',
@@ -125,7 +174,70 @@ export const APPROACH_PILLARS = [
     headline: 'Cinema-grade animation at sub-second speed.',
     lead: 'True craft means GPU-accelerated beauty that respects battery, accessibility, and search engines.',
     body: 'We hand-author lightweight WebGL2 shaders, semantic HTML, full keyboard and reduced-motion accessibility, technical SEO schemas, and global Cloudflare edge delivery—giving you 100% ownership of a clean repository with zero bloated CMS tax.',
-    deliverables: ['Custom GLSL & 60fps Motion', 'Core Web Vitals Engineering', 'WCAG AA & Reduced-Motion Parity', 'Cloudflare Global Edge Deploy']
+    deliverables: ['Custom GLSL & 60fps Motion', 'Core Web Vitals Engineering', 'WCAG AA & Reduced-Motion Parity', 'Cloudflare Global Edge Deploy'],
+    blueprintSvg: `
+      <svg class="blueprint-svg" viewBox="0 0 320 96" fill="none" aria-hidden="true">
+        <polygon class="bp-draw" points="160,10 218,48 160,86 102,48" stroke="#0e0d0c" stroke-width="1.2"/>
+        <polygon class="bp-draw" points="160,24 196,48 160,72 124,48" stroke="#d7141a" stroke-width="1.4"/>
+        <line class="bp-draw" x1="24" y1="48" x2="102" y2="48" stroke="#0e0d0c" stroke-width="1"/>
+        <line class="bp-draw" x1="218" y1="48" x2="296" y2="48" stroke="#0e0d0c" stroke-width="1"/>
+        <circle cx="160" cy="48" r="3.5" fill="#d7141a"/>
+      </svg>
+    `
+  }
+];
+
+export const STUDIO_TIERS = [
+  {
+    id: 'ignite',
+    code: '01',
+    name: 'IGNITE',
+    preset: 'IGNITE · Launch Landing Page',
+    tag: 'HIGH-IMPACT LAUNCH',
+    timeline: '1–2 WEEKS',
+    featured: false,
+    prices: { USD: '$1,850', GBP: '£1,490', EUR: '€1,690' },
+    summary: 'A single-route flagship launch experience engineered to convert attention into immediate momentum.',
+    deliverables: [
+      'Bespoke editorial layout & motion choreography',
+      'Custom WebGL or interactive Canvas centerpiece',
+      'Mobile-first polish & reduced-motion parity',
+      'Technical SEO, Open Graph & Cloudflare edge deploy'
+    ]
+  },
+  {
+    id: 'monolith',
+    code: '02',
+    name: 'MONOLITH',
+    preset: 'MONOLITH · Flagship Site',
+    tag: 'MOST COMMISSIONED',
+    timeline: '3–5 WEEKS',
+    featured: true,
+    prices: { USD: '$4,400', GBP: '£3,490', EUR: '€3,990' },
+    summary: 'Complete multi-section or multi-page brand architecture built to outperform legacy agencies.',
+    deliverables: [
+      'Full art direction, dual-polarity tokens & type scale',
+      'Custom GLSL shaders + horizontal showcase gallery',
+      'Interactive case-study modals & Project Brief console',
+      '100% clean Git repository ownership · Zero retainers'
+    ]
+  },
+  {
+    id: 'bespoke',
+    code: '03',
+    name: 'BESPOKE',
+    preset: 'BESPOKE · Custom WebGL & Brand',
+    tag: 'TAILORED ARCHITECTURE',
+    timeline: '5–9 WEEKS',
+    featured: false,
+    prices: { USD: '$8,500+', GBP: '£6,800+', EUR: '€7,900+' },
+    summary: 'Category-defining digital flagships with custom 3D WebGL worlds, audio synthesis, or bespoke apps.',
+    deliverables: [
+      'End-to-end brand identity + spatial WebGL engineering',
+      'Generative Web Audio & bespoke micro-interaction system',
+      'Full redesign migration, redirects & performance audit',
+      'Dedicated senior design-engineering partnership'
+    ]
   }
 ];
 
@@ -185,8 +297,8 @@ export const CRAFT_SPECS = [
   },
   {
     label: '03 · REAL-TIME GRAPHICS',
-    title: 'Zero-Dependency WebGL2 GLSL + 3D Wireframe Particle Engine',
-    detail: 'Domain-warped crimson silk turbulence shader in Hero, animated fiery SVG displacement ember burn, and real-time 3D projected wireframe + 2,400-particle vortex in Flow.'
+    title: 'Dual WebGL GLSL Shaders + 3D Wireframe Particle Engine',
+    detail: 'Interactive shockwave crimson-silk shader in Hero, real-time procedural fiery paper-burn shader in Conviction, and 3D wireframe + 2,600-particle vortex in Flow.'
   },
   {
     label: '04 · GENERATIVE AUDIO',

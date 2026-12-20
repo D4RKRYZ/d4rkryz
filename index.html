@@ -17,7 +17,7 @@
     <meta property="og:title" content="D4RKRYZ — Shadow to Digital · Kinetic Web Design Studio" />
     <meta
       property="og:description"
-      content="Bespoke editorial polarity, real-time WebGL shaders, kinetic typography, and sub-second global edge websites."
+      content="Bespoke editorial polarity, real-time WebGL shaders, kinetic typography, transparent engagements, and sub-second Cloudflare edge websites."
     />
     <meta property="og:image" content="./assets/images/work-velox.jpg" />
 
@@ -31,6 +31,7 @@
 
     <link rel="stylesheet" href="./src/styles/tokens.css" />
     <link rel="stylesheet" href="./src/styles/main.css" />
+    <link rel="stylesheet" href="./src/styles/upgrades.css" />
 
     <script type="application/ld+json">
       {
@@ -52,14 +53,50 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
+    <!-- Tactile Archival Film-Grain Overlay -->
+    <div class="grain-veil" aria-hidden="true"></div>
+
     <!-- Custom Polarity-Aware Crosshair Cursor -->
     <div id="studio-cursor" class="studio-cursor" data-polarity="dark" aria-hidden="true">
       <div class="studio-cursor-ring"></div>
       <div class="studio-cursor-dot"></div>
     </div>
 
-    <!-- Preloader (#preloader) -->
+    <!-- Floating Vertical Chapter Scrubber Rail (Desktop >= 1200px) -->
+    <nav id="chapter-rail" class="chapter-rail" data-polarity="dark" aria-label="Chapter index">
+      <a class="chapter-link is-active" href="#hero" data-chapter="hero">
+        <span class="chapter-name">00 TOP</span><span class="chapter-tick"></span>
+      </a>
+      <a class="chapter-link" href="#manifesto" data-chapter="manifesto">
+        <span class="chapter-name">01 MANIFESTO</span><span class="chapter-tick"></span>
+      </a>
+      <a class="chapter-link" href="#about" data-chapter="about">
+        <span class="chapter-name">02 ABOUT</span><span class="chapter-tick"></span>
+      </a>
+      <a class="chapter-link" href="#works" data-chapter="works">
+        <span class="chapter-name">03 WORKS</span><span class="chapter-tick"></span>
+      </a>
+      <a class="chapter-link" href="#approach" data-chapter="approach">
+        <span class="chapter-name">04 APPROACH</span><span class="chapter-tick"></span>
+      </a>
+      <a class="chapter-link" href="#tiers" data-chapter="tiers">
+        <span class="chapter-name">05 SCOPES</span><span class="chapter-tick"></span>
+      </a>
+      <a class="chapter-link" href="#conviction" data-chapter="conviction">
+        <span class="chapter-name">06 CONVICTION</span><span class="chapter-tick"></span>
+      </a>
+      <a class="chapter-link" href="#flow" data-chapter="flow">
+        <span class="chapter-name">07 FLOW</span><span class="chapter-tick"></span>
+      </a>
+      <a class="chapter-link" href="#contact" data-chapter="contact">
+        <span class="chapter-name">08 SUMMON</span><span class="chapter-tick"></span>
+      </a>
+    </nav>
+
+    <!-- Split-Curtain Preloader -->
     <div id="preloader" class="preloader" aria-hidden="true">
+      <div class="preloader-curtain top"></div>
+      <div class="preloader-curtain bot"></div>
       <div class="preloader-slash"></div>
       <div class="preloader-frame">
         <span class="preloader-sig">D4rkryz.</span>
@@ -110,7 +147,7 @@
 
     <main id="main-content">
       <!-- ==================================================================
-           STAGE 01: HERO — Dark Crimson WebGL Silk Atmosphere
+           STAGE 01: HERO — Interactive Shockwave Crimson WebGL Atmosphere
            ================================================================== -->
       <section id="hero" class="hero" data-polarity="dark" aria-label="D4RKRYZ Introduction">
         <canvas id="hero-webgl" class="hero-canvas" aria-hidden="true"></canvas>
@@ -121,25 +158,37 @@
             <li><a href="#about">ABOUT</a></li>
             <li><a href="#works">WORKS</a></li>
             <li><a href="#approach">APPROACH</a></li>
-            <li><a href="#flow">FLOW</a></li>
+            <li><a href="#tiers">SCOPES</a></li>
             <li><a href="#contact">CONTACT</a></li>
           </ul>
         </nav>
 
         <div class="hero-stage">
-          <h1 class="hero-thesis">
-            SHADOW TO <strong>DIGITAL.</strong><br />
-            ONLY THE CRAFT<br />
-            STAYS <strong>HUMAN.</strong>
-          </h1>
+          <div>
+            <div class="hero-beacon">
+              <span class="hero-beacon-dot" aria-hidden="true"></span>
+              <span>ACCEPTING NEW FLAGSHIP COMMISSIONS</span>
+            </div>
+            <h1 class="hero-thesis">
+              <span class="hero-line-mask"><span class="hero-line" style="--line-delay:0.06s">SHADOW TO <strong>DIGITAL.</strong></span></span><br />
+              <span class="hero-line-mask"><span class="hero-line" style="--line-delay:0.18s">ONLY THE CRAFT</span></span><br />
+              <span class="hero-line-mask"><span class="hero-line" style="--line-delay:0.30s">STAYS <strong>HUMAN.</strong></span></span>
+            </h1>
+            <p class="hero-ripple-hint" aria-hidden="true">+ CLICK ANYWHERE TO PULSE CRIMSON INK</p>
+          </div>
 
-          <div class="hero-vertical-pillar" aria-hidden="false">
+          <div class="hero-vertical-pillar">
             <p class="hero-vertical-glyph" lang="ja">変わらないのは、人の意志だけ。</p>
             <p class="hero-vertical-note">
               The only thing that never changes is the resolve to move people.
             </p>
           </div>
           <div></div>
+        </div>
+
+        <div class="hero-scroll-drop" aria-hidden="true">
+          <span>DESCEND</span>
+          <span class="hero-scroll-stem"></span>
         </div>
 
         <div class="hero-bottom">
@@ -156,7 +205,8 @@
             <button
               type="button"
               class="cta-roll on-dark"
-              data-open-brief="Flagship Experience"
+              data-magnetic
+              data-open-brief="MONOLITH · Flagship Site"
               data-label="CONTACT US"
               data-arrow
             >
@@ -187,7 +237,7 @@
       </div>
 
       <!-- ==================================================================
-           STAGE 02: LIGHT EDITORIAL MANIFESTO — SHADOW To DIGITAL + Change!
+           STAGE 02: 3-EDITION EDITORIAL MANIFESTO + HALFTONE WIPE + Change!
            ================================================================== -->
       <section
         id="manifesto"
@@ -196,29 +246,21 @@
         aria-label="Editorial Manifesto"
       >
         <div class="manifesto-art-layer" aria-hidden="true">
-          <img
-            class="manifesto-art edition-a"
-            src="./assets/images/editorial-monolith.jpg"
-            alt=""
-            loading="eager"
-          />
-          <img
-            class="manifesto-art edition-b"
-            src="./assets/images/editorial-halftone.jpg"
-            alt=""
-            loading="lazy"
-          />
+          <img class="manifesto-art edition-a" src="./assets/images/editorial-monolith.jpg" alt="" loading="eager" />
+          <img class="manifesto-art edition-b" src="./assets/images/editorial-halftone.jpg" alt="" loading="lazy" />
+          <img class="manifesto-art edition-c" src="./assets/images/flow-raven.jpg" alt="" loading="lazy" />
           <div class="manifesto-paper-wash"></div>
         </div>
+        <canvas id="halftone-wipe-canvas" class="halftone-wipe-canvas" aria-hidden="true"></canvas>
 
         <div class="manifesto-header">
           <div class="manifesto-edition-label">
-            <strong id="edition-name">EDITION I — ARCHITECTURAL MONOLITH</strong><br />
+            <strong id="edition-name">EDITION I / III — ARCHITECTURAL MONOLITH</strong><br />
             D4RKRYZ DESIGN SYSTEMS / EDITORIAL POLARITY
           </div>
           <div class="manifesto-edition-label" style="text-align:right;">
-            <strong>00 · MANIFESTO</strong><br />
-            CLICK CORNER RIBBON TO SHIFT PLATE
+            <strong>01 · MANIFESTO</strong><br />
+            CLICK CORNER RIBBON TO CYCLE 3 EDITIONS
           </div>
         </div>
 
@@ -239,10 +281,10 @@
 
         <div class="manifesto-display-wrap" data-reveal>
           <p class="manifesto-eyebrow">ONLY THE CRAFT STAYS HUMAN.</p>
-          <h2 class="manifesto-headline">
-            <span>SHADOW</span>
+          <h2 id="manifesto-headline" class="manifesto-headline">
+            <span class="manifesto-word-left">SHADOW</span>
             <span class="manifesto-to">To</span>
-            <span>DIGITAL</span>
+            <span class="manifesto-word-right">DIGITAL</span>
           </h2>
         </div>
 
@@ -250,7 +292,7 @@
           id="change-edition-btn"
           type="button"
           class="change-ribbon"
-          aria-label="Toggle editorial background print between Architectural Monolith and Halftone Lithograph"
+          aria-label="Cycle editorial art plate between Edition I Monolith, Edition II Halftone, and Edition III Nocturne"
         >
           <span class="change-ribbon-strip">
             <span class="change-ribbon-text">Change!</span>
@@ -269,7 +311,7 @@
       </div>
 
       <!-- ==================================================================
-           STAGE 03: ABOUT — Total Creation. (Obsidian Stage)
+           STAGE 03: ABOUT — Scroll-Scrubbed Luminous Manifesto
            ================================================================== -->
       <section id="about" class="about" data-polarity="dark" aria-labelledby="about-heading">
         <div class="about-inner">
@@ -278,10 +320,10 @@
               ABOUT
               <span class="about-script-overlap">Total Creation.</span>
             </div>
-            <span class="section-index-num" aria-hidden="true">01</span>
+            <span class="section-index-num" aria-hidden="true">02</span>
           </div>
 
-          <p class="about-lead" data-reveal style="--delay: 0.08s">
+          <p id="about-scrub-lead" class="about-lead">
             A studio that decodes intent—and engineers digital flagships built to command attention.
           </p>
 
@@ -329,18 +371,23 @@
       </section>
 
       <!-- ==================================================================
-           STAGE 04: WORKS — Pinned Horizontal Emakimono Gallery + Fanned Stacks
+           STAGE 04: WORKS — 4-Flagship Velocity-Skewed Horizontal Emakimono Gallery
            ================================================================== -->
       <section id="works" class="works-track" data-polarity="light" aria-label="Selected Works">
         <div class="works-sticky">
           <div id="emakimono-axis" class="emakimono-axis" aria-hidden="true"></div>
 
           <div class="works-header">
-            <span class="works-kicker">02 · SELECTED FLAGSHIPS — SCROLL TO UNFURL</span>
-            <div class="works-nav-pills" role="group" aria-label="Jump to case study">
-              <button type="button" class="works-pill is-active" aria-pressed="true">01 · KURO</button>
-              <button type="button" class="works-pill" aria-pressed="false">02 · VELOX</button>
-              <button type="button" class="works-pill" aria-pressed="false">03 · AETHER</button>
+            <span class="works-kicker">03 · SELECTED FLAGSHIPS — SCROLL OR CLICK TO UNFURL</span>
+            <div class="works-controls-cluster">
+              <div class="works-nav-pills" role="group" aria-label="Jump to case study">
+                <button type="button" class="works-pill is-active" aria-pressed="true">01 · KURO</button>
+                <button type="button" class="works-pill" aria-pressed="false">02 · VELOX</button>
+                <button type="button" class="works-pill" aria-pressed="false">03 · AETHER</button>
+                <button type="button" class="works-pill" aria-pressed="false">04 · NOCTURNE</button>
+              </div>
+              <button id="works-prev-btn" type="button" class="works-arrow" aria-label="Previous work">←</button>
+              <button id="works-next-btn" type="button" class="works-arrow" aria-label="Next work">→</button>
             </div>
           </div>
 
@@ -355,7 +402,7 @@
       </section>
 
       <!-- ==================================================================
-           STAGE 05: APPROACH — Misty Paper + Floating Crimson Petals + Chamfered Card
+           STAGE 05: APPROACH — Misty Paper + Animated Architectural Blueprints
            ================================================================== -->
       <section
         id="approach"
@@ -374,7 +421,7 @@
 
         <div class="approach-inner">
           <div data-reveal>
-            <p class="approach-kicker">03 · APPROACH</p>
+            <p class="approach-kicker">04 · APPROACH</p>
             <h2 id="approach-heading" class="approach-headline">
               Design begins<br />with alignment.
             </h2>
@@ -392,7 +439,31 @@
       </section>
 
       <!-- ==================================================================
-           STAGE 06: FIERY EMBER BURN NARRATIVE — Scroll-Scrubbed Burn Aperture
+           NEW STAGE: STUDIO ENGAGEMENTS / TRANSPARENT SCOPES (#tiers)
+           ================================================================== -->
+      <section id="tiers" class="tiers-section" data-polarity="dark" aria-labelledby="tiers-heading">
+        <div class="tiers-inner">
+          <div class="tiers-top" data-reveal>
+            <div>
+              <p class="tiers-kicker">05 · STUDIO ENGAGEMENTS</p>
+              <h2 id="tiers-heading" class="tiers-heading">
+                Transparent starting scopes.<br /><em>Zero mandatory retainers.</em>
+              </h2>
+            </div>
+
+            <div class="currency-switcher" role="group" aria-label="Select display currency">
+              <button type="button" class="currency-btn is-active" data-currency="USD" aria-pressed="true">$ USD</button>
+              <button type="button" class="currency-btn" data-currency="GBP" aria-pressed="false">£ GBP</button>
+              <button type="button" class="currency-btn" data-currency="EUR" aria-pressed="false">€ EUR</button>
+            </div>
+          </div>
+
+          <div id="tiers-grid" class="tiers-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           STAGE 06: REAL-TIME WEBGL FIERY EMBER BURN NARRATIVE (#conviction)
            ================================================================== -->
       <section
         id="conviction"
@@ -401,27 +472,9 @@
         aria-label="Studio Conviction"
       >
         <div class="conviction-paper-card">
+          <canvas id="ember-webgl" class="ember-webgl" aria-hidden="true"></canvas>
+
           <div id="burn-band" class="burn-band">
-            <div class="burn-edge top" aria-hidden="true">
-              <svg viewBox="0 0 1440 26" preserveAspectRatio="none" fill="none">
-                <path
-                  d="M0 14 L52 6 L112 18 L184 8 L256 16 L338 5 L418 19 L504 7 L586 15 L672 4 L758 18 L844 7 L932 16 L1018 5 L1106 18 L1194 8 L1284 15 L1366 6 L1440 13"
-                  stroke="#ff4b2b"
-                  stroke-width="3.2"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </div>
-
-            <div class="ember-sparks" aria-hidden="true">
-              <i style="left:12%; --dur:4.6s; --del:-0.6s; --drift:26px;"></i>
-              <i style="left:28%; --dur:3.9s; --del:-2.1s; --drift:-18px;"></i>
-              <i style="left:44%; --dur:5.2s; --del:-1.3s; --drift:32px;"></i>
-              <i style="left:62%; --dur:4.1s; --del:-3.0s; --drift:-22px;"></i>
-              <i style="left:78%; --dur:4.8s; --del:-0.9s; --drift:18px;"></i>
-              <i style="left:90%; --dur:3.7s; --del:-2.6s; --drift:-14px;"></i>
-            </div>
-
             <div class="burn-inner">
               <div class="burn-monogram" data-reveal>
                 <svg
@@ -436,24 +489,9 @@
                     stroke-width="11"
                     stroke-linecap="round"
                   />
-                  <path
-                    d="M62 48 L48 194"
-                    stroke="#fff8f2"
-                    stroke-width="12"
-                    stroke-linecap="round"
-                  />
-                  <path
-                    d="M114 98 L196 196"
-                    stroke="#fff8f2"
-                    stroke-width="9"
-                    stroke-linecap="round"
-                  />
-                  <path
-                    d="M188 46 C158 84 128 118 82 152"
-                    stroke="#ff6c4f"
-                    stroke-width="4.5"
-                    stroke-linecap="round"
-                  />
+                  <path d="M62 48 L48 194" stroke="#fff8f2" stroke-width="12" stroke-linecap="round" />
+                  <path d="M114 98 L196 196" stroke="#fff8f2" stroke-width="9" stroke-linecap="round" />
+                  <path d="M188 46 C158 84 128 118 82 152" stroke="#ff6c4f" stroke-width="4.5" stroke-linecap="round" />
                   <circle cx="194" cy="54" r="7" fill="#fff8f2" />
                 </svg>
                 <span class="burn-tag">CONVICTION · D4RKRYZ</span>
@@ -474,17 +512,6 @@
                   Tools accelerate. AI assists. Human conviction defines what endures.
                 </p>
               </div>
-            </div>
-
-            <div class="burn-edge bottom" aria-hidden="true">
-              <svg viewBox="0 0 1440 26" preserveAspectRatio="none" fill="none">
-                <path
-                  d="M0 14 L64 7 L134 19 L212 6 L296 17 L378 7 L468 18 L554 5 L642 16 L728 6 L816 19 L906 8 L992 16 L1082 5 L1172 17 L1264 7 L1352 16 L1440 11"
-                  stroke="#ff4b2b"
-                  stroke-width="3.2"
-                  stroke-linecap="round"
-                />
-              </svg>
             </div>
           </div>
         </div>
@@ -512,7 +539,7 @@
             ALIGN
             <span class="indent">FLOW</span>
           </h2>
-          <p class="flow-align-sub">04 · FOUR DISCIPLINED PHASES FROM SIGNAL TO GLOBAL LAUNCH</p>
+          <p class="flow-align-sub">07 · FOUR DISCIPLINED PHASES FROM SIGNAL TO GLOBAL LAUNCH</p>
         </div>
       </section>
 
@@ -533,6 +560,12 @@
                 role="group"
                 aria-label="Select process phase"
               ></div>
+              <div class="flow-telemetry" aria-hidden="true">
+                <span>AZIMUTH <strong id="tel-az">012°</strong></span>
+                <span>PITCH <strong id="tel-pitch">20.1°</strong></span>
+                <span>VORTEX <strong id="tel-rpm">42 RPM</strong></span>
+                <span>PARTICLES <strong>2,600</strong></span>
+              </div>
             </div>
           </div>
         </section>
@@ -549,7 +582,7 @@
       >
         <div class="standards-inner">
           <div class="standards-header" data-reveal>
-            <p class="standards-kicker">05 · ENGINEERING BENCHMARKS</p>
+            <p class="standards-kicker">08 · ENGINEERING BENCHMARKS</p>
             <h2 class="standards-title">Craft measured in real browser physics.</h2>
           </div>
 
@@ -601,7 +634,6 @@
             </article>
           </div>
 
-          <!-- Iconic Contact Summons -->
           <div class="contact-summons" data-reveal>
             <p class="contact-brush-script" aria-hidden="true">Contact</p>
             <h2 id="contact-heading" class="contact-manifesto-stack">
@@ -624,7 +656,8 @@
             <button
               type="button"
               class="contact-giant-btn"
-              data-open-brief="Flagship Experience"
+              data-magnetic
+              data-open-brief="MONOLITH · Flagship Site"
             >
               CONTACT US
             </button>
@@ -655,7 +688,7 @@
             Independent Web Design &amp; Kinetic Engineering<br />
             ART BRANDING / DESIGN / WEBGL DEVELOPMENT
           </p>
-          <a href="#contact" class="footer-email" data-open-brief="Flagship Experience">
+          <a href="#contact" class="footer-email" data-open-brief="MONOLITH · Flagship Site">
             studio@d4rkryz.com
           </a>
           <p style="margin-top: 1.5rem; font-size: 0.68rem; opacity: 0.6;">
@@ -672,9 +705,9 @@
           <ul class="footer-nav">
             <li><a href="#hero">TOP</a></li>
             <li><a href="#works">WORKS</a></li>
-            <li><a href="#flow">FLOW</a></li>
+            <li><a href="#tiers">SCOPES</a></li>
             <li><a href="#about">ABOUT</a></li>
-            <li><a href="#approach">APPROACH</a></li>
+            <li><a href="#flow">FLOW</a></li>
             <li><a href="#contact">CONTACT</a></li>
           </ul>
 
@@ -719,49 +752,21 @@
         <div>
           <p class="menu-sidebar-kicker">D4RKRYZ · NAVIGATION INDEX</p>
           <ul class="menu-primary-nav">
-            <li>
-              <a href="#hero">
-                <span class="menu-nav-idx">00</span>
-                <span class="menu-nav-label">TOP</span>
-              </a>
-            </li>
-            <li>
-              <a href="#manifesto">
-                <span class="menu-nav-idx">01</span>
-                <span class="menu-nav-label">MANIFESTO</span>
-              </a>
-            </li>
-            <li>
-              <a href="#about">
-                <span class="menu-nav-idx">02</span>
-                <span class="menu-nav-label">ABOUT</span>
-              </a>
-            </li>
-            <li>
-              <a href="#works">
-                <span class="menu-nav-idx">03</span>
-                <span class="menu-nav-label">WORKS</span>
-              </a>
-            </li>
-            <li>
-              <a href="#approach">
-                <span class="menu-nav-idx">04</span>
-                <span class="menu-nav-label">APPROACH</span>
-              </a>
-            </li>
-            <li>
-              <a href="#flow">
-                <span class="menu-nav-idx">05</span>
-                <span class="menu-nav-label">FLOW</span>
-              </a>
-            </li>
+            <li><a href="#hero"><span class="menu-nav-idx">00</span><span class="menu-nav-label">TOP</span></a></li>
+            <li><a href="#manifesto"><span class="menu-nav-idx">01</span><span class="menu-nav-label">MANIFESTO</span></a></li>
+            <li><a href="#about"><span class="menu-nav-idx">02</span><span class="menu-nav-label">ABOUT</span></a></li>
+            <li><a href="#works"><span class="menu-nav-idx">03</span><span class="menu-nav-label">WORKS</span></a></li>
+            <li><a href="#approach"><span class="menu-nav-idx">04</span><span class="menu-nav-label">APPROACH</span></a></li>
+            <li><a href="#tiers"><span class="menu-nav-idx">05</span><span class="menu-nav-label">SCOPES</span></a></li>
+            <li><a href="#flow"><span class="menu-nav-idx">06</span><span class="menu-nav-label">FLOW</span></a></li>
+            <li><a href="#contact"><span class="menu-nav-idx">07</span><span class="menu-nav-label">CONTACT</span></a></li>
           </ul>
 
-          <div style="margin-top: 2.5rem; display:flex; flex-wrap:wrap; align-items:center; gap: 1.5rem;">
+          <div style="margin-top: 2.2rem; display:flex; flex-wrap:wrap; align-items:center; gap: 1.5rem;">
             <button
               type="button"
               class="cta-roll is-crimson"
-              data-open-brief="Flagship Experience"
+              data-open-brief="MONOLITH · Flagship Site"
               data-label="SUMMON D4RKRYZ"
               data-arrow
             >
@@ -823,7 +828,7 @@
     </div>
 
     <!-- ==================================================================
-         PROJECT SUMMONS / INTERACTIVE BRIEF CONSOLE MODAL
+         UPGRADED PROJECT SUMMONS / INTERACTIVE BRIEF CONSOLE MODAL
          ================================================================== -->
     <div
       id="brief-modal"
@@ -844,40 +849,47 @@
           Initiate your digital flagship.
         </h2>
 
+        <div class="brief-readiness">
+          <span>BRIEF READINESS</span>
+          <span id="brief-readiness-pct">25%</span>
+        </div>
+        <div class="brief-readiness-bar" aria-hidden="true">
+          <div id="brief-readiness-fill" class="brief-readiness-fill"></div>
+        </div>
+
         <div class="brief-grid">
           <form id="brief-form" novalidate>
             <div class="field-group">
               <label for="brief-name">Your Name</label>
-              <input
-                id="brief-name"
-                class="field-input"
-                type="text"
-                placeholder="Alex Vance"
-                autocomplete="name"
-                required
-              />
+              <input id="brief-name" class="field-input" type="text" placeholder="Alex Vance" autocomplete="name" required />
             </div>
 
             <div class="field-group">
               <label for="brief-email">Email Address</label>
-              <input
-                id="brief-email"
-                class="field-input"
-                type="email"
-                placeholder="alex@company.com"
-                autocomplete="email"
-                required
-              />
+              <input id="brief-email" class="field-input" type="email" placeholder="alex@company.com" autocomplete="email" required />
             </div>
 
             <div class="field-group">
-              <label for="brief-scope">Project Scope</label>
-              <select id="brief-scope" class="field-select">
-                <option value="Launch Landing Page">Launch Landing Page</option>
-                <option value="Flagship Experience" selected>Flagship Experience</option>
-                <option value="Website Redesign">Website Redesign</option>
-                <option value="Custom WebGL / Brand">Custom WebGL / Brand</option>
-              </select>
+              <label>Select Engagement Scope</label>
+              <input id="brief-scope" type="hidden" value="MONOLITH · Flagship Site" />
+              <div id="scope-card-grid" class="scope-card-grid" role="group" aria-label="Engagement scope">
+                <button type="button" class="scope-choice" data-scope-val="IGNITE · Launch Landing Page">
+                  <span class="scope-choice-title">01 · IGNITE</span>
+                  <span class="scope-choice-sub">Launch page · 1–2 wks</span>
+                </button>
+                <button type="button" class="scope-choice is-selected" data-scope-val="MONOLITH · Flagship Site">
+                  <span class="scope-choice-title">02 · MONOLITH</span>
+                  <span class="scope-choice-sub">Full flagship · 3–5 wks</span>
+                </button>
+                <button type="button" class="scope-choice" data-scope-val="BESPOKE · Custom WebGL & Brand">
+                  <span class="scope-choice-title">03 · BESPOKE</span>
+                  <span class="scope-choice-sub">Custom 3D/WebGL · 5–9 wks</span>
+                </button>
+                <button type="button" class="scope-choice" data-scope-val="UNDECIDED · Explore Scope">
+                  <span class="scope-choice-title">00 · UNDECIDED</span>
+                  <span class="scope-choice-sub">Help me choose scope</span>
+                </button>
+              </div>
             </div>
 
             <div class="field-group">
@@ -891,6 +903,11 @@
 
             <div class="field-group">
               <label for="brief-goals">Vision &amp; Objectives</label>
+              <div class="prompt-chips">
+                <button type="button" class="prompt-chip" data-prompt="We need a complete flagship redesign that elevates brand authority and conversion: ">+ Flagship redesign</button>
+                <button type="button" class="prompt-chip" data-prompt="Launching a new product with custom WebGL visuals and kinetic scroll storytelling: ">+ WebGL launch</button>
+                <button type="button" class="prompt-chip" data-prompt="Building our brand identity and high-speed Cloudflare site from scratch: ">+ Full brand + site</button>
+              </div>
               <textarea
                 id="brief-goals"
                 class="field-textarea"
@@ -916,20 +933,10 @@
             </div>
             <div>
               <div class="brief-actions">
-                <button
-                  id="brief-copy-btn"
-                  type="button"
-                  class="cta-roll on-dark"
-                  data-label="COPY BRIEF"
-                >
+                <button id="brief-copy-btn" type="button" class="cta-roll on-dark" data-label="COPY BRIEF">
                   COPY BRIEF
                 </button>
-                <button
-                  id="brief-download-btn"
-                  type="button"
-                  class="cta-roll on-dark"
-                  data-label="DOWNLOAD .TXT"
-                >
+                <button id="brief-download-btn" type="button" class="cta-roll on-dark" data-label="DOWNLOAD .TXT">
                   DOWNLOAD .TXT
                 </button>
               </div>

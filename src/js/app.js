@@ -1,14 +1,22 @@
 /**
- * D4RKRYZ — Master Kinetic Choreography & Interaction Controller
+ * D4RKRYZ v2 — Master Kinetic Choreography & Interaction Controller
  */
 
-import { CASE_STUDIES, APPROACH_PILLARS, FLOW_STEPS, CRAFT_SPECS } from './studio-data.js';
+import {
+  CASE_STUDIES,
+  APPROACH_PILLARS,
+  STUDIO_TIERS,
+  FLOW_STEPS,
+  CRAFT_SPECS
+} from './studio-data.js';
 import { StudioAudio } from './audio-synth.js';
 import { initHeroShader } from './webgl-hero.js';
+import { initEmberBurn } from './ember-burn.js';
 import { initFlowVortex, initFooterSmoke } from './flow-vortex.js';
 
 const audio = new StudioAudio();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(pointer: fine)').matches;
 
 /* --------------------------------------------------------------------------
    1. Split-Character Micro-Interaction Hydrators (.cta-roll & .view-more)
@@ -67,22 +75,26 @@ function hydrateRollingButtons(root = document) {
 }
 
 /* --------------------------------------------------------------------------
-   2. Preloader (#intro)
+   2. Split-Curtain Preloader & Hero Kinetic Line Trigger
    -------------------------------------------------------------------------- */
 function runPreloader() {
   const preloader = document.getElementById('preloader');
   const pctEl = document.getElementById('preloader-pct');
-  if (!preloader || !pctEl) return;
+  if (!preloader || !pctEl) {
+    document.body.classList.add('is-revealed');
+    return;
+  }
 
   if (reducedMotion) {
     pctEl.textContent = '100%';
     preloader.classList.add('is-done');
+    document.body.classList.add('is-revealed');
     return;
   }
 
   requestAnimationFrame(() => preloader.classList.add('is-active'));
 
-  const duration = 1050;
+  const duration = 1000;
   const start = performance.now();
 
   function tick(now) {
@@ -94,14 +106,15 @@ function runPreloader() {
     } else {
       setTimeout(() => {
         preloader.classList.add('is-done');
-      }, 220);
+        setTimeout(() => document.body.classList.add('is-revealed'), 140);
+      }, 180);
     }
   }
   requestAnimationFrame(tick);
 }
 
 /* --------------------------------------------------------------------------
-   3. Live Studio Telemetry Watch (UTC + Poetic Solar/Nocturne Phase)
+   3. Live Studio Telemetry Watch
    -------------------------------------------------------------------------- */
 function initStudioClocks() {
   const timeNodes = document.querySelectorAll('[data-clock-time]');
@@ -125,13 +138,8 @@ function initStudioClocks() {
       timeZone: 'UTC'
     }).format(now);
     const phase = getWatchPhase(now.getUTCHours());
-
-    timeNodes.forEach((el) => {
-      el.textContent = `Studio Time (UTC): ${utcStr}`;
-    });
-    phaseNodes.forEach((el) => {
-      el.textContent = phase;
-    });
+    timeNodes.forEach((el) => { el.textContent = `Studio Time (UTC): ${utcStr}`; });
+    phaseNodes.forEach((el) => { el.textContent = phase; });
   }
 
   update();
@@ -139,17 +147,23 @@ function initStudioClocks() {
 }
 
 /* --------------------------------------------------------------------------
-   4. Auto Polarity Detection for Persistent HUD & Cursor
+   4. Auto Polarity Sync (HUD + Cursor + Chapter Scrubber Rail)
    -------------------------------------------------------------------------- */
-function initPolarityObserver() {
+let syncPolarityFn = () => {};
+
+function initPolarityAndChapterRail() {
   const hud = document.getElementById('studio-hud');
   const cursor = document.getElementById('studio-cursor');
+  const rail = document.getElementById('chapter-rail');
   const hero = document.getElementById('hero');
   const sections = Array.from(document.querySelectorAll('[data-polarity]'));
-  if (!hud || sections.length === 0) return;
+  const chapterLinks = Array.from(document.querySelectorAll('.chapter-link'));
+  const chapterSections = chapterLinks
+    .map((a) => ({ id: a.getAttribute('data-chapter'), el: document.getElementById(a.getAttribute('data-chapter')) }))
+    .filter((item) => Boolean(item.el));
 
   function sync() {
-    const probeY = 48;
+    const probeY = 52;
     let activePolarity = 'dark';
     for (const sec of sections) {
       const rect = sec.getBoundingClientRect();
@@ -158,50 +172,129 @@ function initPolarityObserver() {
         break;
       }
     }
-    hud.setAttribute('data-polarity', activePolarity);
-    if (cursor) cursor.setAttribute('data-polarity', activePolarity);
+    hud?.setAttribute('data-polarity', activePolarity);
+    cursor?.setAttribute('data-polarity', activePolarity);
+    rail?.setAttribute('data-polarity', activePolarity);
 
-    if (hero) {
+    if (hero && hud) {
       const heroRect = hero.getBoundingClientRect();
       hud.classList.toggle('is-hidden-brand', heroRect.bottom > window.innerHeight * 0.45);
     }
+
+    // Active chapter indicator
+    const midY = window.innerHeight * 0.42;
+    let activeId = 'hero';
+    for (const ch of chapterSections) {
+      const r = ch.el.getBoundingClientRect();
+      if (r.top <= midY && r.bottom > midY * 0.4) {
+        activeId = ch.id;
+      }
+    }
+    chapterLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('data-chapter') === activeId);
+    });
   }
 
+  syncPolarityFn = sync;
   window.addEventListener('scroll', sync, { passive: true });
   window.addEventListener('resize', sync, { passive: true });
   sync();
 }
 
 /* --------------------------------------------------------------------------
-   5. Stage 02 Interactive Change! Ribbon & 3D Faceted Obsidian Aperture
+   5. Stage 02: 3-Edition Halftone Dot-Matrix Canvas Wipe + Scroll-Split Headline
    -------------------------------------------------------------------------- */
 function initManifestoStage() {
   const manifesto = document.getElementById('manifesto');
   const changeBtn = document.getElementById('change-edition-btn');
   const editionName = document.getElementById('edition-name');
   const aperture = document.getElementById('obsidian-aperture');
+  const headline = document.getElementById('manifesto-headline');
+  const wipeCanvas = document.getElementById('halftone-wipe-canvas');
   if (!manifesto) return;
 
-  if (changeBtn) {
-    changeBtn.addEventListener('click', () => {
-      const isAlt = manifesto.classList.toggle('is-alt');
-      if (editionName) {
-        editionName.textContent = isAlt
-          ? 'EDITION II — HALFTONE LITHOGRAPH'
-          : 'EDITION I — ARCHITECTURAL MONOLITH';
+  const editions = [
+    { cls: '', polarity: 'light', label: 'EDITION I / III — ARCHITECTURAL MONOLITH', dotColor: '#0b0b0b' },
+    { cls: 'is-alt', polarity: 'light', label: 'EDITION II / III — HALFTONE LITHOGRAPH', dotColor: '#d7141a' },
+    { cls: 'is-nocturne', polarity: 'dark', label: 'EDITION III / III — NOCTURNE ECLIPSE', dotColor: '#090809' }
+  ];
+  let editionIdx = 0;
+
+  function playHalftoneWipe(dotColor, onMidpoint) {
+    if (!wipeCanvas || reducedMotion) {
+      onMidpoint();
+      return;
+    }
+    const ctx = wipeCanvas.getContext('2d');
+    if (!ctx) {
+      onMidpoint();
+      return;
+    }
+    const rect = manifesto.getBoundingClientRect();
+    const w = Math.max(1, Math.floor(rect.width));
+    const h = Math.max(1, Math.floor(rect.height));
+    wipeCanvas.width = w;
+    wipeCanvas.height = h;
+
+    const spacing = Math.max(20, Math.round(w / 46));
+    const cols = Math.ceil(w / spacing) + 1;
+    const rows = Math.ceil(h / spacing) + 1;
+    const dur = 680;
+    const start = performance.now();
+    let swapped = false;
+
+    function frame(now) {
+      const p = Math.min(1, (now - start) / dur);
+      if (p >= 0.48 && !swapped) {
+        swapped = true;
+        onMidpoint();
       }
-      audio.accentShift();
-    });
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = dotColor;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const diag = (c / cols + r / rows) * 0.5;
+          const wave = Math.sin(Math.min(1, Math.max(0, (p * 1.55 - diag * 0.55))) * Math.PI);
+          if (wave <= 0.02) continue;
+          const rad = wave * spacing * 0.72;
+          ctx.beginPath();
+          ctx.arc(c * spacing, r * spacing, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if (p < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        ctx.clearRect(0, 0, w, h);
+      }
+    }
+    requestAnimationFrame(frame);
   }
 
-  if (aperture && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+  changeBtn?.addEventListener('click', () => {
+    const nextIdx = (editionIdx + 1) % editions.length;
+    const next = editions[nextIdx];
+    audio.accentShift();
+    playHalftoneWipe(next.dotColor, () => {
+      editionIdx = nextIdx;
+      manifesto.classList.remove('is-alt', 'is-nocturne');
+      if (next.cls) manifesto.classList.add(next.cls);
+      manifesto.setAttribute('data-polarity', next.polarity);
+      if (editionName) editionName.textContent = next.label;
+      syncPolarityFn();
+    });
+  });
+
+  if (aperture && !reducedMotion && finePointer) {
     manifesto.addEventListener(
       'pointermove',
       (e) => {
         const rect = manifesto.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
         const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-        aperture.style.transform = `rotateX(${(-ny * 18).toFixed(2)}deg) rotateY(${(nx * 20).toFixed(2)}deg)`;
+        aperture.style.transform = `rotateX(${(-ny * 20).toFixed(2)}deg) rotateY(${(nx * 22).toFixed(2)}deg)`;
       },
       { passive: true }
     );
@@ -209,10 +302,53 @@ function initManifestoStage() {
       aperture.style.transform = 'rotateX(0deg) rotateY(0deg)';
     });
   }
+
+  // Subtle horizontal scroll-split on SHADOW / DIGITAL
+  if (headline && !reducedMotion) {
+    window.addEventListener(
+      'scroll',
+      () => {
+        const rect = manifesto.getBoundingClientRect();
+        const vh = window.innerHeight;
+        if (rect.bottom < 0 || rect.top > vh) return;
+        const progress = Math.min(1, Math.max(0, (vh * 0.65 - rect.top) / (vh * 1.15)));
+        const shift = Math.max(0, (progress - 0.5) * 46);
+        headline.style.setProperty('--split-x', `${shift.toFixed(1)}px`);
+      },
+      { passive: true }
+    );
+  }
 }
 
 /* --------------------------------------------------------------------------
-   6. Stage 04 Pinned Horizontal Emakimono Works Gallery
+   6. Stage 03: Scroll-Scrubbed Luminous Word Reveal in ABOUT
+   -------------------------------------------------------------------------- */
+function initAboutWordScrub() {
+  const lead = document.getElementById('about-scrub-lead');
+  if (!lead) return;
+  const words = lead.textContent.trim().split(/\s+/);
+  lead.innerHTML = words.map((w) => `<span class="scrub-word">${w}</span>`).join(' ');
+  const spans = Array.from(lead.querySelectorAll('.scrub-word'));
+
+  if (reducedMotion) {
+    spans.forEach((s) => s.classList.add('is-lit'));
+    return;
+  }
+
+  function update() {
+    const rect = lead.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const progress = Math.min(1, Math.max(0, (vh * 0.88 - rect.top) / (vh * 0.55)));
+    const litCount = Math.round(progress * spans.length);
+    spans.forEach((s, i) => s.classList.toggle('is-lit', i < litCount));
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+/* --------------------------------------------------------------------------
+   7. Stage 04: Velocity-Skewed 4-Flagship Horizontal Works Gallery + Specular Tilt
    -------------------------------------------------------------------------- */
 function initWorksGallery(openCaseModal) {
   const track = document.getElementById('works');
@@ -220,9 +356,10 @@ function initWorksGallery(openCaseModal) {
   const axis = document.getElementById('emakimono-axis');
   const progressBar = document.getElementById('works-progress-fill');
   const pills = Array.from(document.querySelectorAll('.works-pill'));
+  const prevBtn = document.getElementById('works-prev-btn');
+  const nextBtn = document.getElementById('works-next-btn');
   if (!track || !rail) return;
 
-  // Render slides from CASE_STUDIES
   rail.innerHTML = CASE_STUDIES.map(
     (item) => `
       <article class="work-slide" data-work-id="${item.id}">
@@ -281,9 +418,59 @@ function initWorksGallery(openCaseModal) {
     });
   });
 
+  // Specular highlight tracking on fanned cards
+  if (finePointer && !reducedMotion) {
+    rail.querySelectorAll('.work-stack').forEach((stack) => {
+      const front = stack.querySelector('.stack-card.front');
+      stack.addEventListener(
+        'pointermove',
+        (e) => {
+          if (!front) return;
+          const r = stack.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / Math.max(1, r.width)) * 100;
+          const y = ((e.clientY - r.top) / Math.max(1, r.height)) * 100;
+          front.style.setProperty('--mx', `${x.toFixed(1)}%`);
+          front.style.setProperty('--my', `${y.toFixed(1)}%`);
+        },
+        { passive: true }
+      );
+    });
+  }
+
+  let currentSlideIdx = 0;
+  let lastTx = 0;
+  let skewVal = 0;
+  let skewRaf = 0;
+
+  function settleSkew() {
+    skewVal *= 0.84;
+    if (Math.abs(skewVal) < 0.04) {
+      skewVal = 0;
+      rail.style.setProperty('--works-skew', '0deg');
+      skewRaf = 0;
+      return;
+    }
+    rail.style.setProperty('--works-skew', `${skewVal.toFixed(2)}deg`);
+    skewRaf = requestAnimationFrame(settleSkew);
+  }
+
+  function jumpToSlide(idx) {
+    const clamped = Math.max(0, Math.min(CASE_STUDIES.length - 1, idx));
+    audio.pulseTick();
+    if (window.innerWidth < 960) {
+      rail.children[clamped]?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+      return;
+    }
+    const maxTravel = Math.max(1, track.offsetHeight - window.innerHeight);
+    const trackTop = track.getBoundingClientRect().top + window.scrollY;
+    const targetTop = trackTop + (clamped / (CASE_STUDIES.length - 1)) * maxTravel;
+    window.scrollTo({ top: targetTop, behavior: reducedMotion ? 'auto' : 'smooth' });
+  }
+
   function updateHorizontalScroll() {
     if (window.innerWidth < 960) {
       rail.style.removeProperty('--works-tx');
+      rail.style.removeProperty('--works-skew');
       return;
     }
     const rect = track.getBoundingClientRect();
@@ -292,32 +479,29 @@ function initWorksGallery(openCaseModal) {
     const maxShift = Math.max(0, rail.scrollWidth - window.innerWidth);
     const tx = -p * maxShift;
 
-    rail.style.setProperty('--works-tx', `${tx.toFixed(1)}px`);
-    rail.style.setProperty('--works-bg-tx', `${(p * 80).toFixed(1)}px`);
-    if (axis) axis.style.setProperty('--roller-y', `${(p * -120).toFixed(1)}px`);
-    if (progressBar) progressBar.style.setProperty('--works-progress', Math.max(0.06, p).toFixed(4));
+    const delta = tx - lastTx;
+    lastTx = tx;
+    if (!reducedMotion && Math.abs(delta) > 0.5) {
+      skewVal = Math.max(-4.5, Math.min(4.5, delta * 0.045));
+      rail.style.setProperty('--works-skew', `${skewVal.toFixed(2)}deg`);
+      if (!skewRaf) skewRaf = requestAnimationFrame(settleSkew);
+    }
 
-    const activeIdx = Math.min(CASE_STUDIES.length - 1, Math.round(p * (CASE_STUDIES.length - 1)));
+    rail.style.setProperty('--works-tx', `${tx.toFixed(1)}px`);
+    rail.style.setProperty('--works-bg-tx', `${(p * 95).toFixed(1)}px`);
+    if (axis) axis.style.setProperty('--roller-y', `${(p * -160).toFixed(1)}px`);
+    if (progressBar) progressBar.style.setProperty('--works-progress', Math.max(0.05, p).toFixed(4));
+
+    currentSlideIdx = Math.min(CASE_STUDIES.length - 1, Math.round(p * (CASE_STUDIES.length - 1)));
     pills.forEach((pill, i) => {
-      pill.classList.toggle('is-active', i === activeIdx);
-      pill.setAttribute('aria-pressed', String(i === activeIdx));
+      pill.classList.toggle('is-active', i === currentSlideIdx);
+      pill.setAttribute('aria-pressed', String(i === currentSlideIdx));
     });
   }
 
-  pills.forEach((pill, idx) => {
-    pill.addEventListener('click', () => {
-      audio.pulseTick();
-      if (window.innerWidth < 960) {
-        const slide = rail.children[idx];
-        slide?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
-        return;
-      }
-      const maxTravel = Math.max(1, track.offsetHeight - window.innerHeight);
-      const trackTop = track.getBoundingClientRect().top + window.scrollY;
-      const targetTop = trackTop + (idx / (CASE_STUDIES.length - 1)) * maxTravel;
-      window.scrollTo({ top: targetTop, behavior: reducedMotion ? 'auto' : 'smooth' });
-    });
-  });
+  pills.forEach((pill, idx) => pill.addEventListener('click', () => jumpToSlide(idx)));
+  prevBtn?.addEventListener('click', () => jumpToSlide(currentSlideIdx - 1));
+  nextBtn?.addEventListener('click', () => jumpToSlide(currentSlideIdx + 1));
 
   window.addEventListener('scroll', updateHorizontalScroll, { passive: true });
   window.addEventListener('resize', updateHorizontalScroll, { passive: true });
@@ -325,7 +509,7 @@ function initWorksGallery(openCaseModal) {
 }
 
 /* --------------------------------------------------------------------------
-   7. Stage 05 Interactive Approach Disciplines (01–03)
+   8. Stage 05: Approach Disciplines with Animated Architectural Blueprints
    -------------------------------------------------------------------------- */
 function initApproachStage() {
   const tabsWrap = document.getElementById('approach-tabs');
@@ -342,6 +526,7 @@ function initApproachStage() {
     const apply = () => {
       card.innerHTML = `
         <div class="chamfer-num">${p.code}</div>
+        <div class="chamfer-blueprint">${p.blueprintSvg}</div>
         <h3 class="chamfer-title">${p.headline}</h3>
         <p class="chamfer-lead">${p.lead}</p>
         <p class="chamfer-body">${p.body}</p>
@@ -354,7 +539,7 @@ function initApproachStage() {
 
     if (animate && !reducedMotion) {
       card.classList.add('is-switching');
-      setTimeout(apply, 140);
+      setTimeout(apply, 130);
     } else {
       apply();
     }
@@ -409,36 +594,111 @@ function initApproachStage() {
 }
 
 /* --------------------------------------------------------------------------
-   8. Stage 06 Scroll-Scrubbed Fiery Ember Burn Aperture
+   9. NEW SECTION: Studio Engagements / Tiers with Multi-Currency Switcher
    -------------------------------------------------------------------------- */
-function initConvictionBurn() {
-  const section = document.getElementById('conviction');
-  const band = document.getElementById('burn-band');
-  if (!section || !band || reducedMotion) return;
+function initStudioTiers(openBriefModal) {
+  const grid = document.getElementById('tiers-grid');
+  const currencyBtns = Array.from(document.querySelectorAll('[data-currency]'));
+  if (!grid) return;
 
-  function update() {
-    const rect = section.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height * 0.45)));
-    const scale = 0.86 + Math.sin(progress * Math.PI) * 0.16;
-    band.style.setProperty('--burn-scale', scale.toFixed(4));
+  let activeCurrency = 'USD';
+
+  function render() {
+    grid.innerHTML = STUDIO_TIERS.map(
+      (tier) => `
+        <article class="tier-card ${tier.featured ? 'is-featured' : ''}">
+          <div>
+            <div class="tier-head">
+              <span>${tier.code} · ${tier.timeline}</span>
+              <span class="tier-badge">${tier.tag}</span>
+            </div>
+            <h3 class="tier-name">${tier.name}</h3>
+            <div class="tier-price-row">
+              <span class="tier-from">FROM</span>
+              <span class="tier-price">${tier.prices[activeCurrency]}</span>
+            </div>
+            <p class="tier-summary">${tier.summary}</p>
+            <ul class="tier-list">
+              ${tier.deliverables.map((d) => `<li>${d}</li>`).join('')}
+            </ul>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="cta-roll ${tier.featured ? 'is-crimson' : 'on-dark'}"
+              style="width:100%;"
+              data-tier-commission="${tier.preset}"
+              data-label="COMMISSION ${tier.name}"
+              data-arrow
+            >
+              COMMISSION ${tier.name}
+            </button>
+            <p class="tier-foot-note">FIXED QUOTE CONFIRMED UPFRONT · ZERO RETAINERS</p>
+          </div>
+        </article>
+      `
+    ).join('');
+
+    hydrateRollingButtons(grid);
+
+    grid.querySelectorAll('[data-tier-commission]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openBriefModal(btn.getAttribute('data-tier-commission'));
+      });
+    });
+
+    if (finePointer && !reducedMotion) {
+      grid.querySelectorAll('.tier-card').forEach((card) => {
+        card.addEventListener(
+          'pointermove',
+          (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${(((e.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1)}%`);
+            card.style.setProperty('--my', `${(((e.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1)}%`);
+          },
+          { passive: true }
+        );
+      });
+    }
   }
 
-  window.addEventListener('scroll', update, { passive: true });
-  update();
+  currencyBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const code = btn.getAttribute('data-currency');
+      if (!code || code === activeCurrency) return;
+      activeCurrency = code;
+      audio.pulseTick();
+      currencyBtns.forEach((b) => {
+        const active = b.getAttribute('data-currency') === activeCurrency;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      render();
+    });
+  });
+
+  render();
 }
 
 /* --------------------------------------------------------------------------
-   9. Stage 07 4-Beat Flow Choreography + Real-Time 3D Wireframe/Particle Engine
+   10. Stage 07: 4-Beat Flow Choreography + Live 3D Telemetry HUD
    -------------------------------------------------------------------------- */
 function initFlowStage() {
   const track = document.getElementById('flow-vortex-track');
   const canvas = document.getElementById('flow-vortex-canvas');
   const panel = document.getElementById('flow-panel');
   const selector = document.getElementById('flow-step-selector');
+  const telAz = document.getElementById('tel-az');
+  const telPitch = document.getElementById('tel-pitch');
+  const telRpm = document.getElementById('tel-rpm');
   if (!canvas || !panel || !selector) return;
 
-  const engine = initFlowVortex(canvas);
+  const engine = initFlowVortex(canvas, ({ az, pitch, rpm }) => {
+    if (telAz) telAz.textContent = `${az}°`;
+    if (telPitch) telPitch.textContent = `${pitch}°`;
+    if (telRpm) telRpm.textContent = `${rpm} RPM`;
+  });
+
   let activeIdx = 0;
 
   function renderStep(idx, animate = true) {
@@ -512,9 +772,7 @@ function initFlowStage() {
         if (rect.top > 0 || rect.bottom < window.innerHeight * 0.2) return;
         const p = Math.min(1, Math.max(0, -rect.top / maxTravel));
         const idx = Math.min(FLOW_STEPS.length - 1, Math.floor(p * FLOW_STEPS.length * 0.999));
-        if (idx !== activeIdx) {
-          renderStep(idx, true);
-        }
+        if (idx !== activeIdx) renderStep(idx, true);
       },
       { passive: true }
     );
@@ -524,8 +782,29 @@ function initFlowStage() {
 }
 
 /* --------------------------------------------------------------------------
-   10. Scroll Reveals & Count-Up Engineering Benchmarks
+   11. Magnetic CTA Pull & Scroll Reveals / Count-Ups
    -------------------------------------------------------------------------- */
+function initMagneticButtons() {
+  if (!finePointer || reducedMotion) return;
+  document.querySelectorAll('[data-magnetic]').forEach((el) => {
+    el.addEventListener(
+      'pointermove',
+      (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width * 0.5)) * 0.22;
+        const dy = (e.clientY - (r.top + r.height * 0.5)) * 0.22;
+        const tx = Math.max(-14, Math.min(14, dx));
+        const ty = Math.max(-12, Math.min(12, dy));
+        el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+      },
+      { passive: true }
+    );
+    el.addEventListener('pointerleave', () => {
+      el.style.transform = '';
+    });
+  });
+}
+
 function initScrollReveals() {
   const nodes = document.querySelectorAll('[data-reveal], .hairline-draw, .metric-frame');
   if (reducedMotion || !('IntersectionObserver' in window)) {
@@ -563,15 +842,14 @@ function animateCounter(el) {
   function step(now) {
     const p = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - p, 3);
-    const val = target * eased;
-    el.textContent = `${prefix}${val.toFixed(decimals)}`;
+    el.textContent = `${prefix}${(target * eased).toFixed(decimals)}`;
     if (p < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
 }
 
 /* --------------------------------------------------------------------------
-   11. Modals (Case Study Modal, Project Summons Console & Ink-Flood Menu)
+   12. Overlays, Case Modal & Upgraded Project Summons Console
    -------------------------------------------------------------------------- */
 function initOverlays() {
   const menuBtn = document.getElementById('menu-toggle-btn');
@@ -586,7 +864,6 @@ function initOverlays() {
   const briefModal = document.getElementById('brief-modal');
   const briefClose = document.getElementById('brief-modal-close');
 
-  // Populate Craft Specs drawer inside Menu
   if (specsDrawer) {
     specsDrawer.innerHTML = CRAFT_SPECS.map(
       (s) => `
@@ -616,29 +893,20 @@ function initOverlays() {
     menuBtn.setAttribute('aria-expanded', String(open));
     audio.accentShift();
     syncBodyLock();
-    if (open) {
-      menuOverlay.querySelector('a')?.focus();
-    } else {
-      menuBtn.focus();
-    }
+    if (open) menuOverlay.querySelector('a')?.focus();
+    else menuBtn.focus();
   }
 
-  menuBtn?.addEventListener('click', () => {
-    const isOpen = menuOverlay?.classList.contains('is-open');
-    setMenuOpen(!isOpen);
-  });
-
+  menuBtn?.addEventListener('click', () => setMenuOpen(!menuOverlay?.classList.contains('is-open')));
   specsToggle?.addEventListener('click', () => {
     const open = specsDrawer?.classList.toggle('is-open');
     specsToggle.setAttribute('aria-expanded', String(Boolean(open)));
     audio.pulseTick();
   });
-
   menuOverlay?.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', () => setMenuOpen(false));
   });
 
-  // Case Study Modal
   function openCaseModal(id) {
     const item = CASE_STUDIES.find((c) => c.id === id);
     if (!item || !caseModal || !caseBody) return;
@@ -656,19 +924,10 @@ function initOverlays() {
       <img class="case-modal-hero" src="${item.image}" alt="${item.subtitle}" />
       <div class="case-modal-grid">
         ${item.sections
-          .map(
-            (s) => `
-          <div class="case-modal-block">
-            <h4>${s.heading}</h4>
-            <p>${s.body}</p>
-          </div>
-        `
-          )
+          .map((s) => `<div class="case-modal-block"><h4>${s.heading}</h4><p>${s.body}</p></div>`)
           .join('')}
       </div>
-      <div class="case-stack-tags">
-        ${item.stack.map((t) => `<span>${t}</span>`).join('')}
-      </div>
+      <div class="case-stack-tags">${item.stack.map((t) => `<span>${t}</span>`).join('')}</div>
       <div style="display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
         <button type="button" class="cta-roll is-crimson" id="case-summon-cta" data-label="COMMISSION SIMILAR BUILD" data-arrow>
           COMMISSION SIMILAR BUILD
@@ -699,11 +958,9 @@ function initOverlays() {
   }
 
   caseClose?.addEventListener('click', closeCaseModal);
-  caseModal?.addEventListener('click', (e) => {
-    if (e.target === caseModal) closeCaseModal();
-  });
+  caseModal?.addEventListener('click', (e) => { if (e.target === caseModal) closeCaseModal(); });
 
-  // Project Summons / Contact Brief Console Modal
+  // Upgraded Project Summons Brief Console
   const nameIn = document.getElementById('brief-name');
   const emailIn = document.getElementById('brief-email');
   const scopeIn = document.getElementById('brief-scope');
@@ -714,6 +971,38 @@ function initOverlays() {
   const copyBtn = document.getElementById('brief-copy-btn');
   const dlBtn = document.getElementById('brief-download-btn');
   const formEl = document.getElementById('brief-form');
+  const readinessPct = document.getElementById('brief-readiness-pct');
+  const readinessFill = document.getElementById('brief-readiness-fill');
+  const scopeChoices = Array.from(document.querySelectorAll('.scope-choice'));
+
+  function selectScopeCard(val) {
+    if (scopeIn) scopeIn.value = val;
+    scopeChoices.forEach((btn) => {
+      const sel = btn.getAttribute('data-scope-val') === val;
+      btn.classList.toggle('is-selected', sel);
+      btn.setAttribute('aria-pressed', String(sel));
+    });
+    updateBriefPreview();
+  }
+
+  scopeChoices.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      audio.pulseTick();
+      selectScopeCard(btn.getAttribute('data-scope-val') || 'MONOLITH · Flagship Site');
+    });
+  });
+
+  document.querySelectorAll('[data-prompt]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      if (!goalsIn) return;
+      const snippet = chip.getAttribute('data-prompt') || '';
+      const sep = goalsIn.value.trim() ? '\n\n' : '';
+      goalsIn.value = goalsIn.value.trim() + sep + snippet;
+      goalsIn.focus();
+      audio.pulseTick();
+      updateBriefPreview();
+    });
+  });
 
   function formatBrief() {
     return [
@@ -721,8 +1010,8 @@ function initOverlays() {
       '========================================',
       `Name:     ${(nameIn?.value || '').trim() || '[Your name]'}`,
       `Email:    ${(emailIn?.value || '').trim() || '[Your email]'}`,
-      `Scope:    ${scopeIn?.value || 'Flagship Experience'}`,
-      `Timeline: ${timelineIn?.value || 'Flexible / Next 4–8 weeks'}`,
+      `Scope:    ${scopeIn?.value || 'MONOLITH · Flagship Site'}`,
+      `Timeline: ${timelineIn?.value || 'Standard · 4–8 weeks'}`,
       '----------------------------------------',
       'Project Vision & Goals:',
       (goalsIn?.value || '').trim() || '[Tell us what your brand should command on the web...]',
@@ -733,9 +1022,17 @@ function initOverlays() {
 
   function updateBriefPreview() {
     if (previewEl) previewEl.textContent = formatBrief();
+    const score =
+      1 +
+      ((nameIn?.value || '').trim().length > 0 ? 1 : 0) +
+      (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((emailIn?.value || '').trim()) ? 1 : 0) +
+      ((goalsIn?.value || '').trim().length > 10 ? 1 : 0);
+    const pct = Math.round((score / 4) * 100);
+    if (readinessPct) readinessPct.textContent = `${pct}%`;
+    if (readinessFill) readinessFill.style.width = `${pct}%`;
   }
 
-  [nameIn, emailIn, scopeIn, timelineIn, goalsIn].forEach((field) => {
+  [nameIn, emailIn, timelineIn, goalsIn].forEach((field) => {
     field?.addEventListener('input', updateBriefPreview);
     field?.addEventListener('change', updateBriefPreview);
   });
@@ -743,10 +1040,8 @@ function initOverlays() {
   function openBriefModal(presetScope) {
     if (!briefModal) return;
     if (menuOverlay?.classList.contains('is-open')) setMenuOpen(false);
-    if (presetScope && scopeIn) {
-      scopeIn.value = presetScope;
-    }
-    updateBriefPreview();
+    if (presetScope) selectScopeCard(presetScope);
+    else updateBriefPreview();
     if (statusEl) statusEl.textContent = '';
     briefModal.classList.add('is-open');
     briefModal.setAttribute('aria-hidden', 'false');
@@ -765,9 +1060,7 @@ function initOverlays() {
   }
 
   briefClose?.addEventListener('click', closeBriefModal);
-  briefModal?.addEventListener('click', (e) => {
-    if (e.target === briefModal) closeBriefModal();
-  });
+  briefModal?.addEventListener('click', (e) => { if (e.target === briefModal) closeBriefModal(); });
 
   document.querySelectorAll('[data-open-brief]').forEach((trigger) => {
     trigger.addEventListener('click', (e) => {
@@ -830,7 +1123,6 @@ function initOverlays() {
     window.location.href = mailto;
   });
 
-  // Global Escape & Dialog Tab Focus Trap
   window.addEventListener('keydown', (e) => {
     const activeDialog = briefModal?.classList.contains('is-open')
       ? briefModal
@@ -856,9 +1148,7 @@ function initOverlays() {
         )
       ).filter((el) => el.offsetParent !== null);
 
-      if (activeDialog === menuOverlay && menuBtn) {
-        focusables.unshift(menuBtn);
-      }
+      if (activeDialog === menuOverlay && menuBtn) focusables.unshift(menuBtn);
       if (focusables.length === 0) return;
 
       const first = focusables[0];
@@ -882,13 +1172,13 @@ function initOverlays() {
 }
 
 /* --------------------------------------------------------------------------
-   12. Custom Editorial Crosshair Cursor (Desktop Fine Pointer Only)
+   13. Custom Editorial Crosshair Cursor & Sound Toggle
    -------------------------------------------------------------------------- */
 function initCustomCursor() {
   const el = document.getElementById('studio-cursor');
   const ring = el?.querySelector('.studio-cursor-ring');
   const dot = el?.querySelector('.studio-cursor-dot');
-  if (!el || !ring || !dot || reducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
+  if (!el || !ring || !dot || reducedMotion || !finePointer) return;
 
   let tx = window.innerWidth * 0.5;
   let ty = window.innerHeight * 0.5;
@@ -902,7 +1192,6 @@ function initCustomCursor() {
     ry += (ty - ry) * 0.18;
     ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
     dot.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
-
     if (visible && (Math.abs(tx - rx) > 0.2 || Math.abs(ty - ry) > 0.2)) {
       rafId = requestAnimationFrame(tick);
     } else {
@@ -919,7 +1208,7 @@ function initCustomCursor() {
       const overInteractive =
         !overText &&
         target instanceof Element &&
-        Boolean(target.closest('a, button, [role="tab"], .work-stack'));
+        Boolean(target.closest('a, button, [role="tab"], .work-stack, .tier-card'));
 
       if (!visible) {
         visible = true;
@@ -945,9 +1234,6 @@ function initCustomCursor() {
   });
 }
 
-/* --------------------------------------------------------------------------
-   13. Sound Button Wiring & Boot Sequence
-   -------------------------------------------------------------------------- */
 function initSoundToggle() {
   const btns = document.querySelectorAll('[data-sound-toggle]');
   btns.forEach((btn) => {
@@ -964,19 +1250,22 @@ function initSoundToggle() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const { openCaseModal } = initOverlays();
+  const { openCaseModal, openBriefModal } = initOverlays();
   initWorksGallery(openCaseModal);
+  initStudioTiers(openBriefModal);
   hydrateRollingButtons();
   initStudioClocks();
-  initPolarityObserver();
+  initPolarityAndChapterRail();
   initManifestoStage();
+  initAboutWordScrub();
   initApproachStage();
-  initConvictionBurn();
   initFlowStage();
+  initMagneticButtons();
   initScrollReveals();
   initCustomCursor();
   initSoundToggle();
   initHeroShader(document.getElementById('hero-webgl'));
+  initEmberBurn(document.getElementById('ember-webgl'), document.getElementById('conviction'));
   initFooterSmoke(document.getElementById('footer-canvas'));
   runPreloader();
 });

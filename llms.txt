@@ -7,4 +7,6 @@
   - `01 · KURO ATELIER` — Flagship E-Commerce & Conversion Architecture
   - `02 · VELOX AUTOMOTIVE` — Brand Identity & Kinetic 3D Launch Experience
   - `03 · AETHER ACOUSTICS` — Product Showcase & Interactive Spatial Web
+  - `04 · NOCTURNE ARCHIVE` — Architectural Journal & Editorial Platform
+- **Starting Engagement Scopes:** `IGNITE` ($1,850), `MONOLITH` ($4,400), `BESPOKE` ($8,500+) — fixed upfront quotes, zero mandatory retainers.
 - **Architecture:** Zero-dependency native ES modules, WebGL2 GLSL shaders, real-time 3D wireframe & particle vortex engine, opt-in Web Audio API synthesizer, zero cookies, full reduced-motion parity.

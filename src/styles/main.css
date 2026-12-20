@@ -158,25 +158,49 @@ a {
 }
 
 /* ==========================================================================
-   Preloader (#intro) — Luminous Crimson Slash + Registration Frame + 000–100%
+   Preloader (#intro) — Split Crimson Curtain + Registration Frame + 000–100%
    ========================================================================== */
 .preloader {
   position: fixed;
   inset: 0;
   z-index: var(--z-preloader);
-  background: var(--obsidian);
+  background: transparent;
   color: var(--text-light);
   display: grid;
   place-items: center;
   overflow: hidden;
-  transition:
-    opacity 0.75s var(--ease-expo),
-    visibility 0.75s var(--ease-expo);
+  transition: visibility 0.95s ease;
+}
+.preloader-curtain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--obsidian);
+  z-index: 0;
+  transition: transform 0.92s var(--ease-expo);
+}
+.preloader-curtain.top {
+  top: 0;
+}
+.preloader-curtain.bot {
+  bottom: 0;
 }
 .preloader.is-done {
-  opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+.preloader.is-done .preloader-curtain.top {
+  transform: translateY(-102%);
+}
+.preloader.is-done .preloader-curtain.bot {
+  transform: translateY(102%);
+}
+.preloader.is-done .preloader-frame,
+.preloader.is-done .preloader-meta,
+.preloader.is-done .preloader-slash {
+  opacity: 0;
+  transition: opacity 0.35s ease;
 }
 
 .preloader-slash {
@@ -1300,7 +1324,7 @@ a {
 }
 @media (min-width: 960px) {
   .works-track {
-    height: 310vh;
+    height: 390vh;
   }
 }
 
@@ -1417,11 +1441,11 @@ a {
   .works-rail {
     flex-direction: row;
     flex-wrap: nowrap;
-    width: 300vw;
+    width: 400vw;
     gap: 0;
     padding: 0;
     will-change: transform;
-    transform: translate3d(var(--works-tx, 0px), 0, 0);
+    transform: translate3d(var(--works-tx, 0px), 0, 0) skewX(var(--works-skew, 0deg));
   }
 }
 
@@ -1849,45 +1873,45 @@ a {
 }
 
 /* ==========================================================================
-   STAGE 06: FIERY EMBER BURN NARRATIVE (#conviction) — Scroll-Scrubbed Burn Aperture
+   STAGE 06: FIERY EMBER BURN NARRATIVE (#conviction) — Real-Time WebGL Burn Shader
    ========================================================================== */
 .conviction {
   position: relative;
-  min-height: 115svh;
+  min-height: 112svh;
   background: var(--paper-warm);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(3rem, 5vw, 5rem) 0;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
   overflow: hidden;
 }
 
 .conviction-paper-card {
   position: relative;
-  width: min(1320px, 92vw);
-  min-height: 82svh;
+  width: min(1340px, 93vw);
+  min-height: 84svh;
   background: var(--paper-bright);
-  box-shadow: 0 36px 90px rgba(14, 13, 12, 0.16);
+  box-shadow: 0 36px 95px rgba(14, 13, 12, 0.18);
   display: flex;
   align-items: center;
   overflow: hidden;
 }
 
-/* Expanding Fiery Ember Burn Band */
+.ember-webgl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Foreground typography floating inside the real-time WebGL ember burn tear */
 .burn-band {
   position: relative;
+  z-index: 3;
   width: 100%;
   padding: clamp(3.5rem, 6.5vw, 6.5rem) clamp(1.75rem, 5vw, 5rem);
-  background:
-    radial-gradient(ellipse 68% 95% at 80% 52%, #d7141a 0%, #7d070c 46%, #140405 84%, #090606 100%);
   color: var(--paper);
-  transform: scaleY(var(--burn-scale, 0.94));
-  transition: transform 0.25s ease-out;
-  box-shadow:
-    0 -14px 36px 8px rgba(20, 8, 6, 0.82),
-    0 14px 36px 8px rgba(20, 8, 6, 0.82),
-    inset 0 3px 16px rgba(255, 72, 34, 0.92),
-    inset 0 -3px 16px rgba(255, 72, 34, 0.92);
 }
 
 /* Glowing Jagged Ember Edges top & bottom */
