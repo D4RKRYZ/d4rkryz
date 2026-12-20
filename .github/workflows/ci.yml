@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate D4RKRYZ Assets & Scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JS ES Module syntax
+        run: |
+          node --check src/js/studio-data.js
+          node --check src/js/audio-synth.js
+          node --check src/js/webgl-hero.js
+          node --check src/js/flow-vortex.js
+          node --check src/js/app.js
+          node --check worker/index.js
+      - name: Verify required files & artworks exist
+        run: |
+          test -f index.html
+          test -f favicon.svg
+          test -f wrangler.jsonc
+          test -f assets/images/editorial-monolith.jpg
+          test -f assets/images/editorial-halftone.jpg
+          test -f assets/images/flow-raven.jpg
+          test -f assets/images/work-kuro.jpg
+          test -f assets/images/work-velox.jpg
+          test -f assets/images/work-aether.jpg

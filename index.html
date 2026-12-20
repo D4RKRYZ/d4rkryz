@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D4RKRYZ — Shadow to Digital · Kinetic Web Design &amp; Brand Architecture</title>
+    <meta
+      name="description"
+      content="D4RKRYZ is an independent web design, brand architecture, and kinetic WebGL studio crafting unmistakable digital flagships engineered for sub-second speed."
+    />
+    <meta name="theme-color" content="#0b0b0b" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="D4RKRYZ" />
+    <meta property="og:title" content="D4RKRYZ — Shadow to Digital · Kinetic Web Design Studio" />
+    <meta
+      property="og:description"
+      content="Bespoke editorial polarity, real-time WebGL shaders, kinetic typography, and sub-second global edge websites."
+    />
+    <meta property="og:image" content="./assets/images/work-velox.jpg" />
+
+    <!-- Curated Editorial Typography Suite -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800&family=Cinzel:wght@400;500;600&family=Corinthia:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&family=Pinyon+Script&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "DesignAgency",
+        "name": "D4RKRYZ",
+        "description": "Independent web design, brand architecture, and kinetic WebGL engineering studio.",
+        "knowsAbout": [
+          "Web Design",
+          "Brand Architecture",
+          "Creative Direction",
+          "WebGL Shaders",
+          "Interactive Motion Engineering",
+          "Cloudflare Edge Delivery"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Custom Polarity-Aware Crosshair Cursor -->
+    <div id="studio-cursor" class="studio-cursor" data-polarity="dark" aria-hidden="true">
+      <div class="studio-cursor-ring"></div>
+      <div class="studio-cursor-dot"></div>
+    </div>
+
+    <!-- Preloader (#preloader) -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+      <div class="preloader-slash"></div>
+      <div class="preloader-frame">
+        <span class="preloader-sig">D4rkryz.</span>
+        <span id="preloader-pct" class="preloader-pct">0%</span>
+      </div>
+      <div class="preloader-meta">
+        <span>SHADOW TO DIGITAL · STUDIO ARCHIVE</span>
+        <span data-clock-time>Studio Time (UTC)</span>
+      </div>
+    </div>
+
+    <!-- Persistent Floating Corner HUD -->
+    <header id="studio-hud" class="hud is-hidden-brand" data-polarity="dark">
+      <a href="#hero" class="hud-brand" aria-label="D4RKRYZ — Back to top">
+        <span class="hud-script">D4rkryz.</span>
+        <span class="hud-tagline">Web Design · Art Direction · WebGL</span>
+      </a>
+      <div class="hud-controls">
+        <button
+          type="button"
+          class="sound-btn"
+          data-sound-toggle
+          aria-pressed="false"
+          aria-label="Toggle ambient studio soundscape"
+        >
+          <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span data-sound-label>SOUND OFF</span>
+        </button>
+
+        <button
+          id="menu-toggle-btn"
+          type="button"
+          class="menu-pill"
+          aria-expanded="false"
+          aria-controls="menu-overlay"
+        >
+          <span class="menu-pill-text">
+            <span class="menu-pill-layer main">MENU</span>
+            <span class="menu-pill-layer alt">CLOSE</span>
+          </span>
+          <span class="menu-pill-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- ==================================================================
+           STAGE 01: HERO — Dark Crimson WebGL Silk Atmosphere
+           ================================================================== -->
+      <section id="hero" class="hero" data-polarity="dark" aria-label="D4RKRYZ Introduction">
+        <canvas id="hero-webgl" class="hero-canvas" aria-hidden="true"></canvas>
+
+        <nav class="hero-topbar" aria-label="Primary sections">
+          <ul class="hero-nav-grid">
+            <li><a href="#hero">TOP</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#works">WORKS</a></li>
+            <li><a href="#approach">APPROACH</a></li>
+            <li><a href="#flow">FLOW</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+          </ul>
+        </nav>
+
+        <div class="hero-stage">
+          <h1 class="hero-thesis">
+            SHADOW TO <strong>DIGITAL.</strong><br />
+            ONLY THE CRAFT<br />
+            STAYS <strong>HUMAN.</strong>
+          </h1>
+
+          <div class="hero-vertical-pillar" aria-hidden="false">
+            <p class="hero-vertical-glyph" lang="ja">変わらないのは、人の意志だけ。</p>
+            <p class="hero-vertical-note">
+              The only thing that never changes is the resolve to move people.
+            </p>
+          </div>
+          <div></div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-signature-wrap">
+            <span class="hero-signature" aria-hidden="true">D4rkryz.</span>
+          </div>
+
+          <div class="hero-telemetry">
+            <div class="clock-readout">
+              <div><span class="plus">+</span><span data-clock-time>Studio Time (UTC)</span></div>
+              <div><span class="plus">+</span><span data-clock-phase>Nocturne Watch</span></div>
+            </div>
+
+            <button
+              type="button"
+              class="cta-roll on-dark"
+              data-open-brief="Flagship Experience"
+              data-label="CONTACT US"
+              data-arrow
+            >
+              CONTACT US
+            </button>
+
+            <p class="hero-studio-caption">
+              D4RKRYZ — Independent Design &amp; Engineering Studio<br />
+              ART BRANDING / WEB DESIGN / KINETIC WEBGL
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Organic Ink-Tear Transition: Dark -> Light Paper -->
+      <div class="ink-tear-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none">
+          <path
+            d="M0 110V58C82 40 132 74 218 52C302 30 356 16 442 44C520 69 595 20 688 38C785 57 860 12 962 36C1060 59 1138 24 1236 46C1315 64 1384 32 1440 26V110H0Z"
+            fill="#d7141a"
+            fill-opacity="0.32"
+          />
+          <path
+            d="M0 110V68C95 48 158 84 246 60C336 35 408 26 492 58C572 88 648 28 742 52C835 76 922 22 1020 48C1118 74 1205 34 1296 58C1360 74 1404 46 1440 42V110H0Z"
+            fill="#f2f0ec"
+          />
+        </svg>
+      </div>
+
+      <!-- ==================================================================
+           STAGE 02: LIGHT EDITORIAL MANIFESTO — SHADOW To DIGITAL + Change!
+           ================================================================== -->
+      <section
+        id="manifesto"
+        class="manifesto"
+        data-polarity="light"
+        aria-label="Editorial Manifesto"
+      >
+        <div class="manifesto-art-layer" aria-hidden="true">
+          <img
+            class="manifesto-art edition-a"
+            src="./assets/images/editorial-monolith.jpg"
+            alt=""
+            loading="eager"
+          />
+          <img
+            class="manifesto-art edition-b"
+            src="./assets/images/editorial-halftone.jpg"
+            alt=""
+            loading="lazy"
+          />
+          <div class="manifesto-paper-wash"></div>
+        </div>
+
+        <div class="manifesto-header">
+          <div class="manifesto-edition-label">
+            <strong id="edition-name">EDITION I — ARCHITECTURAL MONOLITH</strong><br />
+            D4RKRYZ DESIGN SYSTEMS / EDITORIAL POLARITY
+          </div>
+          <div class="manifesto-edition-label" style="text-align:right;">
+            <strong>00 · MANIFESTO</strong><br />
+            CLICK CORNER RIBBON TO SHIFT PLATE
+          </div>
+        </div>
+
+        <div class="manifesto-center">
+          <div id="obsidian-aperture" class="obsidian-aperture" aria-hidden="true">
+            <div class="aperture-crosshair"></div>
+            <div class="aperture-blade blade-top"></div>
+            <div class="aperture-blade blade-right"></div>
+            <div class="aperture-blade blade-bottom"></div>
+            <div class="aperture-blade blade-left"></div>
+            <div class="aperture-core">
+              <span class="aperture-petal p1"></span>
+              <span class="aperture-petal p2"></span>
+              <span class="aperture-petal p3"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="manifesto-display-wrap" data-reveal>
+          <p class="manifesto-eyebrow">ONLY THE CRAFT STAYS HUMAN.</p>
+          <h2 class="manifesto-headline">
+            <span>SHADOW</span>
+            <span class="manifesto-to">To</span>
+            <span>DIGITAL</span>
+          </h2>
+        </div>
+
+        <button
+          id="change-edition-btn"
+          type="button"
+          class="change-ribbon"
+          aria-label="Toggle editorial background print between Architectural Monolith and Halftone Lithograph"
+        >
+          <span class="change-ribbon-strip">
+            <span class="change-ribbon-text">Change!</span>
+          </span>
+        </button>
+      </section>
+
+      <!-- Organic Ink-Tear Transition: Light Paper -> Obsidian -->
+      <div class="ink-tear-divider to-dark" aria-hidden="true">
+        <svg viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none">
+          <path
+            d="M0 110V46C88 76 164 26 254 54C344 82 414 18 518 48C618 76 706 16 804 44C902 72 992 22 1094 52C1196 82 1282 28 1368 48C1404 56 1426 42 1440 36V110H0Z"
+            fill="#0e0d0d"
+          />
+        </svg>
+      </div>
+
+      <!-- ==================================================================
+           STAGE 03: ABOUT — Total Creation. (Obsidian Stage)
+           ================================================================== -->
+      <section id="about" class="about" data-polarity="dark" aria-labelledby="about-heading">
+        <div class="about-inner">
+          <div class="about-title-row" data-reveal>
+            <div class="about-giant" id="about-heading">
+              ABOUT
+              <span class="about-script-overlap">Total Creation.</span>
+            </div>
+            <span class="section-index-num" aria-hidden="true">01</span>
+          </div>
+
+          <p class="about-lead" data-reveal style="--delay: 0.08s">
+            A studio that decodes intent—and engineers digital flagships built to command attention.
+          </p>
+
+          <div class="hairline-draw" aria-hidden="true"></div>
+
+          <div class="about-cols">
+            <div class="about-col" data-reveal style="--delay: 0.14s">
+              <p class="about-col-lead">Beyond decoration. Architecture for high-conviction brands.</p>
+              <p>
+                D4RKRYZ is an independent web design and kinetic engineering studio. We treat a
+                website as the architectural flagship of a company—never a disposable marketing
+                template stitched together from generic blocks.
+              </p>
+              <p>
+                We begin with positioning, visual territory, and conversion architecture, then craft
+                bespoke typography, tactile motion, and clean production code as a single unbroken
+                discipline.
+              </p>
+            </div>
+
+            <div class="about-col" data-reveal style="--delay: 0.22s">
+              <p class="about-col-lead">Bespoke art direction paired with ruthless edge performance.</p>
+              <p>
+                From custom WebGL shaders and editorial storytelling to sub-second static Cloudflare
+                deployments, every interaction is calibrated for real devices, real keyboards, and
+                real revenue outcomes.
+              </p>
+              <p>
+                Zero agency layers, zero recurring platform lock-in, and 100% portable code
+                ownership from day one.
+              </p>
+            </div>
+          </div>
+
+          <div class="about-pillars-strip" data-reveal style="--delay: 0.28s">
+            <span>Brand Architecture</span>
+            <span>Editorial Web Design</span>
+            <span>Kinetic WebGL &amp; Motion</span>
+            <span>Conversion Engineering</span>
+            <span>Cloudflare Edge Deploy</span>
+          </div>
+
+          <div class="scroll-cue" aria-hidden="true">SCROLL ↓</div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           STAGE 04: WORKS — Pinned Horizontal Emakimono Gallery + Fanned Stacks
+           ================================================================== -->
+      <section id="works" class="works-track" data-polarity="light" aria-label="Selected Works">
+        <div class="works-sticky">
+          <div id="emakimono-axis" class="emakimono-axis" aria-hidden="true"></div>
+
+          <div class="works-header">
+            <span class="works-kicker">02 · SELECTED FLAGSHIPS — SCROLL TO UNFURL</span>
+            <div class="works-nav-pills" role="group" aria-label="Jump to case study">
+              <button type="button" class="works-pill is-active" aria-pressed="true">01 · KURO</button>
+              <button type="button" class="works-pill" aria-pressed="false">02 · VELOX</button>
+              <button type="button" class="works-pill" aria-pressed="false">03 · AETHER</button>
+            </div>
+          </div>
+
+          <div class="works-viewport">
+            <div id="works-rail" class="works-rail"></div>
+          </div>
+
+          <div class="works-progress-bar" aria-hidden="true">
+            <div id="works-progress-fill" class="works-progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           STAGE 05: APPROACH — Misty Paper + Floating Crimson Petals + Chamfered Card
+           ================================================================== -->
+      <section
+        id="approach"
+        class="approach"
+        data-polarity="light"
+        aria-labelledby="approach-heading"
+      >
+        <svg class="approach-arc-svg" viewBox="0 0 1440 900" fill="none" aria-hidden="true">
+          <circle cx="960" cy="450" r="390" stroke="rgba(14,13,12,0.08)" stroke-width="1" />
+          <circle cx="960" cy="450" r="560" stroke="rgba(215,20,26,0.09)" stroke-width="1" stroke-dasharray="4 8" />
+        </svg>
+
+        <span class="mist-petal mp-1" aria-hidden="true"></span>
+        <span class="mist-petal mp-2" aria-hidden="true"></span>
+        <span class="mist-petal mp-3" aria-hidden="true"></span>
+
+        <div class="approach-inner">
+          <div data-reveal>
+            <p class="approach-kicker">03 · APPROACH</p>
+            <h2 id="approach-heading" class="approach-headline">
+              Design begins<br />with alignment.
+            </h2>
+            <p class="approach-sub">
+              Great websites are never accidental. When strategy, visual polarity, and live code
+              move in lockstep, the result feels inevitable—and unforgettable.
+            </p>
+            <div id="approach-tabs" class="approach-tabs" role="tablist" aria-label="Approach disciplines"></div>
+          </div>
+
+          <div data-reveal style="--delay: 0.14s">
+            <article id="approach-card" class="chamfer-card" role="tabpanel" aria-live="polite"></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           STAGE 06: FIERY EMBER BURN NARRATIVE — Scroll-Scrubbed Burn Aperture
+           ================================================================== -->
+      <section
+        id="conviction"
+        class="conviction"
+        data-polarity="light"
+        aria-label="Studio Conviction"
+      >
+        <div class="conviction-paper-card">
+          <div id="burn-band" class="burn-band">
+            <div class="burn-edge top" aria-hidden="true">
+              <svg viewBox="0 0 1440 26" preserveAspectRatio="none" fill="none">
+                <path
+                  d="M0 14 L52 6 L112 18 L184 8 L256 16 L338 5 L418 19 L504 7 L586 15 L672 4 L758 18 L844 7 L932 16 L1018 5 L1106 18 L1194 8 L1284 15 L1366 6 L1440 13"
+                  stroke="#ff4b2b"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+
+            <div class="ember-sparks" aria-hidden="true">
+              <i style="left:12%; --dur:4.6s; --del:-0.6s; --drift:26px;"></i>
+              <i style="left:28%; --dur:3.9s; --del:-2.1s; --drift:-18px;"></i>
+              <i style="left:44%; --dur:5.2s; --del:-1.3s; --drift:32px;"></i>
+              <i style="left:62%; --dur:4.1s; --del:-3.0s; --drift:-22px;"></i>
+              <i style="left:78%; --dur:4.8s; --del:-0.9s; --drift:18px;"></i>
+              <i style="left:90%; --dur:3.7s; --del:-2.6s; --drift:-14px;"></i>
+            </div>
+
+            <div class="burn-inner">
+              <div class="burn-monogram" data-reveal>
+                <svg
+                  class="burn-kanji-svg"
+                  viewBox="0 0 240 240"
+                  fill="none"
+                  aria-label="D4RKRYZ Crimson Seal"
+                >
+                  <path
+                    d="M36 52 C68 44 106 42 138 56 C168 70 176 102 162 134 C146 168 106 184 58 186"
+                    stroke="#fff8f2"
+                    stroke-width="11"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M62 48 L48 194"
+                    stroke="#fff8f2"
+                    stroke-width="12"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M114 98 L196 196"
+                    stroke="#fff8f2"
+                    stroke-width="9"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M188 46 C158 84 128 118 82 152"
+                    stroke="#ff6c4f"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="194" cy="54" r="7" fill="#fff8f2" />
+                </svg>
+                <span class="burn-tag">CONVICTION · D4RKRYZ</span>
+              </div>
+
+              <div class="burn-copy" data-reveal style="--delay: 0.12s">
+                <h2>Organize the chaos.<br />Give human ambition an unmistakable form.</h2>
+                <p>
+                  Mediums evolve relentlessly—from ink and movable type, to static grids, to
+                  real-time WebGL and AI-assisted production. Tools multiply speed, yet they never
+                  replace taste, restraint, or courage.
+                </p>
+                <p>
+                  At D4RKRYZ, we harness modern engineering so every ounce of creative energy flows
+                  into what actually moves people: silhouette, rhythm, story, and precision.
+                </p>
+                <p class="burn-italic">
+                  Tools accelerate. AI assists. Human conviction defines what endures.
+                </p>
+              </div>
+            </div>
+
+            <div class="burn-edge bottom" aria-hidden="true">
+              <svg viewBox="0 0 1440 26" preserveAspectRatio="none" fill="none">
+                <path
+                  d="M0 14 L64 7 L134 19 L212 6 L296 17 L378 7 L468 18 L554 5 L642 16 L728 6 L816 19 L906 8 L992 16 L1082 5 L1172 17 L1264 7 L1352 16 L1440 11"
+                  stroke="#ff4b2b"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           STAGE 07: FLOW — ALIGN FLOW Modular Grid + 3D Wireframe/Particle Vortex
+           ================================================================== -->
+      <section id="flow" class="flow-title-stage" data-polarity="dark" aria-labelledby="flow-heading">
+        <img
+          class="flow-raven-bg"
+          src="./assets/images/flow-raven.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+        />
+
+        <div class="flow-frame-box" data-reveal>
+          <span class="flow-cross tl" aria-hidden="true">+</span>
+          <span class="flow-cross tr" aria-hidden="true">+</span>
+          <span class="flow-cross bl" aria-hidden="true">+</span>
+          <span class="flow-cross br" aria-hidden="true">+</span>
+
+          <h2 id="flow-heading" class="flow-align-heading">
+            ALIGN
+            <span class="indent">FLOW</span>
+          </h2>
+          <p class="flow-align-sub">04 · FOUR DISCIPLINED PHASES FROM SIGNAL TO GLOBAL LAUNCH</p>
+        </div>
+      </section>
+
+      <div id="flow-vortex-track" class="flow-vortex-track" data-polarity="dark">
+        <section class="flow-vortex-stage" aria-label="Four-Phase Process">
+          <canvas id="flow-vortex-canvas" class="flow-vortex-canvas" aria-hidden="true"></canvas>
+
+          <div class="flow-vortex-content">
+            <div aria-hidden="true"></div>
+            <div id="flow-panel" class="flow-panel" data-reveal>
+              <p id="flow-step-index" class="flow-step-index">01 / 04</p>
+              <p id="flow-step-echo" class="flow-step-echo" lang="ja">本質を見抜く。</p>
+              <h3 id="flow-step-title" class="flow-step-title">DISTILL THE SIGNAL.</h3>
+              <p id="flow-step-desc" class="flow-step-desc"></p>
+              <div
+                id="flow-step-selector"
+                class="flow-step-selector"
+                role="group"
+                aria-label="Select process phase"
+              ></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================================================================
+           STAGE 08: ENGINEERING STANDARDS & CONTACT SUMMONS (Crisp Light Gallery)
+           ================================================================== -->
+      <section
+        id="contact"
+        class="standards-contact"
+        data-polarity="light"
+        aria-labelledby="contact-heading"
+      >
+        <div class="standards-inner">
+          <div class="standards-header" data-reveal>
+            <p class="standards-kicker">05 · ENGINEERING BENCHMARKS</p>
+            <h2 class="standards-title">Craft measured in real browser physics.</h2>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-frame">
+              <span class="ln h t" aria-hidden="true"></span>
+              <span class="ln h b" aria-hidden="true"></span>
+              <span class="ln v l" aria-hidden="true"></span>
+              <span class="ln v r" aria-hidden="true"></span>
+              <p class="metric-tag">STANDARD 01 · MOTION ENGINE</p>
+              <p class="metric-value">
+                <span data-count-to="60" data-decimals="0">60</span><span class="unit">FPS</span>
+              </p>
+              <p class="metric-desc">
+                GPU-composited shaders, dt-normalized springs, and automatic off-screen pause keep
+                scroll and hover silky smooth.
+              </p>
+            </article>
+
+            <article class="metric-frame">
+              <span class="ln h t" aria-hidden="true"></span>
+              <span class="ln h b" aria-hidden="true"></span>
+              <span class="ln v l" aria-hidden="true"></span>
+              <span class="ln v r" aria-hidden="true"></span>
+              <p class="metric-tag">STANDARD 02 · EDGE DELIVERY</p>
+              <p class="metric-value">
+                <span data-count-to="1.0" data-decimals="1" data-prefix="< ">&lt; 1.0</span
+                ><span class="unit">SEC</span>
+              </p>
+              <p class="metric-desc">
+                Zero CMS bloat. Deployed directly on Cloudflare Workers global edge assets with
+                immutable caching and crisp Core Web Vitals.
+              </p>
+            </article>
+
+            <article class="metric-frame">
+              <span class="ln h t" aria-hidden="true"></span>
+              <span class="ln h b" aria-hidden="true"></span>
+              <span class="ln v l" aria-hidden="true"></span>
+              <span class="ln v r" aria-hidden="true"></span>
+              <p class="metric-tag">STANDARD 03 · CODE OWNERSHIP</p>
+              <p class="metric-value">
+                <span data-count-to="100" data-decimals="0">100</span><span class="unit">%</span>
+              </p>
+              <p class="metric-desc">
+                Every client owns a clean, documented Git repository with zero proprietary builder
+                lock-in and zero mandatory monthly retainers.
+              </p>
+            </article>
+          </div>
+
+          <!-- Iconic Contact Summons -->
+          <div class="contact-summons" data-reveal>
+            <p class="contact-brush-script" aria-hidden="true">Contact</p>
+            <h2 id="contact-heading" class="contact-manifesto-stack">
+              Tools Change.<br />
+              Brush, Type, Code, AI.<br />
+              Only The Craft To Move People<br />
+              Stays The Same.
+              <span class="gap-line">Now It Is Your Turn<br />To Summon D4RKRYZ.</span>
+            </h2>
+
+            <p class="contact-ink-highlight">
+              We craft websites that command attention and outlive trends.
+            </p>
+
+            <div class="contact-double-rule" aria-hidden="true">
+              <div class="thick"></div>
+              <div class="thin"></div>
+            </div>
+
+            <button
+              type="button"
+              class="contact-giant-btn"
+              data-open-brief="Flagship Experience"
+            >
+              CONTACT US
+            </button>
+            <p class="contact-sub-note">
+              OPENS INTERACTIVE PROJECT SUMMONS CONSOLE · ZERO TRACKING · DIRECT RESPONSE
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================================================================
+         STAGE 09: OBSIDIAN FOOTER + CROSSHAIR REGISTRATION + GIANT MARQUEE
+         ================================================================== -->
+    <footer class="studio-footer" data-polarity="dark">
+      <canvas id="footer-canvas" class="footer-canvas" aria-hidden="true"></canvas>
+
+      <div class="footer-reg-bar" aria-hidden="true">
+        <span>+</span>
+        <span class="rule"></span>
+        <span>+</span>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-colophon">
+          <h3>D4RKRYZ STUDIO</h3>
+          <p>
+            Independent Web Design &amp; Kinetic Engineering<br />
+            ART BRANDING / DESIGN / WEBGL DEVELOPMENT
+          </p>
+          <a href="#contact" class="footer-email" data-open-brief="Flagship Experience">
+            studio@d4rkryz.com
+          </a>
+          <p style="margin-top: 1.5rem; font-size: 0.68rem; opacity: 0.6;">
+            © 2026 D4RKRYZ Studio. All Rights Reserved.
+          </p>
+        </div>
+
+        <div class="footer-center-target" aria-hidden="true">
+          <div class="stem"></div>
+          <div class="node"></div>
+        </div>
+
+        <div class="footer-right">
+          <ul class="footer-nav">
+            <li><a href="#hero">TOP</a></li>
+            <li><a href="#works">WORKS</a></li>
+            <li><a href="#flow">FLOW</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#approach">APPROACH</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+          </ul>
+
+          <div class="clock-readout">
+            <div><span class="plus">+</span><span data-clock-time>Studio Time (UTC)</span></div>
+            <div><span class="plus">+</span><span data-clock-phase>Nocturne Watch</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-marquee" aria-hidden="true">
+        <div class="footer-marquee-track">
+          <span>CRAFT ENDURES BEYOND EVERY MEDIUM · DESIGNED TO COMMAND ATTENTION · </span>
+          <span>CRAFT ENDURES BEYOND EVERY MEDIUM · DESIGNED TO COMMAND ATTENTION · </span>
+        </div>
+      </div>
+
+      <p class="footer-bottom-caption">
+        SHADOW TO DIGITAL — ONLY THE CRAFT STAYS HUMAN.
+      </p>
+
+      <div class="footer-reg-bar" aria-hidden="true">
+        <span>+</span>
+        <span class="rule"></span>
+        <span>+</span>
+      </div>
+    </footer>
+
+    <!-- ==================================================================
+         FULL-SCREEN ORGANIC INK-FLOOD MENU OVERLAY
+         ================================================================== -->
+    <div
+      id="menu-overlay"
+      class="menu-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site navigation"
+      aria-hidden="true"
+      inert
+    >
+      <div class="menu-overlay-inner">
+        <div>
+          <p class="menu-sidebar-kicker">D4RKRYZ · NAVIGATION INDEX</p>
+          <ul class="menu-primary-nav">
+            <li>
+              <a href="#hero">
+                <span class="menu-nav-idx">00</span>
+                <span class="menu-nav-label">TOP</span>
+              </a>
+            </li>
+            <li>
+              <a href="#manifesto">
+                <span class="menu-nav-idx">01</span>
+                <span class="menu-nav-label">MANIFESTO</span>
+              </a>
+            </li>
+            <li>
+              <a href="#about">
+                <span class="menu-nav-idx">02</span>
+                <span class="menu-nav-label">ABOUT</span>
+              </a>
+            </li>
+            <li>
+              <a href="#works">
+                <span class="menu-nav-idx">03</span>
+                <span class="menu-nav-label">WORKS</span>
+              </a>
+            </li>
+            <li>
+              <a href="#approach">
+                <span class="menu-nav-idx">04</span>
+                <span class="menu-nav-label">APPROACH</span>
+              </a>
+            </li>
+            <li>
+              <a href="#flow">
+                <span class="menu-nav-idx">05</span>
+                <span class="menu-nav-label">FLOW</span>
+              </a>
+            </li>
+          </ul>
+
+          <div style="margin-top: 2.5rem; display:flex; flex-wrap:wrap; align-items:center; gap: 1.5rem;">
+            <button
+              type="button"
+              class="cta-roll is-crimson"
+              data-open-brief="Flagship Experience"
+              data-label="SUMMON D4RKRYZ"
+              data-arrow
+            >
+              SUMMON D4RKRYZ
+            </button>
+            <div class="clock-readout">
+              <div><span class="plus">+</span><span data-clock-time>Studio Time (UTC)</span></div>
+              <div><span class="plus">+</span><span data-clock-phase>Nocturne Watch</span></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="menu-sidebar">
+          <p class="menu-sidebar-kicker">EDITION NOTE · SHADOW TO DIGITAL</p>
+          <img
+            class="menu-sidebar-art"
+            src="./assets/images/editorial-halftone.jpg"
+            alt="D4RKRYZ Halftone Lithograph Study"
+            loading="lazy"
+          />
+          <h3 class="menu-sidebar-title">Dual-Polarity Craft Architecture</h3>
+          <p class="menu-sidebar-body">
+            Inspired by the timeless tension between traditional ink printmaking and modern
+            real-time GPU graphics. Built with zero tracking, zero cookies, and sub-second static
+            Cloudflare delivery.
+          </p>
+          <button
+            id="specs-toggle-btn"
+            type="button"
+            class="cta-roll on-dark"
+            aria-expanded="false"
+            aria-controls="specs-drawer"
+            data-label="SYSTEM SPECS & CRAFT"
+            data-arrow
+          >
+            SYSTEM SPECS &amp; CRAFT
+          </button>
+          <div id="specs-drawer" class="specs-drawer"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         FROSTED OBSIDIAN-GLASS CASE STUDY MODAL
+         ================================================================== -->
+    <div
+      id="case-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Case study details"
+      aria-hidden="true"
+      inert
+    >
+      <div class="modal-panel">
+        <button id="case-modal-close" type="button" class="modal-close">CLOSE ×</button>
+        <div id="case-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         PROJECT SUMMONS / INTERACTIVE BRIEF CONSOLE MODAL
+         ================================================================== -->
+    <div
+      id="brief-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="brief-modal-title"
+      aria-hidden="true"
+      inert
+    >
+      <div class="modal-panel">
+        <button id="brief-modal-close" type="button" class="modal-close">CLOSE ×</button>
+        <p class="menu-sidebar-kicker">D4RKRYZ · PROJECT SUMMONS CONSOLE</p>
+        <h2
+          id="brief-modal-title"
+          style="font-family: var(--font-serif); font-size: clamp(1.8rem, 3.2vw, 2.7rem); font-weight: 500;"
+        >
+          Initiate your digital flagship.
+        </h2>
+
+        <div class="brief-grid">
+          <form id="brief-form" novalidate>
+            <div class="field-group">
+              <label for="brief-name">Your Name</label>
+              <input
+                id="brief-name"
+                class="field-input"
+                type="text"
+                placeholder="Alex Vance"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="brief-email">Email Address</label>
+              <input
+                id="brief-email"
+                class="field-input"
+                type="email"
+                placeholder="alex@company.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="brief-scope">Project Scope</label>
+              <select id="brief-scope" class="field-select">
+                <option value="Launch Landing Page">Launch Landing Page</option>
+                <option value="Flagship Experience" selected>Flagship Experience</option>
+                <option value="Website Redesign">Website Redesign</option>
+                <option value="Custom WebGL / Brand">Custom WebGL / Brand</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="brief-timeline">Target Launch Window</label>
+              <select id="brief-timeline" class="field-select">
+                <option value="Urgent · 2–4 weeks">Urgent · 2–4 weeks</option>
+                <option value="Standard · 4–8 weeks" selected>Standard · 4–8 weeks</option>
+                <option value="Exploratory · Next quarter">Exploratory · Next quarter</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="brief-goals">Vision &amp; Objectives</label>
+              <textarea
+                id="brief-goals"
+                class="field-textarea"
+                rows="4"
+                placeholder="Tell us about your brand, audience, and what this site needs to achieve..."
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="cta-roll is-crimson"
+              data-label="OPEN EMAIL DRAFT"
+              data-arrow
+            >
+              OPEN EMAIL DRAFT
+            </button>
+          </form>
+
+          <div class="brief-preview-box">
+            <div>
+              <p class="menu-sidebar-kicker" style="margin-bottom:0.65rem;">LIVE BRIEF PAYLOAD · UTF-8</p>
+              <pre id="brief-preview" class="brief-preview-pre"></pre>
+            </div>
+            <div>
+              <div class="brief-actions">
+                <button
+                  id="brief-copy-btn"
+                  type="button"
+                  class="cta-roll on-dark"
+                  data-label="COPY BRIEF"
+                >
+                  COPY BRIEF
+                </button>
+                <button
+                  id="brief-download-btn"
+                  type="button"
+                  class="cta-roll on-dark"
+                  data-label="DOWNLOAD .TXT"
+                >
+                  DOWNLOAD .TXT
+                </button>
+              </div>
+              <p id="brief-status" class="brief-status" role="status" aria-live="polite" style="margin-top:0.75rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+# D4RKRYZ — Independent Web Design & Kinetic Engineering Studio
+
+> Shadow to Digital. Only the Craft Stays Human.
+
+- **Specialties:** Brand Architecture, Editorial Web Design, Custom WebGL Shaders, Interactive Motion Systems, Cloudflare Edge Deployment
+- **Selected Flagships:**
+  - `01 · KURO ATELIER` — Flagship E-Commerce & Conversion Architecture
+  - `02 · VELOX AUTOMOTIVE` — Brand Identity & Kinetic 3D Launch Experience
+  - `03 · AETHER ACOUSTICS` — Product Showcase & Interactive Spatial Web
+- **Architecture:** Zero-dependency native ES modules, WebGL2 GLSL shaders, real-time 3D wireframe & particle vortex engine, opt-in Web Audio API synthesizer, zero cookies, full reduced-motion parity.
