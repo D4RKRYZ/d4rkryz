@@ -21,7 +21,7 @@ export function initFlowVortex(canvas, onTelemetry) {
   const curState = { ...targetState };
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
-  const PARTICLE_COUNT = 2600;
+  const PARTICLE_COUNT = 1400;
   const particles = new Float32Array(PARTICLE_COUNT * 5);
   for (let i = 0; i < PARTICLE_COUNT; i++) {
     const o = i * 5;
@@ -42,7 +42,7 @@ export function initFlowVortex(canvas, onTelemetry) {
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     width = Math.max(1, rect.width);
     height = Math.max(1, rect.height);
     canvas.width = Math.floor(width * dpr);

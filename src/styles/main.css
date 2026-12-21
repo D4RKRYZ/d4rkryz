@@ -671,10 +671,10 @@ a {
 /* Reveal Animations */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(16px);
   transition:
-    opacity 0.9s var(--ease-expo),
-    transform 0.95s var(--ease-expo);
+    opacity 0.8s var(--ease-editorial),
+    transform 0.85s var(--ease-editorial);
   transition-delay: var(--delay, 0s);
 }
 [data-reveal].is-in {
@@ -1026,9 +1026,8 @@ a {
   position: absolute;
   inset: 17%;
   overflow: hidden;
-  border: 1px solid rgba(14, 13, 12, 0.12);
-  background: rgba(242, 240, 236, 0.45);
-  backdrop-filter: blur(4px);
+  border: 1px solid rgba(14, 13, 12, 0.14);
+  background: rgba(242, 240, 236, 0.78);
   display: grid;
   place-items: center;
 }
@@ -1765,8 +1764,7 @@ a {
   display: flex;
   align-items: center;
   gap: 1rem;
-  background: rgba(255, 255, 255, 0.56);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.88);
   border: 1px solid rgba(14, 13, 12, 0.12);
   padding: 0.95rem 1.2rem;
   text-align: left;
@@ -1816,13 +1814,12 @@ a {
 /* Chamfered-Corner Architectural Detail Card */
 .chamfer-card {
   position: relative;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.94);
   padding: clamp(2rem, 4vw, 3.5rem);
   clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 34px 100%, 0 calc(100% - 34px));
-  box-shadow: 0 32px 70px rgba(14, 13, 12, 0.12);
-  border: 1px solid rgba(14, 13, 12, 0.12);
-  transition: opacity 0.35s ease;
+  box-shadow: 0 24px 60px rgba(14, 13, 12, 0.09);
+  border: 1px solid rgba(14, 13, 12, 0.1);
+  transition: opacity 0.3s ease;
 }
 .chamfer-card.is-switching {
   opacity: 0.35;
@@ -2179,11 +2176,10 @@ a {
 }
 
 .flow-panel {
-  background: rgba(8, 7, 7, 0.64);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 9, 9, 0.88);
   border: 1px solid rgba(242, 240, 236, 0.12);
-  padding: clamp(1.85rem, 3.8vw, 3.25rem);
-  transition: opacity 0.35s ease;
+  padding: clamp(2rem, 4vw, 3.4rem);
+  transition: opacity 0.3s ease;
 }
 .flow-panel.is-switching {
   opacity: 0.4;

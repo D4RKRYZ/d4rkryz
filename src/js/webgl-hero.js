@@ -47,11 +47,11 @@ float noise(vec2 p) {
 
 float fbm(vec2 p) {
   float v = 0.0;
-  float amp = 0.52;
+  float amp = 0.54;
   mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
-  for (int i = 0; i < 5; i++) {
+  for (int i = 0; i < 4; i++) {
     v += amp * noise(p);
-    p = rot * p * 2.03 + vec2(1.7, 9.2);
+    p = rot * p * 2.02 + vec2(1.7, 9.2);
     amp *= 0.5;
   }
   return v;
@@ -194,7 +194,7 @@ export function initHeroShader(canvas) {
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     const w = Math.max(1, Math.floor(rect.width * dpr));
     const h = Math.max(1, Math.floor(rect.height * dpr));
     if (canvas.width !== w || canvas.height !== h) {

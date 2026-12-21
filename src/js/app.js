@@ -13,7 +13,8 @@ import { StudioAudio } from './audio-synth.js';
 import { initHeroShader } from './webgl-hero.js';
 import { initEmberBurn } from './ember-burn.js';
 import { initFlowVortex, initFooterSmoke } from './flow-vortex.js';
-import { initTransitionWipes, initApertureReel, initApproachPetals } from './motion-frames.js';
+import { initApertureReel, initApproachPetals } from './motion-frames.js';
+import { initSmoothScroll } from './smooth-scroll.js';
 
 const audio = new StudioAudio();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -81,19 +82,13 @@ function hydrateRollingButtons(root = document) {
 function runPreloader() {
   const preloader = document.getElementById('preloader');
   const pctEl = document.getElementById('preloader-pct');
-  const storyEl = document.getElementById('preloader-storyboard');
-  const frmEl = document.getElementById('preloader-frm');
   if (!preloader || !pctEl) {
     document.body.classList.add('is-revealed');
     return;
   }
 
-  const frames = ['01 · SHADOW', '02 · INK', '03 · FORM', '04 · SHADER', '05 · CODE', '06 · D4RKRYZ'];
-
   if (reducedMotion) {
     pctEl.textContent = '100%';
-    if (storyEl) storyEl.textContent = frames[frames.length - 1];
-    if (frmEl) frmEl.textContent = 'FRM 060 / 060';
     preloader.classList.add('is-done');
     document.body.classList.add('is-revealed');
     return;
@@ -101,26 +96,20 @@ function runPreloader() {
 
   requestAnimationFrame(() => preloader.classList.add('is-active'));
 
-  const duration = 1280;
+  const duration = 850;
   const start = performance.now();
 
   function tick(now) {
     const p = Math.min(1, (now - start) / duration);
-    const eased = 1 - Math.pow(1 - p, 2.6);
+    const eased = 1 - Math.pow(1 - p, 3);
     pctEl.textContent = `${Math.round(eased * 100)}%`;
-    const frmNum = Math.max(1, Math.min(60, Math.round(eased * 60)));
-    if (frmEl) frmEl.textContent = `FRM ${String(frmNum).padStart(3, '0')} / 060`;
-    if (storyEl) {
-      const idx = Math.min(frames.length - 1, Math.floor(eased * frames.length));
-      storyEl.textContent = frames[idx];
-    }
     if (p < 1) {
       requestAnimationFrame(tick);
     } else {
       setTimeout(() => {
         preloader.classList.add('is-done');
-        setTimeout(() => document.body.classList.add('is-revealed'), 140);
-      }, 180);
+        setTimeout(() => document.body.classList.add('is-revealed'), 120);
+      }, 140);
     }
   }
   requestAnimationFrame(tick);
@@ -189,9 +178,11 @@ function initPolarityAndChapterRail() {
     cursor?.setAttribute('data-polarity', activePolarity);
     rail?.setAttribute('data-polarity', activePolarity);
 
-    if (hero && hud) {
+    if (hero) {
       const heroRect = hero.getBoundingClientRect();
-      hud.classList.toggle('is-hidden-brand', heroRect.bottom > window.innerHeight * 0.45);
+      const inHero = heroRect.bottom > window.innerHeight * 0.45;
+      hud?.classList.toggle('is-hidden-brand', inHero);
+      rail?.classList.toggle('is-hidden', inHero);
     }
 
     // Active chapter indicator
@@ -365,7 +356,7 @@ function initAboutWordScrub() {
 /* --------------------------------------------------------------------------
    7. Stage 04: Velocity-Skewed 4-Flagship Horizontal Works Gallery + Specular Tilt
    -------------------------------------------------------------------------- */
-function initWorksGallery(openCaseModal) {
+function initWorksGallery(openCaseModal, scroller) {
   const track = document.getElementById('works');
   const rail = document.getElementById('works-rail');
   const axis = document.getElementById('emakimono-axis');
@@ -471,7 +462,7 @@ function initWorksGallery(openCaseModal) {
     const maxTravel = Math.max(1, track.offsetHeight - window.innerHeight);
     const trackTop = track.getBoundingClientRect().top + window.scrollY;
     const targetTop = trackTop + (clamped / (CASE_STUDIES.length - 1)) * maxTravel;
-    window.scrollTo({ top: targetTop, behavior: reducedMotion ? 'auto' : 'smooth' });
+    scroller.scrollTo(targetTop);
   }
 
   function applyWorksFrame(p, skewDeg) {
@@ -519,12 +510,12 @@ function initWorksGallery(openCaseModal) {
       return;
     }
 
-    const damp = reducedMotion ? 1 : 1 - Math.exp(-dt * 10.5);
+    const damp = reducedMotion ? 1 : 1 - Math.exp(-dt * 9.5);
     const prevP = smoothP;
     smoothP += (targetP - smoothP) * damp;
     const velocity = (smoothP - prevP) / dt;
-    const targetSkew = reducedMotion ? 0 : Math.max(-4.8, Math.min(4.8, -velocity * 12));
-    smoothSkew += (targetSkew - smoothSkew) * (1 - Math.exp(-dt * 12));
+    const targetSkew = reducedMotion ? 0 : Math.max(-1.6, Math.min(1.6, -velocity * 4.5));
+    smoothSkew += (targetSkew - smoothSkew) * (1 - Math.exp(-dt * 11));
 
     applyWorksFrame(smoothP, smoothSkew);
 
@@ -737,21 +728,14 @@ function initStudioTiers(openBriefModal) {
 /* --------------------------------------------------------------------------
    10. Stage 07: 4-Beat Flow Choreography + Live 3D Telemetry HUD
    -------------------------------------------------------------------------- */
-function initFlowStage() {
+function initFlowStage(scroller) {
   const track = document.getElementById('flow-vortex-track');
   const canvas = document.getElementById('flow-vortex-canvas');
   const panel = document.getElementById('flow-panel');
   const selector = document.getElementById('flow-step-selector');
-  const telAz = document.getElementById('tel-az');
-  const telPitch = document.getElementById('tel-pitch');
-  const telRpm = document.getElementById('tel-rpm');
   if (!canvas || !panel || !selector) return;
 
-  const engine = initFlowVortex(canvas, ({ az, pitch, rpm }) => {
-    if (telAz) telAz.textContent = `${az}°`;
-    if (telPitch) telPitch.textContent = `${pitch}°`;
-    if (telRpm) telRpm.textContent = `${rpm} RPM`;
-  });
+  const engine = initFlowVortex(canvas);
 
   let activeIdx = 0;
 
@@ -807,7 +791,7 @@ function initFlowStage() {
         const maxTravel = Math.max(1, track.offsetHeight - window.innerHeight);
         const trackTop = track.getBoundingClientRect().top + window.scrollY;
         const targetTop = trackTop + (idx / (FLOW_STEPS.length - 1)) * maxTravel;
-        window.scrollTo({ top: targetTop, behavior: reducedMotion ? 'auto' : 'smooth' });
+        scroller.scrollTo(targetTop);
       }
       if (idx !== activeIdx) {
         audio.accentShift();
@@ -1320,12 +1304,10 @@ function initSoundToggle() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const scroller = initSmoothScroll();
   const { openCaseModal, openBriefModal } = initOverlays();
-  const apertureReel = initApertureReel(
-    document.getElementById('aperture-reel-canvas'),
-    document.getElementById('aperture-scene-tag')
-  );
-  initWorksGallery(openCaseModal);
+  const apertureReel = initApertureReel(document.getElementById('aperture-reel-canvas'));
+  initWorksGallery(openCaseModal, scroller);
   initStudioTiers(openBriefModal);
   hydrateRollingButtons();
   initStudioClocks();
@@ -1333,12 +1315,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initManifestoStage(apertureReel);
   initAboutWordScrub();
   initApproachStage();
-  initFlowStage();
+  initFlowStage(scroller);
   initMagneticButtons();
   initScrollReveals();
   initCustomCursor();
   initSoundToggle();
-  initTransitionWipes();
   initApproachPetals(document.getElementById('approach-petals-canvas'));
   initHeroShader(document.getElementById('hero-webgl'));
   initEmberBurn(document.getElementById('ember-webgl'), document.getElementById('conviction'));

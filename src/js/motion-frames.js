@@ -224,7 +224,7 @@ export function initApertureReel(canvas, frameCounterEl) {
 
   function resize() {
     const r = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     w = Math.max(1, r.width);
     h = Math.max(1, r.height);
     canvas.width = Math.floor(w * dpr);
@@ -419,29 +419,29 @@ export function initApproachPetals(canvas) {
   let h = 1;
   const wind = { x: 0, y: 0, tx: 0, ty: 0 };
 
-  const PETAL_COUNT = 24;
+  const PETAL_COUNT = 14;
   const petals = Array.from({ length: PETAL_COUNT }, (_, i) => {
-    const depth = 0.25 + (i / PETAL_COUNT) * 0.95; // 0.25 far .. 1.2 near
+    const depth = 0.3 + (i / PETAL_COUNT) * 0.85;
     return {
       x: Math.random(),
       y: Math.random(),
       depth,
-      rx: (16 + Math.random() * 28) * depth,
-      ry: (10 + Math.random() * 19) * depth,
+      rx: (18 + Math.random() * 24) * depth,
+      ry: (11 + Math.random() * 16) * depth,
       rot: Math.random() * Math.PI * 2,
       tumble: Math.random() * Math.PI * 2,
-      rotSpeed: (Math.random() - 0.5) * 0.9,
-      tumbleSpeed: 0.7 + Math.random() * 1.4,
-      vx: (0.012 + Math.random() * 0.022) * depth,
-      vy: (-0.008 - Math.random() * 0.018) * depth,
+      rotSpeed: (Math.random() - 0.5) * 0.55,
+      tumbleSpeed: 0.45 + Math.random() * 0.85,
+      vx: (0.008 + Math.random() * 0.014) * depth,
+      vy: (-0.005 - Math.random() * 0.011) * depth,
       swayPhase: Math.random() * Math.PI * 2,
-      alpha: depth > 0.95 ? 0.72 : 0.34 + depth * 0.42
+      alpha: 0.24 + depth * 0.36
     };
   });
 
   function resize() {
     const r = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     w = Math.max(1, r.width);
     h = Math.max(1, r.height);
     canvas.width = Math.floor(w * dpr);
