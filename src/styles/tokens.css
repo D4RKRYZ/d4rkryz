@@ -1,73 +1,55 @@
 /* ==========================================================================
-   D4RKRYZ — Editorial Kinetic Design System Tokens
-   Dual-Polarity Architecture: Washi Paper (#f2f0ec) × Obsidian Ink (#0b0b0b)
-   Primary Accent: Vermilion Crimson (#d7141a) × Ember (#ff3a22)
+   D4RKRYZ — Japanese Cybertech Design System Tokens
+   Midnight Kurogane (#04060c) × Electric Katana Cyan (#00f0ff)
+   × Ion Violet (#9d5cff) × Arctic Blueprint Silver (#eaf0f7)
    ========================================================================== */
 
 :root {
-  /* Polarity Surfaces */
-  --paper: #f2f0ec;
-  --paper-bright: #f7f5f1;
-  --paper-warm: #e9e5dd;
-  --ink: #0b0b0b;
-  --sumi: #141211;
-  --charcoal: #1a1816;
-  --obsidian: #060606;
+  /* Midnight Cyber Surfaces */
+  --void: #04060c;
+  --kurogane: #080d18;
+  --steel: #0d1526;
+  --steel-elev: #131e36;
 
-  /* Crimson & Ember Accents */
-  --crimson: #d7141a;
-  --crimson-deep: #8f0b10;
-  --crimson-bright: #f0232a;
-  --ember: #ff3a22;
-  --ember-glow: rgba(255, 58, 34, 0.85);
+  /* Arctic Blueprint Lab Surfaces (Cool Cyber Light Polarity) */
+  --ice: #eaf0f7;
+  --ice-bright: #f4f8fc;
+  --ice-grid: rgba(8, 19, 38, 0.08);
+
+  /* Electric Katana & Plasma Accents */
+  --cyan: #00f0ff;
+  --cyan-deep: #0099cc;
+  --cyan-glow: rgba(0, 240, 255, 0.42);
+  --violet: #9d5cff;
+  --violet-glow: rgba(157, 92, 255, 0.36);
+  --mint: #22ffa8;
 
   /* Text Hierarchy — On Dark */
-  --text-light: #f2f0ec;
-  --text-light-soft: #d9d6d0;
-  --text-light-muted: #9a9690;
-  --text-light-dim: #6f6b66;
+  --text-light: #eef4ff;
+  --text-soft: #b2c2dc;
+  --text-muted: #6c7f9f;
 
-  /* Text Hierarchy — On Light */
-  --text-dark: #0e0d0c;
-  --text-dark-soft: rgba(20, 18, 17, 0.78);
-  --text-dark-muted: #6f6a64;
-  --text-sepia: #7c6756;
+  /* Text Hierarchy — On Arctic Blueprint Light */
+  --text-dark: #070c17;
+  --text-dark-soft: #31415e;
+  --text-dark-muted: #5a6d8c;
 
-  /* Hairlines & Registration Marks */
-  --line-dark: rgba(14, 13, 12, 0.18);
-  --line-dark-strong: rgba(14, 13, 12, 0.36);
-  --line-light: rgba(242, 240, 236, 0.18);
-  --line-light-strong: rgba(242, 240, 236, 0.42);
+  /* Hairlines & Precision Brackets */
+  --line-dark: rgba(178, 194, 220, 0.14);
+  --line-dark-strong: rgba(0, 240, 255, 0.34);
+  --line-light: rgba(7, 12, 23, 0.14);
 
-  /* Frosted Obsidian Glass */
-  --glass-bg: rgba(14, 12, 12, 0.84);
-  --glass-backdrop: rgba(6, 5, 5, 0.62);
-  --glass-border: rgba(242, 240, 236, 0.16);
-
-  /* Typography Families */
-  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
-  --font-script: 'Mrs Saint Delafield', cursive;
-  --font-script-editorial: 'Pinyon Script', cursive;
-  --font-script-ribbon: 'Corinthia', cursive;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-serif-caps: 'Cinzel', Georgia, serif;
-  --font-grotesk: 'Archivo', 'Jost', system-ui, sans-serif;
-  --font-ui: 'Jost', system-ui, -apple-system, sans-serif;
+  /* Cyber Typography Stack */
+  --font-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-jp: 'Noto Sans JP', sans-serif;
 
   /* Motion Curves */
-  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-snap: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-blade: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Layout Rhythm */
+  /* Layout */
   --gutter: clamp(1.25rem, 4.2vw, 4rem);
-  --max-w: 1440px;
-  --z-canvas: 1;
-  --z-content: 10;
-  --z-hud: 60;
-  --z-menu: 80;
-  --z-modal: 90;
-  --z-preloader: 110;
-  --z-cursor: 120;
+  --max-w: 1400px;
 }

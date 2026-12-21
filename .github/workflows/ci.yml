@@ -8,7 +8,7 @@ on:
 
 jobs:
   validate:
-    name: Validate D4RKRYZ Assets & Scripts
+    name: Validate D4RKRYZ Cybertech Assets & Scripts
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,23 +19,20 @@ jobs:
         run: |
           node --check src/js/studio-data.js
           node --check src/js/audio-synth.js
-          node --check src/js/webgl-hero.js
-          node --check src/js/ember-burn.js
-          node --check src/js/motion-frames.js
+          node --check src/js/cyber-shaders.js
           node --check src/js/smooth-scroll.js
-          node --check src/js/flow-vortex.js
           node --check src/js/app.js
           node --check worker/index.js
-      - name: Verify required files & artworks exist
+      - name: Verify required files & Cybertech artworks exist
         run: |
           test -f index.html
           test -f favicon.svg
           test -f wrangler.jsonc
-          test -f src/styles/upgrades.css
-          test -f assets/images/editorial-monolith.jpg
-          test -f assets/images/editorial-halftone.jpg
-          test -f assets/images/flow-raven.jpg
-          test -f assets/images/work-kuro.jpg
-          test -f assets/images/work-velox.jpg
-          test -f assets/images/work-aether.jpg
-          test -f assets/images/work-nocturne.jpg
+          test -f src/styles/tokens.css
+          test -f src/styles/main.css
+          test -f assets/images/cyber-katana-hero.jpg
+          test -f assets/images/cyber-katana-blade.jpg
+          test -f assets/images/cyber-torii-blueprint.jpg
+          test -f assets/images/work-kurogane.jpg
+          test -f assets/images/work-raijin.jpg
+          test -f assets/images/work-kaguya.jpg

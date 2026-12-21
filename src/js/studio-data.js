@@ -1,313 +1,253 @@
 /**
- * D4RKRYZ — Structured Studio Data v2
- * 4 Flagship Case Studies, Architectural Approach Blueprints, Studio Tiers (USD/GBP/EUR),
- * 4-Beat Flow Choreography, and Studio Specs.
+ * D4RKRYZ — Japanese Cybertech Studio Data
+ * 100% Original Flagships, Blueprint Lab Modes, Blade Precision Pillars,
+ * 3D Cyber-Tsuba Forge Phases, and Transparent Cybertech Scopes.
  */
 
-export const CASE_STUDIES = [
+export const ARMORY_WORKS = [
   {
-    id: 'kuro-atelier',
-    index: '01',
-    total: '04',
-    category: 'FLAGSHIP E-COMMERCE / CONVERSION ARCHITECTURE',
-    title: 'Atmosphere and conversion, unified in one unbroken flow.',
-    subtitle: 'KURO ATELIER — Kyoto & London Spatial Fragrance House',
-    summary:
-      'We translated tactile stone, smoked glass, and scent rituals into a sub-second editorial flagship. Every scroll gesture transitions seamlessly from atmospheric story to frictionless acquisition.',
-    image: './assets/images/work-kuro.jpg',
-    secondaryImage: './assets/images/editorial-monolith.jpg',
-    tertiaryImage: './assets/images/editorial-halftone.jpg',
-    year: '2026',
-    role: 'Art Direction · UX Architecture · Custom Motion · Edge Commerce',
-    stack: ['Editorial Grid', 'WebGL Shaders', 'Zero-Layout-Shift Checkout', 'Cloudflare Edge'],
-    scopePreset: 'MONOLITH · Flagship Site',
-    sections: [
-      {
-        heading: '01 · THE CHALLENGE',
-        body: 'Luxury fragrance houses often force a false choice between poetic brand storytelling and fast, high-converting storefront usability. Kuro Atelier needed both without template compromises.'
-      },
-      {
-        heading: '02 · VISUAL & MOTION CRAFT',
-        body: 'We paired chiaroscuro dark-basalt photography with tactile washi-paper negative space, fanned sensory-note cards, and whisper-smooth scroll choreography calibrated to 60fps across mobile and desktop.'
-      },
-      {
-        heading: '03 · ARCHITECTURAL OUTCOME',
-        body: 'Delivered a zero-bloat static edge storefront with instant route prefetching, accessible keyboard navigation, full reduced-motion parity, and complete repository ownership.'
-      }
-    ]
-  },
-  {
-    id: 'velox-automotive',
-    index: '02',
-    total: '04',
-    category: 'BRAND IDENTITY / KINETIC LAUNCH EXPERIENCE',
-    title: 'Precision carbon geometry revealed through razor crimson light.',
-    subtitle: 'VELOX — Bespoke Electric Hypercar Concept Studio',
-    summary:
-      'An avant-garde digital reveal stage where sculptural aerodynamics emerge out of pitch darkness. Built to command press, collector, and design-jury attention from the very first frame.',
-    image: './assets/images/work-velox.jpg',
-    secondaryImage: './assets/images/flow-raven.jpg',
-    tertiaryImage: './assets/images/work-aether.jpg',
-    year: '2026',
-    role: 'Brand System · Creative Direction · 3D Wireframe WebGL · Launch Site',
-    stack: ['Custom GLSL', '3D Wireframe Projection', 'Interactive Telemetry', 'Global CDN'],
-    scopePreset: 'BESPOKE · Custom WebGL & Brand',
-    sections: [
-      {
-        heading: '01 · THE CHALLENGE',
-        body: 'Launching an independent electric concept vehicle requires unmistakable visual authority—not a generic scrolling spec sheet buried beneath stock videos.'
-      },
-      {
-        heading: '02 · VISUAL & MOTION CRAFT',
-        body: 'We built an obsidian stage anchored by razor-thin crimson laser geometry, kinetic ultra-condensed typography, and interactive specification lenses that feel machined from solid carbon.'
-      },
-      {
-        heading: '03 · ARCHITECTURAL OUTCOME',
-        body: 'Achieved dramatic, gallery-grade storytelling at a fraction of legacy video bundle weights, loading crisp interactive shaders cleanly on every modern GPU.'
-      }
-    ]
-  },
-  {
-    id: 'aether-acoustics',
-    index: '03',
-    total: '04',
-    category: 'PRODUCT SHOWCASE / INTERACTIVE SPATIAL WEB',
-    title: 'An interface engineered with the tactile restraint of hardware.',
-    subtitle: 'AETHER ACOUSTICS — Sculptural Synthesizer & Sound Instruments',
-    summary:
-      'Designed an interactive digital showroom with generative Web Audio synthesis, smoked-glass optical accents, and precision industrial typography tailored to musicians and collectors.',
-    image: './assets/images/work-aether.jpg',
-    secondaryImage: './assets/images/editorial-halftone.jpg',
-    tertiaryImage: './assets/images/work-kuro.jpg',
-    year: '2026',
-    role: 'Interactive Design · Generative Web Audio · Front-End Engineering',
-    stack: ['Web Audio API', 'Kinetic Typography', 'Bespoke UI System', 'Static Edge'],
-    scopePreset: 'MONOLITH · Flagship Site',
-    sections: [
-      {
-        heading: '01 · THE CHALLENGE',
-        body: 'Hardware instruments live and die by tactile feel. Aether needed a web experience that communicated milled titanium precision and sonic depth before a buyer ever touched a dial.'
-      },
-      {
-        heading: '02 · VISUAL & MOTION CRAFT',
-        body: 'We choreographed crisp chamfered spec plates, subtle optical crimson status rings, opt-in generative harmonic audio feedback, and effortless editorial product inspection.'
-      },
-      {
-        heading: '03 · ARCHITECTURAL OUTCOME',
-        body: 'Unified brand storytelling, technical acoustics specs, and direct pre-order flow inside a lightweight, accessible, portable codebase built to endure.'
-      }
-    ]
-  },
-  {
-    id: 'nocturne-archive',
-    index: '04',
-    total: '04',
-    category: 'ARCHITECTURAL JOURNAL / EDITORIAL PLATFORM',
-    title: 'Brutalist concrete, quiet negative space, and surgical typography.',
-    subtitle: 'NOCTURNE ARCHIVE — Spatial Design Monograph & Exhibition Portal',
-    summary:
-      'A serene museum-grade digital archive structured around Swiss architectural grids, dual-polarity reading modes, and razor-fast exhibition catalog exploration.',
-    image: './assets/images/work-nocturne.jpg',
-    secondaryImage: './assets/images/editorial-monolith.jpg',
-    tertiaryImage: './assets/images/work-velox.jpg',
-    year: '2026',
-    role: 'Editorial System · Typography · Interactive Archive · Edge Hosting',
-    stack: ['Swiss Grid', 'Kinetic Reading Mode', 'Instant Search', 'Zero-Cookie Analytics'],
-    scopePreset: 'MONOLITH · Flagship Site',
-    sections: [
-      {
-        heading: '01 · THE CHALLENGE',
-        body: 'Cultural publications struggle to translate physical monograph gravitas to the web without crushing mobile load times or drowning photography in cluttered chrome.'
-      },
-      {
-        heading: '02 · VISUAL & MOTION CRAFT',
-        body: 'We stripped the interface down to hairline registration marks, monumental serif spreads, crimson exhibition indices, and smooth GPU-composited gallery transitions.'
-      },
-      {
-        heading: '03 · ARCHITECTURAL OUTCOME',
-        body: 'Built an ultra-fast static archival platform engineered to hold hundreds of visual essays while keeping every page crisp, accessible, and instantaneously scannable.'
-      }
-    ]
-  }
-];
-
-export const APPROACH_PILLARS = [
-  {
-    id: 'direction',
+    id: 'kurogane-robotics',
     code: '01',
-    label: 'STRATEGY & DIRECTION',
-    headline: 'Clarity before aesthetics.',
-    lead: 'Every unforgettable website begins by stripping away noise until only the brand truth remains.',
-    body: 'Before opening a canvas, we map your audience psychology, conversion hierarchy, and visual territory. We align stakeholders around one sharp creative thesis so every headline, layout transition, and interactive beat serves a measurable business goal.',
-    deliverables: ['Positioning & Visual Territory', 'Information Architecture', 'Conversion Journey Mapping', 'Editorial Copy Direction'],
-    blueprintSvg: `
-      <svg class="blueprint-svg" viewBox="0 0 320 96" fill="none" aria-hidden="true">
-        <line class="bp-line" x1="16" y1="48" x2="304" y2="48" stroke="rgba(14,13,12,0.22)" stroke-width="1"/>
-        <circle class="bp-draw" cx="72" cy="48" r="28" stroke="#0e0d0c" stroke-width="1.2"/>
-        <circle class="bp-draw" cx="160" cy="48" r="36" stroke="#d7141a" stroke-width="1.4" stroke-dasharray="4 4"/>
-        <rect class="bp-draw" x="224" y="22" width="52" height="52" stroke="#0e0d0c" stroke-width="1.2"/>
-        <circle cx="160" cy="48" r="4" fill="#d7141a"/>
-      </svg>
-    `
+    client: 'KUROGANE ROBOTICS',
+    jpTag: '黒鉄ロボティクス',
+    category: 'ROBOTICS FLAGSHIP / INTERACTIVE WEBGL',
+    headline: 'Precision telemetry interface for next-generation Kyoto cybernetics.',
+    summary:
+      'Designed and engineered an interactive hardware showcase uniting dark carbon aesthetics, real-time actuator telemetry, and razor-fast technical documentation.',
+    image: './assets/images/work-kurogane.jpg',
+    year: '2026',
+    urlLabel: 'kurogane.jp',
+    uiHeadline: 'PRECISION IN EVERY AXIS.',
+    uiBadge: 'SERIES IX · BIO-ACTUATOR',
+    uiStatA: { label: 'LATENCY', val: '0.4ms' },
+    uiStatB: { label: 'TORQUE', val: '184 Nm' },
+    stack: ['WebGL Shaders', 'Interactive CAD Spec', 'Edge Static HTML', 'Zero Bloat'],
+    scopePreset: 'KATANA · Full Flagship',
+    dossier: [
+      {
+        label: '01 · OBJECTIVE',
+        text: 'Position an advanced robotics engineering team with the visual authority of a flagship consumer hardware launch—clear enough for investors, deep enough for engineers.'
+      },
+      {
+        label: '02 · DESIGN SYSTEM',
+        text: 'Forged an obsidian-steel design language using chamfered titanium framing, electric cyan focus beams, and interactive viewport switching between visual story and CAD specs.'
+      },
+      {
+        label: '03 · PERFORMANCE',
+        text: 'Delivered zero-framework-bloat edge architecture running locked at 60–120fps with full keyboard accessibility and complete repository ownership.'
+      }
+    ]
   },
   {
-    id: 'design',
+    id: 'raijin-mobility',
     code: '02',
-    label: 'EDITORIAL & MOTION DESIGN',
-    headline: 'Bespoke typography, polarity, and rhythm.',
-    lead: 'We design directly for live viewports—never lifeless slide decks that collapse in the browser.',
-    body: 'Contrast creates memory. We choreograph dramatic shifts between luminous gallery space and deep obsidian focus, paired with expressive display typography, surgical micro-interactions, and purposeful negative space that makes your brand impossible to confuse with a template.',
-    deliverables: ['Custom Design System & Tokens', 'Expressive Type Choreography', 'Interactive Motion Prototypes', 'Responsive Mobile Precision'],
-    blueprintSvg: `
-      <svg class="blueprint-svg" viewBox="0 0 320 96" fill="none" aria-hidden="true">
-        <path class="bp-draw" d="M20 74 C80 74 96 20 160 20 C224 20 240 74 300 74" stroke="#d7141a" stroke-width="1.6"/>
-        <path class="bp-draw" d="M20 22 L300 74 M20 74 L300 22" stroke="rgba(14,13,12,0.18)" stroke-width="1"/>
-        <rect class="bp-draw" x="136" y="30" width="48" height="36" stroke="#0e0d0c" stroke-width="1.2"/>
-        <circle cx="160" cy="20" r="4" fill="#d7141a"/>
-      </svg>
-    `
+    client: 'RAIJIN MOBILITY',
+    jpTag: '雷神モビリティ',
+    category: 'ELECTRIC HYPERBIKE / LAUNCH EXPERIENCE',
+    headline: 'Aerodynamic obsidian steel sliced by electric cyan & violet light.',
+    summary:
+      'A high-velocity product reveal flagship built for an autonomous electric motorcycle studio—combining interactive spec inspection with effortless reservation flow.',
+    image: './assets/images/work-raijin.jpg',
+    year: '2026',
+    urlLabel: 'raijin.moto',
+    uiHeadline: 'SILENT VELOCITY. ZERO DRAG.',
+    uiBadge: 'MK-IV · ELECTRIC HYPERBIKE',
+    uiStatA: { label: '0–100 KM/H', val: '2.1s' },
+    uiStatB: { label: 'RANGE', val: '420 km' },
+    stack: ['Kinetic UI', 'Custom GLSL', 'Instant Reservation Flow', 'Cloudflare Edge'],
+    scopePreset: 'OVERDRIVE · Custom WebGL',
+    dossier: [
+      {
+        label: '01 · OBJECTIVE',
+        text: 'Create an unmistakable digital unveiling that builds collector waitlist momentum without sluggish multi-megabyte video autoplays.'
+      },
+      {
+        label: '02 · DESIGN SYSTEM',
+        text: 'Structured around dramatic dark-tunnel rim lighting, sharp angular chamfers, dual-color plasma highlights, and tactile interactive range/performance cards.'
+      },
+      {
+        label: '03 · PERFORMANCE',
+        text: 'Sub-second global first paint on mobile and desktop while preserving smooth GPU-accelerated interactions across modern browsers.'
+      }
+    ]
   },
   {
-    id: 'engineering',
+    id: 'kaguya-acoustics',
     code: '03',
-    label: 'WEBGL & EDGE ENGINEERING',
-    headline: 'Cinema-grade animation at sub-second speed.',
-    lead: 'True craft means GPU-accelerated beauty that respects battery, accessibility, and search engines.',
-    body: 'We hand-author lightweight WebGL2 shaders, semantic HTML, full keyboard and reduced-motion accessibility, technical SEO schemas, and global Cloudflare edge delivery—giving you 100% ownership of a clean repository with zero bloated CMS tax.',
-    deliverables: ['Custom GLSL & 60fps Motion', 'Core Web Vitals Engineering', 'WCAG AA & Reduced-Motion Parity', 'Cloudflare Global Edge Deploy'],
-    blueprintSvg: `
-      <svg class="blueprint-svg" viewBox="0 0 320 96" fill="none" aria-hidden="true">
-        <polygon class="bp-draw" points="160,10 218,48 160,86 102,48" stroke="#0e0d0c" stroke-width="1.2"/>
-        <polygon class="bp-draw" points="160,24 196,48 160,72 124,48" stroke="#d7141a" stroke-width="1.4"/>
-        <line class="bp-draw" x1="24" y1="48" x2="102" y2="48" stroke="#0e0d0c" stroke-width="1"/>
-        <line class="bp-draw" x1="218" y1="48" x2="296" y2="48" stroke="#0e0d0c" stroke-width="1"/>
-        <circle cx="160" cy="48" r="3.5" fill="#d7141a"/>
-      </svg>
-    `
+    client: 'KAGUYA ACOUSTICS',
+    jpTag: 'かぐや音響',
+    category: 'SPATIAL HARDWARE / GENERATIVE WEB AUDIO',
+    headline: 'Milled titanium sound synthesis translated into a living web instrument.',
+    summary:
+      'Crafted an interactive flagship showroom with browser-synthesized Web Audio resonance, optical sapphire refraction motifs, and frictionless direct pre-orders.',
+    image: './assets/images/work-kaguya.jpg',
+    year: '2026',
+    urlLabel: 'kaguya.audio',
+    uiHeadline: 'RESONANCE SCULPTED IN GLASS.',
+    uiBadge: 'PRISM-01 · SPATIAL SYNTH',
+    uiStatA: { label: 'ENGINE', val: '64-BIT' },
+    uiStatB: { label: 'DYNAMIC', val: '132 dB' },
+    stack: ['Web Audio API', 'Chamfered UI Kit', 'Interactive Spec Matrix', 'Global CDN'],
+    scopePreset: 'KATANA · Full Flagship',
+    dossier: [
+      {
+        label: '01 · OBJECTIVE',
+        text: 'Let musicians and industrial design collectors feel the precision of machined gunmetal and optical prism glass directly inside the browser.'
+      },
+      {
+        label: '02 · DESIGN SYSTEM',
+        text: 'Paired crisp monospace acoustic telemetry with cyan-violet optical glass accents, interactive spec layers, and restrained motion choreography.'
+      },
+      {
+        label: '03 · PERFORMANCE',
+        text: 'Zero external audio file overhead—sound synthesis runs natively in the Web Audio API alongside static edge delivery.'
+      }
+    ]
   }
 ];
 
-export const STUDIO_TIERS = [
+export const BLUEPRINT_MODES = [
   {
-    id: 'ignite',
+    id: 'architecture',
     code: '01',
-    name: 'IGNITE',
-    preset: 'IGNITE · Launch Landing Page',
-    tag: 'HIGH-IMPACT LAUNCH',
+    label: 'ARCHITECTURE',
+    jp: '構造設計',
+    title: 'Sharp hierarchy before a single shader renders.',
+    body: 'Every D4RKRYZ build starts as a precision structural blueprint. We map positioning, conversion flow, and responsive visual geometry so visitors immediately grasp why your brand leads its category.',
+    specs: ['Information Architecture', 'Conversion Wireframing', 'Bespoke Token Systems', 'Editorial Copy Strategy']
+  },
+  {
+    id: 'kinetics',
+    code: '02',
+    label: 'KINETICS & UI',
+    jp: '光学モーション',
+    title: 'Fluid 60–120fps motion with blade-like restraint.',
+    body: 'We pair futuristic Japanese cybertech silhouettes, crisp cyan/violet optical refraction, and inertial smooth scrolling with surgical discipline—every animation earns its place and respects reduced-motion preferences.',
+    specs: ['Custom WebGL Shaders', 'Inertial Scroll Physics', 'Micro-Interaction Craft', 'Desktop & Mobile Parity']
+  },
+  {
+    id: 'edge-core',
+    code: '03',
+    label: 'EDGE CORE',
+    jp: '最速エッジ実装',
+    title: 'Zero CMS bloat. Global sub-second execution.',
+    body: 'We hand-craft portable, dependency-light code deployed straight to Cloudflare Workers global edge assets—giving you ironclad security headers, clean SEO schemas, and 100% ownership of your repository.',
+    specs: ['Cloudflare Edge Deploy', 'Core Web Vitals Focus', 'WCAG Keyboard & Focus', '100% Git Ownership']
+  }
+];
+
+export const BLADE_PILLARS = [
+  {
+    code: '01',
+    kanji: '速',
+    title: 'EDGE VELOCITY',
+    desc: 'Sub-second global load times engineered on Cloudflare Workers static assets—zero bloated CMS layers.'
+  },
+  {
+    code: '02',
+    kanji: '刃',
+    title: 'BESPOKE SILHOUETTE',
+    desc: 'Custom art direction, angular cybertech geometry, and distinctive typography that never looks like a template.'
+  },
+  {
+    code: '03',
+    kanji: '光',
+    title: 'REAL-TIME SHADERS',
+    desc: 'Hand-written WebGL and Canvas graphics tuned for locked 60–120fps across desktop and mobile GPUs.'
+  },
+  {
+    code: '04',
+    kanji: '極',
+    title: 'TOTAL OWNERSHIP',
+    desc: 'Clean, portable Git repositories delivered straight to your account with zero mandatory studio retainers.'
+  }
+];
+
+export const FORGE_PHASES = [
+  {
+    code: '01',
+    total: '04',
+    jp: '戦略と設計',
+    title: 'RECON & ARCHITECTURE',
+    desc: 'We dissect your market, sharpen your core proposition, and blueprint the exact page hierarchy and conversion triggers needed to stand apart.',
+    camera: { rotX: 0.35, rotY: 0.25, scale: 0.88, speed: 0.65, tilt: -0.07 }
+  },
+  {
+    code: '02',
+    total: '04',
+    jp: '視覚と体験',
+    title: 'CYBER-UI & MOTION SYSTEM',
+    desc: 'We forge your bespoke visual identity—color polarity, typographic rhythm, chamfered component geometry, and interactive prototype choreography.',
+    camera: { rotX: 0.62, rotY: 1.0, scale: 1.0, speed: 0.95, tilt: 0.04 }
+  },
+  {
+    code: '03',
+    total: '04',
+    jp: '実装と最適化',
+    title: 'SHADER & EDGE ENGINEERING',
+    desc: 'Every WebGL shader, inertial scroll curve, responsive breakpoint, and semantic SEO block is hand-coded and stress-tested for effortless smoothness.',
+    camera: { rotX: 0.84, rotY: 1.75, scale: 1.1, speed: 1.25, tilt: -0.04 }
+  },
+  {
+    code: '04',
+    total: '04',
+    jp: '公開と拡張',
+    title: 'LAUNCH & EVOLUTION',
+    desc: 'We deploy globally to Cloudflare edge, hand over your clean GitHub repository, and stay available whenever you are ready to expand new flagships.',
+    camera: { rotX: 0.48, rotY: 2.55, scale: 1.02, speed: 0.9, tilt: 0.06 }
+  }
+];
+
+export const CYBER_SCOPES = [
+  {
+    id: 'strike',
+    code: '01',
+    name: 'STRIKE',
+    preset: 'STRIKE · Launch Page',
+    tag: 'HIGH-VELOCITY LAUNCH',
     timeline: '1–2 WEEKS',
     featured: false,
     prices: { USD: '$1,850', GBP: '£1,490', EUR: '€1,690' },
-    summary: 'A single-route flagship launch experience engineered to convert attention into immediate momentum.',
+    summary: 'A razor-sharp single-page flagship designed to turn cold traffic into immediate enquiries.',
     deliverables: [
-      'Bespoke editorial layout & motion choreography',
+      'Bespoke Cybertech art direction & type scale',
       'Custom WebGL or interactive Canvas centerpiece',
-      'Mobile-first polish & reduced-motion parity',
-      'Technical SEO, Open Graph & Cloudflare edge deploy'
+      'Inertial smooth motion + mobile optimization',
+      'SEO metadata & Cloudflare Workers edge deploy'
     ]
   },
   {
-    id: 'monolith',
+    id: 'katana',
     code: '02',
-    name: 'MONOLITH',
-    preset: 'MONOLITH · Flagship Site',
-    tag: 'MOST COMMISSIONED',
+    name: 'KATANA',
+    preset: 'KATANA · Full Flagship',
+    tag: 'SIGNATURE FLAGSHIP',
     timeline: '3–5 WEEKS',
     featured: true,
     prices: { USD: '$4,400', GBP: '£3,490', EUR: '€3,990' },
-    summary: 'Complete multi-section or multi-page brand architecture built to outperform legacy agencies.',
+    summary: 'Our complete multi-section or multi-route brand flagship engineered to dominate your niche.',
     deliverables: [
-      'Full art direction, dual-polarity tokens & type scale',
-      'Custom GLSL shaders + horizontal showcase gallery',
-      'Interactive case-study modals & Project Brief console',
-      '100% clean Git repository ownership · Zero retainers'
+      'Dual-polarity visual system & interactive Armory UI',
+      'Custom GLSL shaders + 3D wireframe choreography',
+      'Interactive case-study dossiers & Project Brief console',
+      '100% clean GitHub repo ownership · Zero retainers'
     ]
   },
   {
-    id: 'bespoke',
+    id: 'overdrive',
     code: '03',
-    name: 'BESPOKE',
-    preset: 'BESPOKE · Custom WebGL & Brand',
-    tag: 'TAILORED ARCHITECTURE',
+    name: 'OVERDRIVE',
+    preset: 'OVERDRIVE · Custom WebGL',
+    tag: 'BESPOKE ARCHITECTURE',
     timeline: '5–9 WEEKS',
     featured: false,
     prices: { USD: '$8,500+', GBP: '£6,800+', EUR: '€7,900+' },
-    summary: 'Category-defining digital flagships with custom 3D WebGL worlds, audio synthesis, or bespoke apps.',
+    summary: 'Category-defining spatial web flagships with bespoke 3D scenes, custom audio, or full redesigns.',
     deliverables: [
-      'End-to-end brand identity + spatial WebGL engineering',
-      'Generative Web Audio & bespoke micro-interaction system',
-      'Full redesign migration, redirects & performance audit',
-      'Dedicated senior design-engineering partnership'
+      'End-to-end brand identity + real-time 3D WebGL worlds',
+      'Generative Web Audio synthesis & custom micro-UX',
+      'Complete migration, redirects & performance tuning',
+      'Direct senior design-engineering partnership'
     ]
-  }
-];
-
-export const FLOW_STEPS = [
-  {
-    index: '01',
-    total: '04',
-    title: 'DISTILL THE SIGNAL.',
-    kicker: 'PHASE 01 · DISCOVERY & ARCHITECTURE',
-    japaneseEcho: '本質を見抜く。',
-    description:
-      'We dissect your market, sharpen your positioning, and architect an unmistakable narrative arc. Zero filler pages—only deliberate structure engineered to earn trust in seconds.',
-    camera: { rotX: 0.35, rotY: 0.2, radiusScale: 0.88, vortexSpeed: 0.65, laserTilt: -0.09 }
-  },
-  {
-    index: '02',
-    total: '04',
-    title: 'CHOREOGRAPH THE EXPERIENCE.',
-    kicker: 'PHASE 02 · ART DIRECTION & MOTION',
-    japaneseEcho: '体験を設計する。',
-    description:
-      'We shape the emotional cadence: dark-to-light polarity shifts, expressive editorial scale, tactile hover responses, and scroll pacing that turns passive visitors into captivated explorers.',
-    camera: { rotX: 0.62, rotY: 0.85, radiusScale: 1.0, vortexSpeed: 0.95, laserTilt: 0.04 }
-  },
-  {
-    index: '03',
-    total: '04',
-    title: 'ENGINEER THE WORLD.',
-    kicker: 'PHASE 03 · SHADERS & EDGE BUILD',
-    japaneseEcho: '世界観を実装する。',
-    description:
-      'Every shader, transition, typographic grid, and accessible interaction is crafted directly in clean production code—tested rigorously across viewports, keyboards, and GPU tiers.',
-    camera: { rotX: 0.85, rotY: 1.5, radiusScale: 1.12, vortexSpeed: 1.3, laserTilt: -0.04 }
-  },
-  {
-    index: '04',
-    total: '04',
-    title: 'COMPOUND THE MOMENTUM.',
-    kicker: 'PHASE 04 · LAUNCH & EVOLUTION',
-    japaneseEcho: '成果へ走り続ける。',
-    description:
-      'We deploy to the global edge with clean analytics-free telemetry, verified technical SEO, and full repository ownership—staying beside you as your flagship scales and evolves.',
-    camera: { rotX: 0.48, rotY: 2.3, radiusScale: 1.04, vortexSpeed: 1.05, laserTilt: 0.08 }
-  }
-];
-
-export const CRAFT_SPECS = [
-  {
-    label: '01 · VISUAL POLARITY',
-    title: 'Washi Paper (#f2f0ec) × Sumi Obsidian (#0b0b0b)',
-    detail: 'High-contrast gallery architecture punctuated by vermilion crimson (#d7141a) and luminous ember (#ff3a22) accents.'
-  },
-  {
-    label: '02 · TYPOGRAPHIC STACK',
-    title: 'Anton · Cormorant Garamond · Cinzel · Pinyon Script · Jost',
-    detail: 'Ultra-condensed monumental display scale paired with classic editorial serifs, bespoke script signatures, and wide-tracked geometric HUD micro-type.'
-  },
-  {
-    label: '03 · REAL-TIME GRAPHICS',
-    title: 'Dual WebGL GLSL Shaders + 3D Wireframe Particle Engine',
-    detail: 'Interactive shockwave crimson-silk shader in Hero, real-time procedural fiery paper-burn shader in Conviction, and 3D wireframe + 2,600-particle vortex in Flow.'
-  },
-  {
-    label: '04 · GENERATIVE AUDIO',
-    title: 'Opt-In Web Audio API Atmospheric Synthesizer',
-    detail: 'Synthesized in-browser with detuned obsidian sub-harmonics, breathing low-pass filter modulation, and delicate interaction chimes—zero external audio files.'
-  },
-  {
-    label: '05 · EDGE DELIVERY & PRIVACY',
-    title: 'Cloudflare Workers Static Assets · Zero Cookies · Zero Tracking',
-    detail: 'Pure portable repository with strict security headers, WCAG keyboard focus traps, and full prefers-reduced-motion parity.'
   }
 ];

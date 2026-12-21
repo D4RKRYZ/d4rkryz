@@ -34,6 +34,8 @@ export default {
       }
       const resp = Response.json({
         studio: 'D4RKRYZ',
+        version: '5.0',
+        theme: 'japanese-cybertech',
         status: 'nominal',
         runtime: 'cloudflare-workers'
       });

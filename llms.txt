@@ -1,12 +1,12 @@
-# D4RKRYZ — Independent Web Design & Kinetic Engineering Studio
+# D4RKRYZ (ダークライズ) — Japanese Cybertech Web Design & Kinetic Engineering Studio
 
-> Shadow to Digital. Only the Craft Stays Human.
+> Forged in Code & Steel. Zero Bloat. Total Ownership.
 
-- **Specialties:** Brand Architecture, Editorial Web Design, Custom WebGL Shaders, Interactive Motion Systems, Cloudflare Edge Deployment
-- **Selected Flagships:**
-  - `01 · KURO ATELIER` — Flagship E-Commerce & Conversion Architecture
-  - `02 · VELOX AUTOMOTIVE` — Brand Identity & Kinetic 3D Launch Experience
-  - `03 · AETHER ACOUSTICS` — Product Showcase & Interactive Spatial Web
-  - `04 · NOCTURNE ARCHIVE` — Architectural Journal & Editorial Platform
-- **Starting Engagement Scopes:** `IGNITE` ($1,850), `MONOLITH` ($4,400), `BESPOKE` ($8,500+) — fixed upfront quotes, zero mandatory retainers.
-- **Architecture:** Zero-dependency native ES modules, WebGL2 GLSL shaders, real-time 3D wireframe & particle vortex engine, opt-in Web Audio API synthesizer, zero cookies, full reduced-motion parity.
+- **Aesthetic Polarity:** Midnight Kurogane (`#04060c`) × Electric Katana Cyan (`#00f0ff`) × Ion Violet (`#9d5cff`) × Arctic Cyber-Blueprint Silver (`#eaf0f7`)
+- **Specialties:** Cybertech Brand Flagships, Custom WebGL Shaders, Interactive Product & UI Showcases, 60–120fps Kinetic Motion, Cloudflare Edge Delivery
+- **The Armory (Selected Flagships):**
+  - `01 · KUROGANE ROBOTICS` (黒鉄ロボティクス) — Robotics Flagship & Interactive Telemetry WebGL
+  - `02 · RAIJIN MOBILITY` (雷神モビリティ) — Electric Hyperbike Launch Experience
+  - `03 · KAGUYA ACOUSTICS` (かぐや音響) — Spatial Audio Hardware & Generative Web Audio
+- **Transparent Engagement Scopes:** `STRIKE` ($1,850), `KATANA` ($4,400), `OVERDRIVE` ($8,500+) — USD / GBP / EUR, fixed scopes, 100% GitHub repo ownership.
+- **Architecture:** Native ES modules, custom WebGL GLSL shader with interactive click katana slash, Samurai Sword blade sweep & sparks, 3D Cyber-Tsuba wireframe forge, inertial smooth scroll engine, opt-in Web Audio synth, zero cookies, full reduced-motion parity.
