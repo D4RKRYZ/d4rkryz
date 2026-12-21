@@ -13,6 +13,7 @@ import { StudioAudio } from './audio-synth.js';
 import { initHeroShader } from './webgl-hero.js';
 import { initEmberBurn } from './ember-burn.js';
 import { initFlowVortex, initFooterSmoke } from './flow-vortex.js';
+import { initTransitionWipes, initApertureReel, initApproachPetals } from './motion-frames.js';
 
 const audio = new StudioAudio();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -80,13 +81,19 @@ function hydrateRollingButtons(root = document) {
 function runPreloader() {
   const preloader = document.getElementById('preloader');
   const pctEl = document.getElementById('preloader-pct');
+  const storyEl = document.getElementById('preloader-storyboard');
+  const frmEl = document.getElementById('preloader-frm');
   if (!preloader || !pctEl) {
     document.body.classList.add('is-revealed');
     return;
   }
 
+  const frames = ['01 · SHADOW', '02 · INK', '03 · FORM', '04 · SHADER', '05 · CODE', '06 · D4RKRYZ'];
+
   if (reducedMotion) {
     pctEl.textContent = '100%';
+    if (storyEl) storyEl.textContent = frames[frames.length - 1];
+    if (frmEl) frmEl.textContent = 'FRM 060 / 060';
     preloader.classList.add('is-done');
     document.body.classList.add('is-revealed');
     return;
@@ -94,13 +101,19 @@ function runPreloader() {
 
   requestAnimationFrame(() => preloader.classList.add('is-active'));
 
-  const duration = 1000;
+  const duration = 1280;
   const start = performance.now();
 
   function tick(now) {
     const p = Math.min(1, (now - start) / duration);
-    const eased = 1 - Math.pow(1 - p, 3);
+    const eased = 1 - Math.pow(1 - p, 2.6);
     pctEl.textContent = `${Math.round(eased * 100)}%`;
+    const frmNum = Math.max(1, Math.min(60, Math.round(eased * 60)));
+    if (frmEl) frmEl.textContent = `FRM ${String(frmNum).padStart(3, '0')} / 060`;
+    if (storyEl) {
+      const idx = Math.min(frames.length - 1, Math.floor(eased * frames.length));
+      storyEl.textContent = frames[idx];
+    }
     if (p < 1) {
       requestAnimationFrame(tick);
     } else {
@@ -204,7 +217,7 @@ function initPolarityAndChapterRail() {
 /* --------------------------------------------------------------------------
    5. Stage 02: 3-Edition Halftone Dot-Matrix Canvas Wipe + Scroll-Split Headline
    -------------------------------------------------------------------------- */
-function initManifestoStage() {
+function initManifestoStage(apertureReel) {
   const manifesto = document.getElementById('manifesto');
   const changeBtn = document.getElementById('change-edition-btn');
   const editionName = document.getElementById('edition-name');
@@ -214,9 +227,10 @@ function initManifestoStage() {
   if (!manifesto) return;
 
   const editions = [
-    { cls: '', polarity: 'light', label: 'EDITION I / III — ARCHITECTURAL MONOLITH', dotColor: '#0b0b0b' },
-    { cls: 'is-alt', polarity: 'light', label: 'EDITION II / III — HALFTONE LITHOGRAPH', dotColor: '#d7141a' },
-    { cls: 'is-nocturne', polarity: 'dark', label: 'EDITION III / III — NOCTURNE ECLIPSE', dotColor: '#090809' }
+    { cls: '', polarity: 'light', label: 'EDITION I / IV — ARCHITECTURAL MONOLITH', dotColor: '#0b0b0b' },
+    { cls: 'is-alt', polarity: 'light', label: 'EDITION II / IV — HALFTONE LITHOGRAPH', dotColor: '#d7141a' },
+    { cls: 'is-nocturne', polarity: 'dark', label: 'EDITION III / IV — NOCTURNE ECLIPSE', dotColor: '#090809' },
+    { cls: 'is-atrium', polarity: 'dark', label: 'EDITION IV / IV — BRUTALIST ATRIUM', dotColor: '#d7141a' }
   ];
   let editionIdx = 0;
 
@@ -279,10 +293,11 @@ function initManifestoStage() {
     audio.accentShift();
     playHalftoneWipe(next.dotColor, () => {
       editionIdx = nextIdx;
-      manifesto.classList.remove('is-alt', 'is-nocturne');
+      manifesto.classList.remove('is-alt', 'is-nocturne', 'is-atrium');
       if (next.cls) manifesto.classList.add(next.cls);
       manifesto.setAttribute('data-polarity', next.polarity);
       if (editionName) editionName.textContent = next.label;
+      apertureReel?.pulseScene();
       syncPolarityFn();
     });
   });
@@ -437,22 +452,14 @@ function initWorksGallery(openCaseModal) {
     });
   }
 
+  const frameReadout = document.getElementById('works-frame-readout');
+  const slides = Array.from(rail.querySelectorAll('.work-slide'));
   let currentSlideIdx = 0;
-  let lastTx = 0;
-  let skewVal = 0;
-  let skewRaf = 0;
-
-  function settleSkew() {
-    skewVal *= 0.84;
-    if (Math.abs(skewVal) < 0.04) {
-      skewVal = 0;
-      rail.style.setProperty('--works-skew', '0deg');
-      skewRaf = 0;
-      return;
-    }
-    rail.style.setProperty('--works-skew', `${skewVal.toFixed(2)}deg`);
-    skewRaf = requestAnimationFrame(settleSkew);
-  }
+  let targetP = 0;
+  let smoothP = 0;
+  let smoothSkew = 0;
+  let worksRaf = 0;
+  let lastWorksNow = performance.now();
 
   function jumpToSlide(idx) {
     const clamped = Math.max(0, Math.min(CASE_STUDIES.length - 1, idx));
@@ -467,6 +474,70 @@ function initWorksGallery(openCaseModal) {
     window.scrollTo({ top: targetTop, behavior: reducedMotion ? 'auto' : 'smooth' });
   }
 
+  function applyWorksFrame(p, skewDeg) {
+    const maxShift = Math.max(0, rail.scrollWidth - window.innerWidth);
+    const tx = -p * maxShift;
+
+    rail.style.setProperty('--works-tx', `${tx.toFixed(2)}px`);
+    rail.style.setProperty('--works-skew', `${skewDeg.toFixed(2)}deg`);
+    rail.style.setProperty('--works-bg-tx', `${(p * 110).toFixed(1)}px`);
+    if (axis) axis.style.setProperty('--roller-y', `${(p * -190).toFixed(1)}px`);
+    if (progressBar) progressBar.style.setProperty('--works-progress', Math.max(0.04, p).toFixed(4));
+
+    if (frameReadout) {
+      const frm = Math.max(1, Math.min(240, Math.round(p * 239) + 1));
+      frameReadout.textContent = `FRM ${String(frm).padStart(3, '0')} / 240`;
+    }
+
+    // Continuous per-slide 3D card fanning as each work enters, centers, and exits
+    const slidePos = p * (CASE_STUDIES.length - 1);
+    for (let i = 0; i < slides.length; i++) {
+      const dist = Math.min(1, Math.abs(slidePos - i));
+      const focus = 1 - dist; // 1 when centered, 0 when off-center
+      slides[i].style.setProperty('--slide-fan', `${(focus * 3.8).toFixed(2)}deg`);
+      slides[i].style.setProperty('--slide-spread', `${(focus * 2.8).toFixed(2)}%`);
+    }
+
+    const nextIdx = Math.min(CASE_STUDIES.length - 1, Math.round(slidePos));
+    if (nextIdx !== currentSlideIdx) {
+      currentSlideIdx = nextIdx;
+      pills.forEach((pill, i) => {
+        pill.classList.toggle('is-active', i === currentSlideIdx);
+        pill.setAttribute('aria-pressed', String(i === currentSlideIdx));
+      });
+    }
+  }
+
+  function tickWorks(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastWorksNow) / 1000));
+    lastWorksNow = now;
+
+    if (window.innerWidth < 960) {
+      rail.style.removeProperty('--works-tx');
+      rail.style.removeProperty('--works-skew');
+      worksRaf = 0;
+      return;
+    }
+
+    const damp = reducedMotion ? 1 : 1 - Math.exp(-dt * 10.5);
+    const prevP = smoothP;
+    smoothP += (targetP - smoothP) * damp;
+    const velocity = (smoothP - prevP) / dt;
+    const targetSkew = reducedMotion ? 0 : Math.max(-4.8, Math.min(4.8, -velocity * 12));
+    smoothSkew += (targetSkew - smoothSkew) * (1 - Math.exp(-dt * 12));
+
+    applyWorksFrame(smoothP, smoothSkew);
+
+    if (Math.abs(targetP - smoothP) > 0.00025 || Math.abs(smoothSkew) > 0.03) {
+      worksRaf = requestAnimationFrame(tickWorks);
+    } else {
+      smoothP = targetP;
+      smoothSkew = 0;
+      applyWorksFrame(smoothP, 0);
+      worksRaf = 0;
+    }
+  }
+
   function updateHorizontalScroll() {
     if (window.innerWidth < 960) {
       rail.style.removeProperty('--works-tx');
@@ -475,28 +546,11 @@ function initWorksGallery(openCaseModal) {
     }
     const rect = track.getBoundingClientRect();
     const maxTravel = Math.max(1, track.offsetHeight - window.innerHeight);
-    const p = Math.min(1, Math.max(0, -rect.top / maxTravel));
-    const maxShift = Math.max(0, rail.scrollWidth - window.innerWidth);
-    const tx = -p * maxShift;
-
-    const delta = tx - lastTx;
-    lastTx = tx;
-    if (!reducedMotion && Math.abs(delta) > 0.5) {
-      skewVal = Math.max(-4.5, Math.min(4.5, delta * 0.045));
-      rail.style.setProperty('--works-skew', `${skewVal.toFixed(2)}deg`);
-      if (!skewRaf) skewRaf = requestAnimationFrame(settleSkew);
+    targetP = Math.min(1, Math.max(0, -rect.top / maxTravel));
+    if (!worksRaf) {
+      lastWorksNow = performance.now();
+      worksRaf = requestAnimationFrame(tickWorks);
     }
-
-    rail.style.setProperty('--works-tx', `${tx.toFixed(1)}px`);
-    rail.style.setProperty('--works-bg-tx', `${(p * 95).toFixed(1)}px`);
-    if (axis) axis.style.setProperty('--roller-y', `${(p * -160).toFixed(1)}px`);
-    if (progressBar) progressBar.style.setProperty('--works-progress', Math.max(0.05, p).toFixed(4));
-
-    currentSlideIdx = Math.min(CASE_STUDIES.length - 1, Math.round(p * (CASE_STUDIES.length - 1)));
-    pills.forEach((pill, i) => {
-      pill.classList.toggle('is-active', i === currentSlideIdx);
-      pill.setAttribute('aria-pressed', String(i === currentSlideIdx));
-    });
   }
 
   pills.forEach((pill, idx) => pill.addEventListener('click', () => jumpToSlide(idx)));
@@ -701,11 +755,11 @@ function initFlowStage() {
 
   let activeIdx = 0;
 
-  function renderStep(idx, animate = true) {
+  function renderStep(idx, animate = true, syncCamera = true) {
     const step = FLOW_STEPS[idx];
     if (!step) return;
     activeIdx = idx;
-    engine.setPhase(step.camera);
+    if (syncCamera) engine.setPhase(step.camera);
 
     const apply = () => {
       const idxEl = document.getElementById('flow-step-index');
@@ -771,8 +825,24 @@ function initFlowStage() {
         const maxTravel = Math.max(1, track.offsetHeight - window.innerHeight);
         if (rect.top > 0 || rect.bottom < window.innerHeight * 0.2) return;
         const p = Math.min(1, Math.max(0, -rect.top / maxTravel));
-        const idx = Math.min(FLOW_STEPS.length - 1, Math.floor(p * FLOW_STEPS.length * 0.999));
-        if (idx !== activeIdx) renderStep(idx, true);
+
+        // Continuous sub-frame camera interpolation across 0.00 -> 3.00
+        const phaseFloat = p * (FLOW_STEPS.length - 1);
+        const i0 = Math.floor(phaseFloat);
+        const i1 = Math.min(FLOW_STEPS.length - 1, i0 + 1);
+        const frac = phaseFloat - i0;
+        const c0 = FLOW_STEPS[i0].camera;
+        const c1 = FLOW_STEPS[i1].camera;
+        engine.setPhase({
+          rotX: c0.rotX + (c1.rotX - c0.rotX) * frac,
+          rotY: c0.rotY + (c1.rotY - c0.rotY) * frac,
+          radiusScale: c0.radiusScale + (c1.radiusScale - c0.radiusScale) * frac,
+          vortexSpeed: c0.vortexSpeed + (c1.vortexSpeed - c0.vortexSpeed) * frac,
+          laserTilt: c0.laserTilt + (c1.laserTilt - c0.laserTilt) * frac
+        });
+
+        const idx = Math.min(FLOW_STEPS.length - 1, Math.round(phaseFloat));
+        if (idx !== activeIdx) renderStep(idx, true, false);
       },
       { passive: true }
     );
@@ -1251,12 +1321,16 @@ function initSoundToggle() {
 
 document.addEventListener('DOMContentLoaded', () => {
   const { openCaseModal, openBriefModal } = initOverlays();
+  const apertureReel = initApertureReel(
+    document.getElementById('aperture-reel-canvas'),
+    document.getElementById('aperture-scene-tag')
+  );
   initWorksGallery(openCaseModal);
   initStudioTiers(openBriefModal);
   hydrateRollingButtons();
   initStudioClocks();
   initPolarityAndChapterRail();
-  initManifestoStage();
+  initManifestoStage(apertureReel);
   initAboutWordScrub();
   initApproachStage();
   initFlowStage();
@@ -1264,6 +1338,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveals();
   initCustomCursor();
   initSoundToggle();
+  initTransitionWipes();
+  initApproachPetals(document.getElementById('approach-petals-canvas'));
   initHeroShader(document.getElementById('hero-webgl'));
   initEmberBurn(document.getElementById('ember-webgl'), document.getElementById('conviction'));
   initFooterSmoke(document.getElementById('footer-canvas'));

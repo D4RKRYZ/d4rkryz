@@ -655,3 +655,138 @@ body.is-revealed .hero-line {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   D4RKRYZ v3 — Multi-Frame Canvas Transitions, 60fps Aperture Reel & 3D Petals
+   ========================================================================== */
+.preloader-storyboard {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--crimson-bright);
+  min-height: 1.2em;
+}
+.preloader-frm {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  color: var(--text-light-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.wipe-band {
+  position: relative;
+  width: 100%;
+  height: clamp(72px, 9vw, 138px);
+  margin-top: -2px;
+  margin-bottom: -2px;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wipe-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Live 60fps Aperture Kinetic Canvas inside Manifesto */
+.aperture-reel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.aperture-scene-tag {
+  position: absolute;
+  bottom: -2.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-dark-muted);
+  z-index: 4;
+}
+.manifesto.is-nocturne .aperture-scene-tag,
+.manifesto.is-atrium .aperture-scene-tag {
+  color: rgba(242, 240, 236, 0.72);
+}
+
+/* Edition IV — Brutalist Atrium Dark Mode */
+.manifesto-art.edition-d {
+  clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+  opacity: 0.9;
+  transition: clip-path 0.85s var(--ease-snap);
+}
+.manifesto.is-atrium {
+  background: #0b0a0a;
+  color: var(--paper);
+}
+.manifesto.is-atrium .manifesto-art.edition-a,
+.manifesto.is-atrium .manifesto-art.edition-b,
+.manifesto.is-atrium .manifesto-art.edition-c {
+  opacity: 0;
+}
+.manifesto.is-atrium .manifesto-art.edition-d {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.manifesto.is-atrium .manifesto-paper-wash {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(215, 20, 26, 0.24), transparent 52%),
+    linear-gradient(to bottom, rgba(8, 7, 7, 0.35) 0%, rgba(8, 7, 7, 0.78) 100%);
+}
+.manifesto.is-atrium .manifesto-eyebrow,
+.manifesto.is-atrium .manifesto-edition-label {
+  color: rgba(242, 240, 236, 0.75);
+}
+.manifesto.is-atrium .manifesto-edition-label strong,
+.manifesto.is-atrium .manifesto-headline,
+.manifesto.is-atrium .manifesto-to {
+  color: var(--paper);
+}
+.manifesto.is-atrium .aperture-core {
+  background: rgba(12, 10, 10, 0.58);
+  border-color: rgba(215, 20, 26, 0.48);
+}
+
+/* Works Live Frame Counter & Scroll-Driven Card Choreography */
+.works-frame-readout {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--crimson);
+  font-variant-numeric: tabular-nums;
+  padding-right: 0.5rem;
+}
+.work-slide .stack-card.back-left {
+  transform: rotate(calc(-9deg - var(--slide-fan, 0deg)))
+    translate(calc(-6% - var(--slide-spread, 0%)), 3%)
+    scale(0.92);
+}
+.work-slide .stack-card.back-right {
+  transform: rotate(calc(9deg + var(--slide-fan, 0deg)))
+    translate(calc(6% + var(--slide-spread, 0%)), 4%)
+    scale(0.92);
+}
+.work-slide .work-stack:hover .stack-card.back-left {
+  transform: rotate(-15deg) translate(-11.5%, 5%) scale(0.94);
+}
+.work-slide .work-stack:hover .stack-card.back-right {
+  transform: rotate(15deg) translate(11.5%, 6%) scale(0.94);
+}
+
+/* Live 60fps 24-Petal 3D Tumbling Canvas in APPROACH */
+.approach-petals-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}

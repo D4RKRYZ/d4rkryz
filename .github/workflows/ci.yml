@@ -21,6 +21,7 @@ jobs:
           node --check src/js/audio-synth.js
           node --check src/js/webgl-hero.js
           node --check src/js/ember-burn.js
+          node --check src/js/motion-frames.js
           node --check src/js/flow-vortex.js
           node --check src/js/app.js
           node --check worker/index.js

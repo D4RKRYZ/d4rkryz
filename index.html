@@ -99,8 +99,10 @@
       <div class="preloader-curtain bot"></div>
       <div class="preloader-slash"></div>
       <div class="preloader-frame">
+        <span id="preloader-storyboard" class="preloader-storyboard">SHADOW</span>
         <span class="preloader-sig">D4rkryz.</span>
         <span id="preloader-pct" class="preloader-pct">0%</span>
+        <span id="preloader-frm" class="preloader-frm">FRM 001 / 060</span>
       </div>
       <div class="preloader-meta">
         <span>SHADOW TO DIGITAL · STUDIO ARCHIVE</span>
@@ -221,23 +223,19 @@
         </div>
       </section>
 
-      <!-- Organic Ink-Tear Transition: Dark -> Light Paper -->
-      <div class="ink-tear-divider" aria-hidden="true">
-        <svg viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none">
-          <path
-            d="M0 110V58C82 40 132 74 218 52C302 30 356 16 442 44C520 69 595 20 688 38C785 57 860 12 962 36C1060 59 1138 24 1236 46C1315 64 1384 32 1440 26V110H0Z"
-            fill="#d7141a"
-            fill-opacity="0.32"
-          />
-          <path
-            d="M0 110V68C95 48 158 84 246 60C336 35 408 26 492 58C572 88 648 28 742 52C835 76 922 22 1020 48C1118 74 1205 34 1296 58C1360 74 1404 46 1440 42V110H0Z"
-            fill="#f2f0ec"
-          />
-        </svg>
+      <!-- Live 60fps Scroll-Scrubbed Organic Ink-Tear Wipe: Dark -> Light Paper -->
+      <div class="wipe-band" aria-hidden="true">
+        <canvas
+          class="wipe-canvas"
+          data-transition-wipe="ink"
+          data-from="#080405"
+          data-to="#f2f0ec"
+          data-accent="#d7141a"
+        ></canvas>
       </div>
 
       <!-- ==================================================================
-           STAGE 02: 3-EDITION EDITORIAL MANIFESTO + HALFTONE WIPE + Change!
+           STAGE 02: 4-EDITION EDITORIAL MANIFESTO + 60FPS APERTURE REEL + Change!
            ================================================================== -->
       <section
         id="manifesto"
@@ -249,18 +247,19 @@
           <img class="manifesto-art edition-a" src="./assets/images/editorial-monolith.jpg" alt="" loading="eager" />
           <img class="manifesto-art edition-b" src="./assets/images/editorial-halftone.jpg" alt="" loading="lazy" />
           <img class="manifesto-art edition-c" src="./assets/images/flow-raven.jpg" alt="" loading="lazy" />
+          <img class="manifesto-art edition-d" src="./assets/images/work-nocturne.jpg" alt="" loading="lazy" />
           <div class="manifesto-paper-wash"></div>
         </div>
         <canvas id="halftone-wipe-canvas" class="halftone-wipe-canvas" aria-hidden="true"></canvas>
 
         <div class="manifesto-header">
           <div class="manifesto-edition-label">
-            <strong id="edition-name">EDITION I / III — ARCHITECTURAL MONOLITH</strong><br />
+            <strong id="edition-name">EDITION I / IV — ARCHITECTURAL MONOLITH</strong><br />
             D4RKRYZ DESIGN SYSTEMS / EDITORIAL POLARITY
           </div>
           <div class="manifesto-edition-label" style="text-align:right;">
             <strong>01 · MANIFESTO</strong><br />
-            CLICK CORNER RIBBON TO CYCLE 3 EDITIONS
+            CLICK CORNER RIBBON TO CYCLE 4 EDITIONS
           </div>
         </div>
 
@@ -275,7 +274,9 @@
               <span class="aperture-petal p1"></span>
               <span class="aperture-petal p2"></span>
               <span class="aperture-petal p3"></span>
+              <canvas id="aperture-reel-canvas" class="aperture-reel-canvas"></canvas>
             </div>
+            <span id="aperture-scene-tag" class="aperture-scene-tag">01 / 06 · SACRED ORBIT</span>
           </div>
         </div>
 
@@ -300,14 +301,15 @@
         </button>
       </section>
 
-      <!-- Organic Ink-Tear Transition: Light Paper -> Obsidian -->
-      <div class="ink-tear-divider to-dark" aria-hidden="true">
-        <svg viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none">
-          <path
-            d="M0 110V46C88 76 164 26 254 54C344 82 414 18 518 48C618 76 706 16 804 44C902 72 992 22 1094 52C1196 82 1282 28 1368 48C1404 56 1426 42 1440 36V110H0Z"
-            fill="#0e0d0d"
-          />
-        </svg>
+      <!-- Live 60fps Scroll-Scrubbed Halftone Wipe: Light Paper -> Obsidian -->
+      <div class="wipe-band" aria-hidden="true">
+        <canvas
+          class="wipe-canvas"
+          data-transition-wipe="halftone"
+          data-from="#f2f0ec"
+          data-to="#0e0d0d"
+          data-accent="#d7141a"
+        ></canvas>
       </div>
 
       <!-- ==================================================================
@@ -380,6 +382,7 @@
           <div class="works-header">
             <span class="works-kicker">03 · SELECTED FLAGSHIPS — SCROLL OR CLICK TO UNFURL</span>
             <div class="works-controls-cluster">
+              <span id="works-frame-readout" class="works-frame-readout" aria-hidden="true">FRM 001 / 240</span>
               <div class="works-nav-pills" role="group" aria-label="Jump to case study">
                 <button type="button" class="works-pill is-active" aria-pressed="true">01 · KURO</button>
                 <button type="button" class="works-pill" aria-pressed="false">02 · VELOX</button>
@@ -415,6 +418,7 @@
           <circle cx="960" cy="450" r="560" stroke="rgba(215,20,26,0.09)" stroke-width="1" stroke-dasharray="4 8" />
         </svg>
 
+        <canvas id="approach-petals-canvas" class="approach-petals-canvas" aria-hidden="true"></canvas>
         <span class="mist-petal mp-1" aria-hidden="true"></span>
         <span class="mist-petal mp-2" aria-hidden="true"></span>
         <span class="mist-petal mp-3" aria-hidden="true"></span>
@@ -437,6 +441,17 @@
           </div>
         </div>
       </section>
+
+      <!-- Live 60fps Scroll-Scrubbed Ink Wipe: Light Paper -> Obsidian Tiers -->
+      <div class="wipe-band" aria-hidden="true">
+        <canvas
+          class="wipe-canvas"
+          data-transition-wipe="ink"
+          data-from="#f2f0ec"
+          data-to="#0a0909"
+          data-accent="#d7141a"
+        ></canvas>
+      </div>
 
       <!-- ==================================================================
            NEW STAGE: STUDIO ENGAGEMENTS / TRANSPARENT SCOPES (#tiers)
