@@ -1,55 +1,77 @@
 /* ==========================================================================
-   D4RKRYZ — Japanese Cybertech Design System Tokens
-   Midnight Kurogane (#04060c) × Electric Katana Cyan (#00f0ff)
-   × Ion Violet (#9d5cff) × Arctic Blueprint Silver (#eaf0f7)
+   D4RKRYZ v7 — Neo-Edo Sumi × Katana Cyan Design System Tokens
+   Traditional Japanese Dual Polarity: Moonlit Washi (#eff3f9) × Midnight Sumi (#050811)
+   Electric Katana Cyan (#00f0ff / #008fb3) × Ion Violet (#9d5cff)
    ========================================================================== */
 
 :root {
-  /* Midnight Cyber Surfaces */
-  --void: #04060c;
-  --kurogane: #080d18;
-  --steel: #0d1526;
-  --steel-elev: #131e36;
+  /* Polarity Surfaces — Traditional Moonlit Washi × Midnight Kurogane */
+  --paper: #eff3f9;
+  --paper-bright: #f6f9fd;
+  --paper-warm: #e4ebf5;
+  --ink: #060a14;
+  --sumi: #0b1120;
+  --charcoal: #111a2e;
+  --obsidian: #04060c;
 
-  /* Arctic Blueprint Lab Surfaces (Cool Cyber Light Polarity) */
-  --ice: #eaf0f7;
-  --ice-bright: #f4f8fc;
-  --ice-grid: rgba(8, 19, 38, 0.08);
-
-  /* Electric Katana & Plasma Accents */
+  /* Electric Katana Cyan & Ion Violet Accents (mapped onto v4 accent slots) */
+  --crimson: #00b8e6;
+  --crimson-deep: #0077a8;
+  --crimson-bright: #00f0ff;
+  --ember: #9d5cff;
+  --ember-glow: rgba(0, 240, 255, 0.72);
   --cyan: #00f0ff;
-  --cyan-deep: #0099cc;
-  --cyan-glow: rgba(0, 240, 255, 0.42);
   --violet: #9d5cff;
-  --violet-glow: rgba(157, 92, 255, 0.36);
   --mint: #22ffa8;
 
   /* Text Hierarchy — On Dark */
   --text-light: #eef4ff;
-  --text-soft: #b2c2dc;
-  --text-muted: #6c7f9f;
+  --text-light-soft: #c5d3ea;
+  --text-light-muted: #7c90b0;
+  --text-light-dim: #536482;
 
-  /* Text Hierarchy — On Arctic Blueprint Light */
-  --text-dark: #070c17;
-  --text-dark-soft: #31415e;
-  --text-dark-muted: #5a6d8c;
+  /* Text Hierarchy — On Light (Moonlit Washi) */
+  --text-dark: #070d1a;
+  --text-dark-soft: rgba(11, 17, 32, 0.78);
+  --text-dark-muted: #52637f;
+  --text-sepia: #4a5e7a;
 
-  /* Hairlines & Precision Brackets */
-  --line-dark: rgba(178, 194, 220, 0.14);
-  --line-dark-strong: rgba(0, 240, 255, 0.34);
-  --line-light: rgba(7, 12, 23, 0.14);
+  /* Hairlines & Registration Marks */
+  --line-dark: rgba(7, 13, 26, 0.16);
+  --line-dark-strong: rgba(7, 13, 26, 0.34);
+  --line-light: rgba(238, 244, 255, 0.16);
+  --line-light-strong: rgba(0, 240, 255, 0.42);
 
-  /* Cyber Typography Stack */
-  --font-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  /* Midnight Glass */
+  --glass-bg: rgba(7, 12, 24, 0.94);
+  --glass-backdrop: rgba(4, 6, 12, 0.78);
+  --glass-border: rgba(0, 240, 255, 0.24);
+
+  /* Traditional Japanese + Museum Editorial Typography Stack */
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-script: 'Mrs Saint Delafield', cursive;
+  --font-script-editorial: 'Pinyon Script', cursive;
+  --font-script-ribbon: 'Corinthia', cursive;
+  --font-serif: 'Cormorant Garamond', 'Noto Serif JP', Georgia, serif;
+  --font-serif-caps: 'Cinzel', Georgia, serif;
+  --font-jp: 'Noto Serif JP', serif;
+  --font-grotesk: 'Archivo', 'Jost', system-ui, sans-serif;
+  --font-ui: 'Jost', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --font-jp: 'Noto Sans JP', sans-serif;
 
   /* Motion Curves */
-  --ease-blade: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.76, 0, 0.24, 1);
 
-  /* Layout */
+  /* Layout Rhythm */
   --gutter: clamp(1.25rem, 4.2vw, 4rem);
-  --max-w: 1400px;
+  --max-w: 1440px;
+  --z-canvas: 1;
+  --z-content: 10;
+  --z-hud: 60;
+  --z-menu: 80;
+  --z-modal: 90;
+  --z-preloader: 110;
+  --z-cursor: 120;
 }

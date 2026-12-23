@@ -1,12 +1,8 @@
-# D4RKRYZ (ダークライズ) — Japanese Cybertech Web Design & Kinetic Engineering Studio
+# D4RKRYZ (ダークライズ) — Ink & Steel · Neo-Edo Web Design & Kinetic Studio
 
-> Forged in Code & Steel. Zero Bloat. Total Ownership.
+> Ink to Steel. Only the Craft Stays Human.
 
-- **Aesthetic Polarity:** Midnight Kurogane (`#04060c`) × Electric Katana Cyan (`#00f0ff`) × Ion Violet (`#9d5cff`) × Arctic Cyber-Blueprint Silver (`#eaf0f7`)
-- **Specialties:** Cybertech Brand Flagships, Custom WebGL Shaders, Interactive Product & UI Showcases, 60–120fps Kinetic Motion, Cloudflare Edge Delivery
-- **The Armory (Selected Flagships):**
-  - `01 · KUROGANE ROBOTICS` (黒鉄ロボティクス) — Robotics Flagship & Interactive Telemetry WebGL
-  - `02 · RAIJIN MOBILITY` (雷神モビリティ) — Electric Hyperbike Launch Experience
-  - `03 · KAGUYA ACOUSTICS` (かぐや音響) — Spatial Audio Hardware & Generative Web Audio
-- **Transparent Engagement Scopes:** `STRIKE` ($1,850), `KATANA` ($4,400), `OVERDRIVE` ($8,500+) — USD / GBP / EUR, fixed scopes, 100% GitHub repo ownership.
-- **Architecture:** Native ES modules, custom WebGL GLSL shader with interactive click katana slash, Samurai Sword blade sweep & sparks, 3D Cyber-Tsuba wireframe forge, inertial smooth scroll engine, opt-in Web Audio synth, zero cookies, full reduced-motion parity.
+- **Palette:** Moonlit Washi (`#eff3f9`) × Midnight Sumi (`#050811`) × Electric Katana Cyan (`#00f0ff`) × Ion Violet (`#9d5cff`)
+- **Flagships:** `01 KURO ATELIER`, `02 VELOX`, `03 AETHER ACOUSTICS`, `04 NOCTURNE ARCHIVE` (horizontal Emakimono gallery + live Desktop/Mobile/CAD/Before-After inspector modal)
+- **Scopes:** `STRIKE` ($1,850), `KATANA` ($4,400), `OVERDRIVE` ($8,500+) — USD / GBP / EUR, 100% Git ownership.
+- **Engines:** WebGL silk-ink & katana-slash Hero, 4-edition halftone Manifesto w/ 3D aperture, WebGL cyan-violet plasma tear-burn, 3D Tsuba/Orbital particle vortex, Hirajoshi pentatonic koto Web Audio synth, interactive traditional Hanko seal (`極`), Cloudflare Workers edge delivery.

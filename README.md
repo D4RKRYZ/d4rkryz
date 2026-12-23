@@ -1,23 +1,12 @@
-# D4RKRYZ (ダークライズ) — Forged in Code & Steel
+# D4RKRYZ (ダークライズ) — Ink & Steel
 
-A bespoke **Japanese Cybertech** web design studio flagship for **D4RKRYZ**, engineered with Midnight Kurogane (`#04060c`), Electric Katana Cyan (`#00f0ff`), Ion Violet (`#9d5cff`), and Arctic Cyber-Blueprint Silver (`#eaf0f7`), featuring a Samurai Katana centerpiece, interactive multi-viewport Armory mockups, and locked 60–120fps WebGL/Canvas engines.
+A Neo-Edo flagship web design studio site blending **traditional Japanese editorial craft** (Moonlit Washi `#eff3f9`, vertical calligraphy, pinned horizontal Emakimono scroll gallery, traditional Sumi-e Samurai Katana artwork, Hirajōshi pentatonic koto synth, interactive Hanko seal `極`) with **Midnight Kurogane (`#050811`) × Electric Katana Cyan (`#00f0ff`) × Ion Violet (`#9d5cff`)** real-time WebGL shaders.
 
 ## Highlights
 
-- **Katana Diagonal Slash Preloader & Cyber WebGL Hero (`src/js/cyber-shaders.js`)** — Receding cyber-horizon perspective grid, domain-warped cyan/violet plasma currents, interactive click katana energy slashes, and a 3D-tilting holographic Damascus Katana stage.
-- **Arctic Cyber-Blueprint CAD Lab (`#studio`)** — Cool silver blueprint polarity (`#eaf0f7`) with fine CAD grid lines, scroll-scrubbed headline illumination, brushed-titanium Cyber-Torii visual, and an interactive 3-mode laser-scan discipline switcher (`ARCHITECTURE`, `KINETICS & UI`, `EDGE CORE`).
-- **The Armory Interactive Multi-Viewport Showcase (`#works`)** — Live switchable **Desktop UI**, **Mobile UI** (morphing smartphone mockup), and **Wireframe Spec** (12-column cyan CAD grid overlay) for `KUROGANE ROBOTICS`, `RAIJIN MOBILITY`, and `KAGUYA ACOUSTICS`, paired with detailed Case Study Dossiers.
-- **Samurai Sword Centerpiece (`#blade`)** — Full-bleed horizontal Damascus-carbon Cyber Katana artwork layered with a scroll-sweeping electric cyan laser sheen and rising plasma sparks (`initKatanaBladeCanvas`), anchored by 4 Kanji-badged Cybertech engineering pillars (`速` / `刃` / `光` / `極`).
-- **3D Cyber-Tsuba Forge Protocol (`#forge`)** — Scroll-scrubbed sticky 4-phase process powered by real-time 3D perspective octagonal Samurai Sword Guard (`Tsuba`) wireframes and a 1,200-particle cyan/violet optical matrix stream (`initCyberTsubaForge`).
-- **Transparent Scopes & Project Initiation Terminal (`#scopes`, `#contact`)** — `STRIKE`, `KATANA`, and `OVERDRIVE` tiers with `$ USD` / `£ GBP` / `€ EUR` switcher, live readiness meter, 1-click brief copy, `.txt` download, and email draft handoff.
-- **Silky Performance & Edge Delivery** — Lightweight dt-normalized inertial smooth wheel scrolling (`src/js/smooth-scroll.js`), opt-in zero-asset Web Audio synth (`src/js/audio-synth.js`), zero `backdrop-filter` over live canvases, capped DPR (`<= 1.25`), and full `prefers-reduced-motion` + WCAG keyboard support.
-
-## Local Preview & Deployment
-
-```bash
-# Run locally with Cloudflare Wrangler
-npx wrangler dev
-
-# Deploy globally to Cloudflare Workers Static Assets
-npx wrangler deploy
-```
+- **Midnight Sumi-Indigo Silk WebGL Hero (`src/js/webgl-hero.js`)** — Domain-warped cyan/indigo silk folds with interactive **click Katana ink-slash & shockwave ripple** + vertical Japanese calligraphy.
+- **4-Edition Moonlit Washi Manifesto (`#manifesto`)** — 3D cursor-reactive faceted obsidian aperture, live 60fps sacred-geometry reel (`src/js/motion-frames.js`), and interactive **`Change!`** halftone wipe cycling Monolith, Halftone Lithograph, **Sumi-e Samurai Katana**, and Nocturne Atrium.
+- **Horizontal Emakimono Gallery + Interactive Case Inspector (`#works`)** — Smooth inertial horizontal scroll (`src/js/smooth-scroll.js`), fanned 3-card hover stacks, and an upgraded Case Modal featuring live **`DESKTOP UI` / `MOBILE UI` / `CAD SPEC` / `BEFORE / AFTER`** comparison slider.
+- **Misty Indigo-Cyan Sakura Petals (`#approach`) & Samurai Plasma Tear-Burn (`#conviction`)** — Floating depth-of-field petals, self-drawing indigo-cyan SVG blueprints, and a scroll-scrubbed real-time WebGL cyan-violet washi tear revealing the horizontal Katana blade (`src/js/ember-burn.js`).
+- **Sumi-e Katana Flow & 3D Tsuba/Orbital Particle Vortex (`#flow`, `src/js/flow-vortex.js`)** — Traditional sumi-e katana artwork rolling into a sticky 3D wireframe + swirling cyan/violet sumi-ink vortex.
+- **Hirajōshi Pentatonic Koto Audio (`src/js/audio-synth.js`) & Interactive Hanko Seal (`極`)** — Opt-in traditional Japanese pentatonic koto resonance and tactile stampable studio seal.

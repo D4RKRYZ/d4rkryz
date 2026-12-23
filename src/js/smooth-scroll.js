@@ -142,9 +142,8 @@ export function initSmoothScroll() {
         const targetEl = document.querySelector(href);
         if (!targetEl) return;
         e.preventDefault();
-        const headerOffset = href === '#hero' || href === '#forge' ? 0 : 88;
         currentY = window.scrollY;
-        targetY = clamp(targetEl.getBoundingClientRect().top + window.scrollY - headerOffset);
+        targetY = clamp(targetEl.getBoundingClientRect().top + window.scrollY);
         start();
       },
       { signal: ac.signal }
