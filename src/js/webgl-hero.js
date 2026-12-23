@@ -134,7 +134,12 @@ void main() {
   // Subtle archival washi grain
   float grain = (hash(fract(uv * 300.0) * 120.0 + fract(uTime) * 31.0) - 0.5) * 0.045;
   col += grain;
-  col *= (1.0 - uScroll * 0.28);
+  col *= (1.0 - uScroll * 0.24);
+
+  // Seamless atmospheric melt into #050811 at the bottom edge so Blend Seam 1 has zero cut
+  vec3 seamTarget = vec3(0.0196, 0.0314, 0.0667);
+  float bottomMelt = smoothstep(0.18, 0.0, uv.y);
+  col = mix(col, seamTarget, bottomMelt);
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }

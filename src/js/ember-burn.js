@@ -1,7 +1,8 @@
 /**
- * D4RKRYZ v7 — Real-Time WebGL Samurai Plasma Tear-Burn Shader (#conviction)
- * Organic scroll-scrubbed torn moonlit-washi paper parting along a glowing
- * electric cyan & ion-violet hamon ridge into a deep midnight sumi abyss with rising sparks.
+ * D4RKRYZ v8 — Real-Time WebGL Samurai Plasma Tear-Burn Transition (#katana)
+ * Tears seamlessly open from Moonlit Washi (#eff3f9, matching #works above) along a
+ * scroll-scrubbed glowing Electric Cyan & Ion Violet Katana hamon ridge, revealing the
+ * midnight sumi abyss and grading invisibly into #04060c (#process below) with zero cut.
  */
 
 const VERT_SRC = `
@@ -56,69 +57,73 @@ float fbm(vec2 p) {
 
 void main() {
   vec2 uv = vUv;
-  float t = uTime * 0.26;
+  float t = uTime * 0.24;
 
-  float topNoise = fbm(vec2(uv.x * 5.2 + t * 0.12, 1.4 + t * 0.08));
-  float botNoise = fbm(vec2(uv.x * 5.2 - t * 0.1, 8.7 - t * 0.07));
-  float detail = fbm(vec2(uv.x * 18.0 + t * 0.25, uv.y * 8.0)) * 0.032;
+  // Organic torn top paper horizon (uv.y = 1.0 is top edge touching #works Moonlit Washi)
+  float tearNoise = fbm(vec2(uv.x * 4.8 + t * 0.12, 1.8 + t * 0.06));
+  float fineNoise = fbm(vec2(uv.x * 16.0 - t * 0.18, uv.y * 6.0)) * 0.028;
+  float diagonalSlash = (uv.x - 0.5) * 0.085;
 
-  float halfH = uOpen * 0.44;
-  float topEdge = 0.5 + halfH + (topNoise - 0.5) * 0.14 + detail;
-  float botEdge = 0.5 - halfH + (botNoise - 0.5) * 0.14 - detail;
+  // Tear line sits high near the top of the section and opens higher as user scrolls in
+  float tearY = 0.82 + uOpen * 0.11 + diagonalSlash + (tearNoise - 0.5) * 0.14 + fineNoise;
+  float dist = tearY - uv.y; // > 0 is inside the dark abyss, < 0 is Moonlit Washi above
 
-  float dist = min(topEdge - uv.y, uv.y - botEdge);
+  // Exact Moonlit Washi (#eff3f9) matching #works above, fading out grain at the very top edge
+  float topFeather = smoothstep(1.0, 0.94, uv.y);
+  float paperGrain = (hash(fract(uv * 260.0) * 120.0) - 0.5) * 0.016 * topFeather;
+  vec3 paperCol = vec3(0.9373, 0.9529, 0.9765) + paperGrain;
 
-  // Cool Moonlit Washi outer surface (#eff3f9)
-  float paperGrain = (hash(fract(uv * 260.0) * 120.0) - 0.5) * 0.022;
-  vec3 paperCol = vec3(0.937, 0.953, 0.976) + paperGrain;
+  // Swirling Midnight Sumi x Deep Indigo x Electric Cyan abyss
+  vec2 p = vec2((uv.x - 0.5) * (uRes.x / max(uRes.y, 1.0)), uv.y - 0.45);
+  float flameF = fbm(p * 2.0 + vec2(t * 0.30, -t * 0.34));
+  float flameG = fbm(p * 3.1 - vec2(t * 0.18, t * 0.24) + flameF * 1.35);
+  float plasmaSweep = smoothstep(0.06, 0.94, uv.x * 0.82 + (flameG - 0.45) * 0.42);
 
-  // Swirling Midnight Sumi × Indigo × Electric Cyan abyss inside the tear
-  vec2 p = vec2((uv.x - 0.5) * (uRes.x / max(uRes.y, 1.0)), uv.y - 0.5);
-  float flameF = fbm(p * 2.1 + vec2(t * 0.35, -t * 0.42));
-  float flameG = fbm(p * 3.2 - vec2(t * 0.22, t * 0.28) + flameF * 1.4);
-  float plasmaSweep = smoothstep(0.08, 0.92, uv.x * 0.85 + (flameG - 0.45) * 0.45);
+  vec3 obsidian = vec3(0.0157, 0.0235, 0.0471); // Exact #04060c matching #process below
+  vec3 deepIndigo = vec3(0.038, 0.095, 0.22);
+  vec3 cyanPlasma = vec3(0.0, 0.68, 0.90);
+  vec3 violetGlow = vec3(0.56, 0.32, 0.96);
 
-  vec3 voidDark = vec3(0.016, 0.024, 0.052);
-  vec3 deepIndigo = vec3(0.045, 0.12, 0.28);
-  vec3 cyanPlasma = vec3(0.0, 0.68, 0.88);
-  vec3 violetGlow = vec3(0.55, 0.32, 0.95);
+  vec3 insideCol = mix(obsidian, deepIndigo, smoothstep(0.22, 0.78, flameF));
+  insideCol = mix(insideCol, cyanPlasma * 0.52, plasmaSweep * smoothstep(0.32, 0.88, flameG + 0.1));
+  insideCol += violetGlow * smoothstep(0.50, 0.94, flameF) * 0.18;
+  insideCol += (hash(fract(uv * 280.0) * 110.0 + fract(uTime) * 19.0) - 0.5) * 0.026;
 
-  vec3 insideCol = mix(voidDark, deepIndigo, smoothstep(0.18, 0.72, flameF));
-  insideCol = mix(insideCol, cyanPlasma * 0.68, plasmaSweep * smoothstep(0.28, 0.86, flameG + 0.15));
-  insideCol += violetGlow * smoothstep(0.45, 0.92, flameF) * 0.22;
-  insideCol += (hash(fract(uv * 280.0) * 110.0 + fract(uTime) * 23.0) - 0.5) * 0.035;
-
-  // Indigo-ink char halo right outside the torn washi boundary
-  float charMask = smoothstep(-0.09, -0.002, dist) * (1.0 - smoothstep(-0.002, 0.01, dist));
-  float smokeNoise = fbm(vec2(uv.x * 9.0, uv.y * 9.0 - t * 0.45));
-  vec3 col = mix(paperCol, vec3(0.05, 0.08, 0.16), charMask * (0.62 + 0.38 * smokeNoise));
+  // Charred indigo-ink edge right along the torn Washi margin
+  float charMask = smoothstep(-0.085, -0.002, dist) * (1.0 - smoothstep(-0.002, 0.012, dist));
+  float smokeNoise = fbm(vec2(uv.x * 8.5, uv.y * 8.5 - t * 0.38));
+  vec3 col = mix(paperCol, vec3(0.045, 0.075, 0.15), charMask * (0.58 + 0.42 * smokeNoise));
 
   float insideMask = smoothstep(-0.006, 0.012, dist);
   col = mix(col, insideCol, insideMask);
 
-  // Incandescent pulsing electric cyan & violet katana hamon ridge right along the tear
-  float flicker = 0.78 + 0.22 * sin(uTime * 5.0 + uv.x * 19.0 + topNoise * 12.0);
-  float emberOuter = exp(-abs(dist) * 58.0) * flicker;
-  float emberCore = exp(-abs(dist - 0.002) * 190.0) * flicker;
+  // Incandescent pulsing Electric Cyan & Ion Violet Katana hamon ember line along the tear
+  float flicker = 0.80 + 0.20 * sin(uTime * 4.4 + uv.x * 16.0 + tearNoise * 11.0);
+  float emberOuter = exp(-abs(dist) * 52.0) * flicker;
+  float emberCore = exp(-abs(dist - 0.002) * 185.0) * flicker;
 
-  col += mix(vec3(0.0, 0.88, 1.0), vec3(0.62, 0.36, 1.0), uv.x) * emberOuter * 1.1;
-  col += vec3(0.75, 0.98, 1.0) * emberCore * 1.05;
+  col += mix(vec3(0.0, 0.88, 1.0), vec3(0.62, 0.36, 1.0), uv.x) * emberOuter * 1.15;
+  col += vec3(0.78, 0.98, 1.0) * emberCore * 1.1;
 
-  // Rising glowing cyan & violet sparks
+  // Rising glowing cyan & violet sparks drifting inside the abyss
   for (int i = 0; i < 3; i++) {
     float fi = float(i);
-    vec2 spUv = uv * vec2(26.0 + fi * 14.0, 18.0 + fi * 10.0);
-    spUv.y -= uTime * (0.85 + fi * 0.4);
-    spUv.x += sin(uTime * 0.85 + uv.y * 5.0 + fi) * 0.52;
+    vec2 spUv = uv * vec2(24.0 + fi * 13.0, 16.0 + fi * 9.0);
+    spUv.y -= uTime * (0.72 + fi * 0.34);
+    spUv.x += sin(uTime * 0.8 + uv.y * 4.5 + fi) * 0.46;
     vec2 cell = floor(spUv);
     vec2 f = fract(spUv) - 0.5;
     float rnd = hash(cell + fi * 19.3);
-    if (rnd > 0.965) {
+    if (rnd > 0.968) {
       float spark = smoothstep(0.16, 0.0, length(f));
-      float zone = smoothstep(-0.18, 0.12, dist);
-      col += mix(vec3(0.0, 0.94, 1.0), vec3(0.68, 0.44, 1.0), step(0.982, rnd)) * spark * zone * 0.95;
+      float zone = smoothstep(-0.04, 0.16, dist) * smoothstep(0.04, 0.26, uv.y);
+      col += mix(vec3(0.0, 0.94, 1.0), vec3(0.66, 0.42, 1.0), step(0.984, rnd)) * spark * zone * 0.92;
     }
   }
+
+  // Seamless atmospheric melt into exact #04060c at the bottom edge so #process flows continuously
+  float bottomBlend = smoothstep(0.24, 0.0, uv.y);
+  col = mix(col, obsidian, bottomBlend);
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }
@@ -131,8 +136,8 @@ export function initEmberBurn(canvas, sectionEl) {
   let reducedMotion = reducedMotionQuery.matches;
   let visible = false;
   let rafId = 0;
-  let targetOpen = 0.72;
-  let smoothOpen = 0.72;
+  let targetOpen = 0.45;
+  let smoothOpen = 0.45;
 
   const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' });
   if (!gl) return () => {};
@@ -184,11 +189,11 @@ export function initEmberBurn(canvas, sectionEl) {
   }
 
   function computeScrollOpen() {
-    if (reducedMotion) { targetOpen = 0.78; return; }
+    if (reducedMotion) { targetOpen = 0.55; return; }
     const rect = sectionEl.getBoundingClientRect();
     const vh = window.innerHeight;
-    const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height * 0.4)));
-    targetOpen = 0.56 + Math.sin(progress * Math.PI) * 0.28;
+    const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height * 0.45)));
+    targetOpen = 0.15 + progress * 0.72;
   }
 
   let startTime = performance.now();
@@ -197,7 +202,7 @@ export function initEmberBurn(canvas, sectionEl) {
   function render(now) {
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
-    smoothOpen += (targetOpen - smoothOpen) * (1 - Math.exp(-dt * 6.0));
+    smoothOpen += (targetOpen - smoothOpen) * (1 - Math.exp(-dt * 6.5));
 
     gl.uniform1f(uTime, reducedMotion ? 8.2 : (now - startTime) * 0.001);
     gl.uniform2f(uRes, canvas.width, canvas.height);

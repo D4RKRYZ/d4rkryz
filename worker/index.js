@@ -34,8 +34,8 @@ export default {
       }
       const resp = Response.json({
         studio: 'D4RKRYZ',
-        version: '7.2',
-        theme: 'neo-edo-sumi-cyan',
+        version: '8.0',
+        theme: 'neo-edo-web-studio',
         status: 'nominal',
         runtime: 'cloudflare-workers'
       });

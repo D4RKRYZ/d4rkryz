@@ -1,128 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-loading">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>D4RKRYZ — Ink &amp; Steel · Neo-Edo Web Design &amp; Kinetic Studio</title>
+    <meta name="theme-color" content="#050811" />
+    <title>D4RKRYZ — Bespoke Website Design & Engineering Studio</title>
     <meta
       name="description"
-      content="D4RKRYZ blends traditional Japanese editorial craft with electric cyan-indigo WebGL shaders, horizontal Emakimono scroll galleries, and sub-second Cloudflare edge builds."
+      content="D4RKRYZ builds bespoke, 120fps animated websites forged with Japanese editorial poise, clean hand-written code, and Cloudflare edge speed."
     />
-    <meta name="theme-color" content="#050811" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-
+    <meta property="og:title" content="D4RKRYZ — Websites Forged in Ink & Steel" />
+    <meta
+      property="og:description"
+      content="Custom website design, 60–120fps motion choreography, and sub-second Cloudflare edge engineering. 100% client-owned code."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="D4RKRYZ" />
-    <meta property="og:title" content="D4RKRYZ — Ink &amp; Steel · Japanese Craft × Kinetic WebGL" />
-    <meta property="og:description" content="Traditional Japanese editorial poise fused with midnight cyan WebGL engineering." />
     <meta property="og:image" content="./assets/images/sumi-katana.jpg" />
-
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800&family=Cinzel:wght@400;500;600&family=Corinthia:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&family=Noto+Serif+JP:wght@500;700&family=Pinyon+Script&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Jost:wght@300;400;500;600&family=Mrs+Saint+Delafield&family=Noto+Serif+JP:wght@300;400;600&family=Pinyon+Script&display=swap"
       rel="stylesheet"
     />
-
-    <link rel="stylesheet" href="./src/styles/tokens.css?v=7.2" />
-    <link rel="stylesheet" href="./src/styles/main.css?v=7.2" />
-    <link rel="stylesheet" href="./src/styles/upgrades.css?v=7.2" />
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "DesignAgency",
-        "name": "D4RKRYZ",
-        "alternateName": "ダークライズ",
-        "description": "Independent web design studio fusing traditional Japanese editorial craft with kinetic WebGL engineering."
-      }
-    </script>
+    <link rel="stylesheet" href="./src/styles/tokens.css?v=8.0" />
+    <link rel="stylesheet" href="./src/styles/main.css?v=8.0" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Custom Polarity-Aware Crosshair Cursor (Desktop Fine Pointer) -->
-    <div id="studio-cursor" class="studio-cursor" data-polarity="dark" aria-hidden="true">
-      <div class="studio-cursor-ring"></div>
-      <div class="studio-cursor-dot"></div>
-    </div>
-
-    <!-- Floating Vertical Chapter Scrubber Rail -->
-    <nav id="chapter-rail" class="chapter-rail" data-polarity="dark" aria-label="Chapter index">
-      <a class="chapter-link is-active" href="#hero" data-chapter="hero">
-        <span class="chapter-name">00 TOP</span><span class="chapter-tick"></span>
-      </a>
-      <a class="chapter-link" href="#manifesto" data-chapter="manifesto">
-        <span class="chapter-name">01 MANIFESTO</span><span class="chapter-tick"></span>
-      </a>
-      <a class="chapter-link" href="#about" data-chapter="about">
-        <span class="chapter-name">02 ABOUT</span><span class="chapter-tick"></span>
-      </a>
-      <a class="chapter-link" href="#works" data-chapter="works">
-        <span class="chapter-name">03 WORKS</span><span class="chapter-tick"></span>
-      </a>
-      <a class="chapter-link" href="#approach" data-chapter="approach">
-        <span class="chapter-name">04 APPROACH</span><span class="chapter-tick"></span>
-      </a>
-      <a class="chapter-link" href="#tiers" data-chapter="tiers">
-        <span class="chapter-name">05 SCOPES</span><span class="chapter-tick"></span>
-      </a>
-      <a class="chapter-link" href="#conviction" data-chapter="conviction">
-        <span class="chapter-name">06 KATANA</span><span class="chapter-tick"></span>
-      </a>
-      <a class="chapter-link" href="#flow" data-chapter="flow">
-        <span class="chapter-name">07 FLOW</span><span class="chapter-tick"></span>
-      </a>
-      <a class="chapter-link" href="#contact" data-chapter="contact">
-        <span class="chapter-name">08 SUMMON</span><span class="chapter-tick"></span>
-      </a>
-    </nav>
-
-    <!-- Katana Split-Curtain Preloader -->
+    <!-- Fast Katana Ink-Slash Preloader -->
     <div id="preloader" class="preloader" aria-hidden="true">
-      <div class="preloader-curtain top"></div>
-      <div class="preloader-curtain bot"></div>
-      <div class="preloader-slash"></div>
-      <div class="preloader-frame">
-        <span class="preloader-sig">D4rkryz.</span>
-        <span id="preloader-pct" class="preloader-pct">0%</span>
-      </div>
-      <div class="preloader-meta">
-        <span>INK &amp; STEEL · ダークライズ</span>
-        <span data-clock-time>Studio Time (UTC)</span>
+      <div class="preloader-inner">
+        <svg class="preloader-svg" viewBox="0 0 360 56" fill="none" aria-hidden="true">
+          <path
+            class="preloader-slash"
+            d="M 12 42 Q 165 8 348 16"
+            stroke="url(#katanaStroke)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+          <defs>
+            <linearGradient id="katanaStroke" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#9d5cff" />
+              <stop offset="55%" stop-color="#00f0ff" />
+              <stop offset="100%" stop-color="#eef4ff" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="preloader-brand">D4RKRYZ</div>
+        <div class="preloader-sub">CUSTOM WEBSITES · INK &amp; STEEL</div>
       </div>
     </div>
 
-    <!-- Persistent Floating Corner HUD -->
-    <header id="studio-hud" class="hud is-hidden-brand" data-polarity="dark">
-      <a href="#hero" class="hud-brand" aria-label="D4RKRYZ — Back to top">
-        <span class="hud-script">D4rkryz.</span>
-        <span class="hud-tagline">Ink · Steel · WebGL</span>
-      </a>
-      <div class="hud-controls">
+    <!-- Custom Desktop Crosshair Cursor (hidden on touch & inside modals) -->
+    <div id="studio-cursor" class="studio-cursor" aria-hidden="true">
+      <div class="cursor-ring"></div>
+      <div class="cursor-dot"></div>
+      <span id="cursor-label" class="cursor-label"></span>
+    </div>
+
+    <!-- Minimal Adaptive HUD (Zero Gimmicks) -->
+    <header id="studio-hud" class="hud" data-polarity="dark">
+      <div class="hud-left">
+        <a href="#hero" class="hud-brand" aria-label="D4RKRYZ Home" data-cursor="TOP">
+          <span class="hud-brand-script">D4rkryz.</span>
+        </a>
+        <nav class="hud-nav" aria-label="Primary sections">
+          <a href="#craft">HOW WE BUILD</a>
+          <a href="#works">WEBSITES</a>
+          <a href="#katana">STANDARDS</a>
+          <a href="#process">PROCESS</a>
+          <a href="#packages">PACKAGES</a>
+        </nav>
+      </div>
+
+      <div class="hud-right">
         <button
           type="button"
-          class="sound-btn"
-          data-sound-toggle
-          aria-pressed="false"
-          aria-label="Toggle Japanese Hirajoshi koto soundscape"
+          class="hud-cta"
+          data-open-inquiry
+          data-cursor="START"
         >
-          <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span data-sound-label><span class="sound-word-full">KOTO </span><span data-sound-state>OFF</span></span>
+          <span>START SITE</span>
         </button>
-
         <button
-          id="menu-toggle-btn"
+          id="menu-trigger"
           type="button"
           class="menu-pill"
           aria-expanded="false"
           aria-controls="menu-overlay"
+          aria-label="Open navigation menu"
+          data-cursor="MENU"
         >
-          <span class="menu-pill-text">
-            <span class="menu-pill-layer main">MENU</span>
-            <span class="menu-pill-layer alt">CLOSE</span>
-          </span>
-          <span class="menu-pill-lines" aria-hidden="true">
+          <span id="menu-trigger-label" class="menu-pill-label">MENU</span>
+          <span class="menu-pill-bars" aria-hidden="true">
             <span></span>
             <span></span>
           </span>
@@ -130,596 +102,591 @@
       </div>
     </header>
 
-    <main id="main-content">
-      <!-- STAGE 01: HERO — Midnight Sumi-Indigo & Cyan Silk WebGL + Click Katana Slash -->
-      <section id="hero" class="hero" data-polarity="dark" aria-label="D4RKRYZ Introduction">
-        <canvas id="hero-webgl" class="hero-canvas" aria-hidden="true"></canvas>
+    <!-- Subtle Vertical Chapter Scrubber Rail (Desktop) -->
+    <aside id="chapter-rail" class="chapter-rail" aria-label="Page chapters">
+      <a href="#hero" class="rail-dot is-active" data-chapter="hero" aria-label="01 Top"><span>01</span></a>
+      <a href="#craft" class="rail-dot" data-chapter="craft" aria-label="02 How We Build"><span>02</span></a>
+      <a href="#works" class="rail-dot" data-chapter="works" aria-label="03 Websites"><span>03</span></a>
+      <a href="#katana" class="rail-dot" data-chapter="katana" aria-label="04 Standards"><span>04</span></a>
+      <a href="#process" class="rail-dot" data-chapter="process" aria-label="05 Process"><span>05</span></a>
+      <a href="#packages" class="rail-dot" data-chapter="packages" aria-label="06 Packages"><span>06</span></a>
+    </aside>
 
-        <nav class="hero-topbar" aria-label="Primary sections">
-          <ul class="hero-nav-grid">
-            <li><a href="#hero">TOP</a></li>
-            <li><a href="#about">ABOUT</a></li>
-            <li><a href="#works">WORKS</a></li>
-            <li><a href="#approach">APPROACH</a></li>
-            <li><a href="#tiers">SCOPES</a></li>
-            <li><a href="#contact">CONTACT</a></li>
-          </ul>
+    <!-- Full-Screen Ink-Flood Navigation Overlay -->
+    <div id="menu-overlay" class="menu-overlay" aria-hidden="true">
+      <div class="menu-backdrop"></div>
+      <div class="menu-inner">
+        <nav class="menu-nav" aria-label="Full navigation">
+          <a class="menu-link" href="#hero"><span>01</span><strong>TOP</strong></a>
+          <a class="menu-link" href="#craft"><span>02</span><strong>HOW WE BUILD</strong></a>
+          <a class="menu-link" href="#works"><span>03</span><strong>WEBSITES</strong></a>
+          <a class="menu-link" href="#katana"><span>04</span><strong>CRAFT STANDARDS</strong></a>
+          <a class="menu-link" href="#process"><span>05</span><strong>PROCESS</strong></a>
+          <a class="menu-link" href="#packages"><span>06</span><strong>PACKAGES &amp; START</strong></a>
         </nav>
 
-        <div class="hero-stage">
-          <div>
-            <h1 class="hero-thesis">
-              <span class="hero-line-mask"><span class="hero-line" style="--line-delay:0.06s">INK TO <strong>STEEL.</strong></span></span><br />
-              <span class="hero-line-mask"><span class="hero-line" style="--line-delay:0.18s">ONLY THE CRAFT</span></span><br />
-              <span class="hero-line-mask"><span class="hero-line" style="--line-delay:0.30s">STAYS <strong>HUMAN.</strong></span></span>
-            </h1>
-            <p class="hero-ripple-hint">CLICK ANYWHERE TO SLASH INK</p>
+        <div class="menu-side">
+          <div class="menu-visual-card">
+            <img src="./assets/images/sumi-katana.jpg" alt="Sumi-e Samurai Katana artwork" loading="lazy" />
           </div>
-
-          <div class="hero-vertical-pillar">
-            <p class="hero-vertical-glyph" lang="ja">不変の美、刃の如く。</p>
-            <p class="hero-vertical-note">Timeless Japanese craft, honed to a razor edge.</p>
-          </div>
-          <div></div>
+          <p class="menu-note">Bespoke websites engineered from first wireframe to Cloudflare edge launch.</p>
+          <button type="button" class="btn-primary menu-start-btn" data-open-inquiry>
+            <span>START YOUR WEBSITE</span>
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
+      </div>
+    </div>
 
-        <div class="hero-scroll-drop" aria-hidden="true">
-          <span>DESCEND</span>
-          <span class="hero-scroll-stem"></span>
+    <main id="main-content">
+      <!-- =================================================================
+           CHAPTER 01 — HERO (Midnight Sumi-Indigo WebGL Silk + Katana Slash)
+           ================================================================= -->
+      <section id="hero" class="hero" data-polarity="dark">
+        <canvas id="hero-webgl" class="hero-webgl" aria-hidden="true"></canvas>
+
+        <div class="hero-stage">
+          <div class="hero-main">
+            <p class="hero-kicker reveal-line">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span>BESPOKE WEBSITE DESIGN &amp; ENGINEERING</span>
+            </p>
+
+            <h1 class="hero-title" aria-label="Websites forged in ink and steel.">
+              <span class="mask-line"><span>WEBSITES FORGED</span></span>
+              <span class="mask-line"><span class="hero-title-accent">IN INK &amp; STEEL.</span></span>
+            </h1>
+
+            <p class="hero-sub">
+              Custom websites built with traditional Japanese visual poise, 120fps motion, and sub-second speed.
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn-primary magnetic" data-open-inquiry data-cursor="START">
+                <span>START YOUR WEBSITE</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <a href="#works" class="btn-ghost magnetic" data-cursor="VIEW">
+                <span>EXPLORE WEBSITES</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-vertical-jp" aria-hidden="true" data-parallax="0.14">
+            至高のWeb、刃の如く。
+          </aside>
         </div>
 
         <div class="hero-bottom">
-          <div class="hero-signature-wrap">
-            <span class="hero-signature" aria-hidden="true">D4rkryz.</span>
+          <span class="hero-hint">CLICK CANVAS FOR KATANA SLASH</span>
+          <a href="#craft" class="scroll-cue" aria-label="Scroll to How We Build">
+            <span class="scroll-cue-label">SCROLL</span>
+            <span class="scroll-cue-line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SEAMLESS ORGANIC INK-WAVE BLEND 1: Midnight Sumi (#050811) -> Moonlit Washi (#eff3f9) -->
+      <canvas
+        class="blend-seam"
+        data-blend-seam
+        data-from="#050811"
+        data-to="#eff3f9"
+        data-glow="rgba(0, 240, 255, 0.44)"
+        data-glow-alt="rgba(157, 92, 255, 0.28)"
+        aria-hidden="true"
+      ></canvas>
+
+      <!-- =================================================================
+           CHAPTER 02 — HOW WE BUILD (Interactive Live Website Blueprint Stage)
+           ================================================================= -->
+      <section id="craft" class="craft" data-polarity="light">
+        <canvas id="craft-petals-canvas" class="craft-petals" aria-hidden="true"></canvas>
+
+        <div class="container craft-inner">
+          <div class="section-head reveal">
+            <p class="eyebrow">02 / HOW WE BUILD WEBSITES</p>
+            <h2 class="section-title">FROM WIREFRAME<br />TO LIVING FLAGSHIP.</h2>
           </div>
 
-          <div class="hero-telemetry">
-            <div class="clock-readout">
-              <div><span class="plus">+</span><span data-clock-time>Studio Time (UTC)</span></div>
-              <div><span class="plus">+</span><span data-clock-phase>Nocturne Watch</span></div>
+          <div class="blueprint-grid">
+            <!-- Left Interactive Layer Controls -->
+            <div class="blueprint-controls reveal">
+              <div id="blueprint-tabs" class="blueprint-tabs" role="tablist" aria-label="Website build stages">
+                <!-- Populated from BUILD_LAYERS -->
+              </div>
+
+              <div class="blueprint-copy">
+                <h3 id="blueprint-headline" class="blueprint-headline">Built to convert in 3 seconds.</h3>
+                <p id="blueprint-summary" class="blueprint-summary">
+                  Clear page hierarchy, responsive grids, and unmistakable visual focus.
+                </p>
+              </div>
+
+              <div id="blueprint-metrics" class="blueprint-metrics">
+                <!-- Populated from BUILD_LAYERS -->
+              </div>
             </div>
 
-            <button
-              type="button"
-              class="cta-roll on-dark"
-              data-magnetic
-              data-open-brief="KATANA · Flagship Site"
-              data-label="START A BUILD"
-              data-arrow
-            >
-              START A BUILD
-            </button>
+            <!-- Right 3D-Tilting Interactive Browser Mockup -->
+            <div class="blueprint-viewport-wrap" data-scroll-scale>
+              <div
+                id="blueprint-stage"
+                class="blueprint-browser"
+                data-mode="wireframe"
+                data-cursor="INSPECT"
+              >
+                <div id="blueprint-scan" class="blueprint-scan" aria-hidden="true"></div>
 
-            <p class="hero-studio-caption">D4RKRYZ · WEB DESIGN / ART DIRECTION / WEBGL</p>
+                <div class="browser-chrome">
+                  <div class="browser-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="browser-url">https://yourbrand.com</div>
+                  <div id="blueprint-badge" class="browser-badge">01 · WIREFRAME</div>
+                </div>
+
+                <div class="browser-canvas">
+                  <div class="bp-grid-overlay" aria-hidden="true"></div>
+
+                  <div class="bp-nav">
+                    <span class="bp-logo">YOURBRAND</span>
+                    <div class="bp-nav-links">
+                      <span>WORK</span>
+                      <span>CRAFT</span>
+                      <span class="bp-nav-btn">START</span>
+                    </div>
+                  </div>
+
+                  <div class="bp-hero-row">
+                    <div class="bp-hero-text">
+                      <span class="bp-chip">CUSTOM WEBSITE</span>
+                      <div class="bp-h1">DESIGNED<br />TO CONVERT.</div>
+                      <div class="bp-lines" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                      </div>
+                      <div class="bp-cta-row">
+                        <span class="bp-cta-primary">LAUNCH PROJECT →</span>
+                        <span class="bp-cta-ghost">EXPLORE</span>
+                      </div>
+                    </div>
+
+                    <div class="bp-hero-art">
+                      <img src="./assets/images/sumi-katana.jpg" alt="Bespoke website hero preview" loading="lazy" />
+                      <span class="bp-art-tag">WEBGL · 120 FPS</span>
+                    </div>
+                  </div>
+
+                  <div class="bp-cards-row">
+                    <div class="bp-mini-card">
+                      <strong>0.4s</strong>
+                      <span>EDGE LOAD</span>
+                    </div>
+                    <div class="bp-mini-card">
+                      <strong>100</strong>
+                      <span>LIGHTHOUSE</span>
+                    </div>
+                    <div class="bp-mini-card">
+                      <strong>GIT</strong>
+                      <span>100% OWNED</span>
+                    </div>
+                  </div>
+
+                  <div class="bp-edge-bar" aria-hidden="true">
+                    <span class="bp-edge-dot"></span>
+                    <span>CLOUDFLARE GLOBAL EDGE · LIVE PRODUCTION DEPLOYMENT · 310+ CITIES</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <div class="polarity-seam" aria-hidden="true"></div>
+      <!-- =================================================================
+           CHAPTER 03 — WEBSITES WE BUILD (Fluid Pinned Horizontal Emakimono)
+           ================================================================= -->
+      <section id="works" class="works" data-polarity="light">
+        <div class="works-rail" id="works-rail">
+          <div class="works-sticky">
+            <div class="container works-head">
+              <div>
+                <p class="eyebrow">03 / SELECTED WEBSITES</p>
+                <h2 class="section-title">WEBSITES BUILT<br />TO STAND ALONE.</h2>
+              </div>
 
-      <!-- STAGE 02: 4-EDITION MOONLIT WASHI MANIFESTO + 3D APERTURE + Change! -->
-      <section id="manifesto" class="manifesto" data-polarity="light" aria-label="Editorial Manifesto">
-        <div class="manifesto-art-layer" aria-hidden="true">
-          <img class="manifesto-art edition-a" src="./assets/images/editorial-monolith.jpg" alt="" loading="eager" />
-          <img class="manifesto-art edition-b" src="./assets/images/editorial-halftone.jpg" alt="" loading="lazy" />
-          <img class="manifesto-art edition-c" src="./assets/images/sumi-katana.jpg" alt="" loading="lazy" />
-          <img class="manifesto-art edition-d" src="./assets/images/work-nocturne.jpg" alt="" loading="lazy" />
-          <div class="manifesto-paper-wash"></div>
-        </div>
-        <canvas id="halftone-wipe-canvas" class="halftone-wipe-canvas" aria-hidden="true"></canvas>
+              <div class="works-controls">
+                <span id="works-counter" class="works-counter">01 / 04</span>
+                <div class="works-arrows">
+                  <button id="works-prev" type="button" class="icon-btn" aria-label="Previous website">←</button>
+                  <button id="works-next" type="button" class="icon-btn" aria-label="Next website">→</button>
+                </div>
+              </div>
+            </div>
 
-        <div class="manifesto-header">
-          <div class="manifesto-edition-label">
-            <strong id="edition-name">EDITION I / IV — ARCHITECTURAL MONOLITH</strong><br />
-            D4RKRYZ ARCHIVE
-          </div>
-          <div class="manifesto-edition-label" style="text-align:right;">
-            <strong>01 · MANIFESTO</strong>
-          </div>
-        </div>
+            <div class="works-viewport">
+              <div id="emakimono-axis" class="emakimono-axis">
+                <!-- Populated from WEBSITE_WORKS -->
+              </div>
+            </div>
 
-        <div class="manifesto-center">
-          <div id="obsidian-aperture" class="obsidian-aperture" aria-hidden="true">
-            <div class="aperture-crosshair"></div>
-            <div class="aperture-blade blade-top"></div>
-            <div class="aperture-blade blade-right"></div>
-            <div class="aperture-blade blade-bottom"></div>
-            <div class="aperture-blade blade-left"></div>
-            <div class="aperture-core">
-              <canvas id="aperture-reel-canvas" class="aperture-reel-canvas"></canvas>
+            <div class="container works-footer">
+              <div class="works-track-bar">
+                <div id="works-progress-fill" class="works-track-fill"></div>
+              </div>
+              <div id="works-pills" class="works-pills" role="tablist" aria-label="Jump to website showcase">
+                <!-- Populated from WEBSITE_WORKS -->
+              </div>
             </div>
           </div>
         </div>
-
-        <div class="manifesto-display-wrap" data-reveal>
-          <p class="manifesto-eyebrow">TRADITIONAL POISE · ELECTRIC PRECISION</p>
-          <h2 id="manifesto-headline" class="manifesto-headline">
-            <span class="manifesto-word-left">INK</span>
-            <span class="manifesto-to">&amp;</span>
-            <span class="manifesto-word-right">STEEL</span>
-          </h2>
-        </div>
-
-        <button
-          id="change-edition-btn"
-          type="button"
-          class="change-ribbon"
-          aria-label="Cycle editorial art plate between Monolith, Halftone, Sumi Katana, and Nocturne"
-        >
-          <span class="change-ribbon-strip">
-            <span class="change-ribbon-text">Change!</span>
-          </span>
-        </button>
       </section>
 
-      <div class="polarity-seam" aria-hidden="true"></div>
+      <!-- =================================================================
+           CHAPTER 04 — CRAFT STANDARDS (WebGL Samurai Plasma Tear: Light -> Dark)
+           No extra seam needed: WebGL organically tears Moonlit Washi (#eff3f9)
+           straight into Midnight Obsidian (#04060c) matching #process below!
+           ================================================================= -->
+      <section id="katana" class="katana" data-polarity="dark">
+        <canvas id="ember-webgl" class="ember-canvas" aria-hidden="true"></canvas>
 
-      <!-- STAGE 03: ABOUT — Concise Visual-First Manifesto -->
-      <section id="about" class="about" data-polarity="dark" aria-labelledby="about-heading">
-        <div class="about-inner">
-          <div class="about-title-row" data-reveal>
-            <div class="about-giant" id="about-heading">
-              ABOUT
-              <span class="about-script-overlap">Total Creation.</span>
-            </div>
-            <span class="section-index-num" aria-hidden="true">02</span>
-          </div>
+        <div class="katana-art-layer" aria-hidden="true">
+          <img
+            src="./assets/images/sumi-katana.jpg"
+            alt=""
+            class="katana-hero-art"
+            data-parallax="-0.16"
+            loading="lazy"
+          />
+          <img
+            src="./assets/images/cyber-katana-blade.jpg"
+            alt=""
+            class="katana-blade-art"
+            data-parallax="0.12"
+            loading="lazy"
+          />
+        </div>
 
-          <p id="about-scrub-lead" class="about-lead">
-            Zero templates. Digital flagships forged with Japanese restraint and edge speed.
+        <div class="container katana-content">
+          <p class="eyebrow eyebrow-cyan reveal">04 / ENGINEERING STANDARD</p>
+          <h2 class="katana-title reveal">RAZOR EDGE.<br /><span>ZERO BLOAT.</span></h2>
+          <p class="katana-lead reveal">
+            No WordPress templates. No fragile plugins. Every D4RKRYZ website is hand-coded for speed,
+            motion clarity, and complete client ownership.
           </p>
 
-          <div class="hairline-draw" aria-hidden="true"></div>
-
-          <div class="about-cols">
-            <div class="about-col" data-reveal style="--delay: 0.12s">
-              <p class="about-col-lead">Architecture, never decoration.</p>
-              <p>Positioning, editorial polarity, and custom motion built as one unbroken craft.</p>
+          <div class="benchmarks-row reveal">
+            <div class="benchmark-item">
+              <div class="benchmark-val" data-counter="120" data-suffix=" FPS">120 FPS</div>
+              <div class="benchmark-label">LOCKED GPU MOTION</div>
             </div>
-            <div class="about-col" data-reveal style="--delay: 0.2s">
-              <p class="about-col-lead">120fps WebGL. 100% ownership.</p>
-              <p>Zero CMS bloat, sub-second Cloudflare delivery, and clean portable Git code.</p>
+            <div class="benchmark-item">
+              <div class="benchmark-val" data-counter="0.6" data-decimals="1" data-prefix="< " data-suffix="s">&lt; 0.6s</div>
+              <div class="benchmark-label">GLOBAL EDGE LOAD</div>
+            </div>
+            <div class="benchmark-item">
+              <div class="benchmark-val" data-counter="100" data-suffix="%">100%</div>
+              <div class="benchmark-label">CLIENT-OWNED GIT</div>
             </div>
           </div>
-
-          <div class="about-pillars-strip" data-reveal style="--delay: 0.26s">
-            <span>Brand Architecture</span>
-            <span>Editorial Design</span>
-            <span>Kinetic WebGL</span>
-            <span>Cloudflare Edge</span>
-          </div>
-
-          <div class="scroll-cue" aria-hidden="true">SCROLL ↓</div>
         </div>
       </section>
 
-      <!-- STAGE 04: WORKS — Fluid Pinned Horizontal Emakimono Gallery -->
-      <section id="works" class="works-track" data-polarity="light" aria-label="Selected Works">
-        <div class="works-sticky">
-          <div id="emakimono-axis" class="emakimono-axis" aria-hidden="true"></div>
+      <!-- =================================================================
+           CHAPTER 05 — PROCESS (Sticky 3D Tsuba Wireframe & Sumi-Cyan Vortex)
+           Flows continuously out of #katana (#04060c) with zero cut!
+           ================================================================= -->
+      <section id="process" class="process" data-polarity="dark">
+        <div class="process-rail" id="process-rail">
+          <div class="process-sticky">
+            <canvas id="flow-vortex-canvas" class="process-vortex" aria-hidden="true"></canvas>
 
-          <div class="works-header">
-            <span class="works-kicker">03 · SELECTED WORKS</span>
-            <div class="works-controls-cluster">
-              <div class="works-nav-pills" role="group" aria-label="Jump to case study">
-                <button type="button" class="works-pill is-active" aria-pressed="true">01 · KURO</button>
-                <button type="button" class="works-pill" aria-pressed="false">02 · VELOX</button>
-                <button type="button" class="works-pill" aria-pressed="false">03 · AETHER</button>
-                <button type="button" class="works-pill" aria-pressed="false">04 · NOCTURNE</button>
+            <div class="container process-grid">
+              <div class="process-left">
+                <p class="eyebrow eyebrow-cyan">05 / HOW WE SHIP YOUR SITE</p>
+                <h2 class="process-heading">FOUR STAGES.<br />ZERO FRICTION.</h2>
+
+                <div id="process-nav" class="process-nav" role="tablist" aria-label="Website build phases">
+                  <!-- Populated from BUILD_STEPS -->
+                </div>
               </div>
-              <button id="works-prev-btn" type="button" class="works-arrow" aria-label="Previous work">←</button>
-              <button id="works-next-btn" type="button" class="works-arrow" aria-label="Next work">→</button>
+
+              <div class="process-card-col">
+                <div class="process-card" id="process-card">
+                  <div class="process-card-top">
+                    <span id="process-step-num" class="process-step-num">01 / 04</span>
+                    <span id="process-step-jp" class="process-step-jp">戦略と設計</span>
+                  </div>
+                  <h3 id="process-step-title" class="process-step-title">WIREFRAME &amp; STRATEGY</h3>
+                  <p id="process-step-desc" class="process-step-desc">
+                    We map your pages, sharpen your offer, and structure the site to convert.
+                  </p>
+                  <div class="process-bar">
+                    <div id="process-progress-fill" class="process-bar-fill"></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-
-          <div class="works-viewport">
-            <div id="works-rail" class="works-rail"></div>
-          </div>
-
-          <div class="works-progress-bar" aria-hidden="true">
-            <div id="works-progress-fill" class="works-progress-fill"></div>
-          </div>
         </div>
       </section>
 
-      <!-- STAGE 05: APPROACH — Moonlit Washi + Indigo-Cyan Sakura Petals + Blueprints -->
-      <section id="approach" class="approach" data-polarity="light" aria-labelledby="approach-heading">
-        <svg class="approach-arc-svg" viewBox="0 0 1440 900" fill="none" aria-hidden="true">
-          <circle cx="960" cy="450" r="390" stroke="rgba(7,13,26,0.08)" stroke-width="1" />
-          <circle cx="960" cy="450" r="560" stroke="rgba(0,143,179,0.14)" stroke-width="1" stroke-dasharray="4 8" />
-        </svg>
+      <!-- SEAMLESS ORGANIC INK-WAVE BLEND 2: Midnight Obsidian (#04060c) -> Moonlit Washi (#eff3f9) -->
+      <canvas
+        class="blend-seam"
+        data-blend-seam
+        data-from="#04060c"
+        data-to="#eff3f9"
+        data-glow="rgba(0, 240, 255, 0.44)"
+        data-glow-alt="rgba(157, 92, 255, 0.28)"
+        aria-hidden="true"
+      ></canvas>
 
-        <canvas id="approach-petals-canvas" class="approach-petals-canvas" aria-hidden="true"></canvas>
-
-        <div class="approach-inner">
-          <div data-reveal>
-            <p class="approach-kicker">04 · APPROACH · 設計思想</p>
-            <h2 id="approach-heading" class="approach-headline">
-              Design begins<br />with alignment.
-            </h2>
-            <div id="approach-tabs" class="approach-tabs" role="tablist" aria-label="Approach disciplines"></div>
-          </div>
-
-          <div data-reveal style="--delay: 0.14s">
-            <article id="approach-card" class="chamfer-card" role="tabpanel" aria-live="polite"></article>
-          </div>
-        </div>
-      </section>
-
-      <div class="polarity-seam" aria-hidden="true"></div>
-
-      <!-- STAGE 06: SCOPES -->
-      <section id="tiers" class="tiers-section" data-polarity="dark" aria-labelledby="tiers-heading">
-        <div class="tiers-inner">
-          <div class="tiers-top" data-reveal>
+      <!-- =================================================================
+           CHAPTER 06 — WEBSITE PACKAGES & START YOUR WEBSITE
+           ================================================================= -->
+      <section id="packages" class="packages" data-polarity="light">
+        <div class="container">
+          <div class="packages-head reveal">
             <div>
-              <p class="tiers-kicker">05 · SCOPES · 料金プラン</p>
-              <h2 id="tiers-heading" class="tiers-heading">
-                Fixed scopes.<br /><em>Total ownership.</em>
-              </h2>
+              <p class="eyebrow">06 / WEBSITE PACKAGES</p>
+              <h2 class="section-title">TRANSPARENT PRICING.<br />NO RETAINERS.</h2>
             </div>
 
-            <div class="currency-switcher" role="group" aria-label="Select display currency">
-              <button type="button" class="currency-btn is-active" data-currency="USD" aria-pressed="true">$ USD</button>
-              <button type="button" class="currency-btn" data-currency="GBP" aria-pressed="false">£ GBP</button>
-              <button type="button" class="currency-btn" data-currency="EUR" aria-pressed="false">€ EUR</button>
+            <div class="currency-toggle" role="group" aria-label="Currency selector">
+              <button type="button" class="currency-btn is-active" data-currency="USD">USD $</button>
+              <button type="button" class="currency-btn" data-currency="GBP">GBP £</button>
+              <button type="button" class="currency-btn" data-currency="EUR">EUR €</button>
             </div>
           </div>
 
-          <div id="tiers-grid" class="tiers-grid"></div>
-        </div>
-      </section>
-
-      <!-- STAGE 07: REAL-TIME WEBGL CYAN-VIOLET SAMURAI PLASMA TEAR-BURN + KATANA -->
-      <section id="conviction" class="conviction" data-polarity="light" aria-label="Katana Conviction">
-        <div class="conviction-paper-card">
-          <canvas id="ember-webgl" class="ember-webgl" aria-hidden="true"></canvas>
-
-          <div id="burn-band" class="burn-band">
-            <img
-              class="conviction-katana-veil"
-              src="./assets/images/cyber-katana-blade.jpg"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-            />
-            <div class="burn-inner">
-              <div class="burn-monogram" data-reveal>
-                <svg class="burn-kanji-svg" viewBox="0 0 240 240" fill="none" aria-label="D4RKRYZ Katana Crest">
-                  <circle cx="120" cy="120" r="88" stroke="rgba(0,240,255,0.45)" stroke-width="2" stroke-dasharray="6 6" />
-                  <path d="M44 196 L196 44" stroke="#eef4ff" stroke-width="10" stroke-linecap="square" />
-                  <path d="M52 196 L196 52" stroke="#00f0ff" stroke-width="3" stroke-linecap="square" />
-                  <path d="M84 128 L112 156" stroke="#9d5cff" stroke-width="8" stroke-linecap="round" />
-                  <circle cx="188" cy="52" r="6" fill="#00f0ff" />
-                </svg>
-                <span class="burn-tag">刃 · KATANA PRECISION</span>
-              </div>
-
-              <div class="burn-copy" data-reveal style="--delay: 0.12s">
-                <h2>Razor edge.<br />Zero bloat.</h2>
-                <p>Tools accelerate. AI assists. Only human taste cuts through the noise.</p>
-                <p class="burn-italic">Forged like Damascus steel — built to outlive trends.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- STAGE 08: FLOW — Traditional Sumi-e Katana + Sticky 3D Tsuba/Orbital Vortex -->
-      <section id="flow" class="flow-title-stage" data-polarity="dark" aria-labelledby="flow-heading">
-        <img
-          class="flow-katana-bg"
-          src="./assets/images/sumi-katana.jpg"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-        />
-
-        <div class="flow-frame-box" data-reveal>
-          <span class="flow-cross tl" aria-hidden="true">+</span>
-          <span class="flow-cross tr" aria-hidden="true">+</span>
-          <span class="flow-cross bl" aria-hidden="true">+</span>
-          <span class="flow-cross br" aria-hidden="true">+</span>
-
-          <h2 id="flow-heading" class="flow-align-heading">
-            ALIGN
-            <span class="indent">FLOW</span>
-          </h2>
-          <p class="flow-align-sub">07 · FOUR PHASES FROM SIGNAL TO LAUNCH</p>
-        </div>
-      </section>
-
-      <div id="flow-vortex-track" class="flow-vortex-track" data-polarity="dark">
-        <section class="flow-vortex-stage" aria-label="Four-Phase Process">
-          <canvas id="flow-vortex-canvas" class="flow-vortex-canvas" aria-hidden="true"></canvas>
-
-          <div class="flow-vortex-content">
-            <div aria-hidden="true"></div>
-            <div id="flow-panel" class="flow-panel" data-reveal>
-              <p id="flow-step-index" class="flow-step-index">01 / 04</p>
-              <p id="flow-step-echo" class="flow-step-echo" lang="ja">本質を見抜く。</p>
-              <h3 id="flow-step-title" class="flow-step-title">DISTILL THE SIGNAL.</h3>
-              <p id="flow-step-desc" class="flow-step-desc"></p>
-              <div id="flow-step-selector" class="flow-step-selector" role="group" aria-label="Select process phase"></div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- STAGE 09: BENCHMARKS, TRADITIONAL HANKO SEAL & CONTACT SUMMONS -->
-      <section id="contact" class="standards-contact" data-polarity="light" aria-labelledby="contact-heading">
-        <div class="standards-inner">
-          <div class="standards-header" data-reveal>
-            <p class="standards-kicker">08 · BENCHMARKS · 基準</p>
-            <h2 class="standards-title">Measured in real browser physics.</h2>
+          <div id="packages-grid" class="packages-grid reveal">
+            <!-- Populated from WEBSITE_PACKAGES -->
           </div>
 
-          <div class="metrics-grid">
-            <article class="metric-frame">
-              <span class="ln h t" aria-hidden="true"></span>
-              <span class="ln h b" aria-hidden="true"></span>
-              <span class="ln v l" aria-hidden="true"></span>
-              <span class="ln v r" aria-hidden="true"></span>
-              <p class="metric-tag">01 · MOTION</p>
-              <p class="metric-value"><span data-count-to="120" data-decimals="0">120</span><span class="unit">FPS</span></p>
-              <p class="metric-desc">GPU shaders &amp; inertial scroll.</p>
-            </article>
-
-            <article class="metric-frame">
-              <span class="ln h t" aria-hidden="true"></span>
-              <span class="ln h b" aria-hidden="true"></span>
-              <span class="ln v l" aria-hidden="true"></span>
-              <span class="ln v r" aria-hidden="true"></span>
-              <p class="metric-tag">02 · EDGE</p>
-              <p class="metric-value"><span data-count-to="1.0" data-decimals="1" data-prefix="< ">&lt; 1.0</span><span class="unit">SEC</span></p>
-              <p class="metric-desc">Cloudflare global static assets.</p>
-            </article>
-
-            <article class="metric-frame">
-              <span class="ln h t" aria-hidden="true"></span>
-              <span class="ln h b" aria-hidden="true"></span>
-              <span class="ln v l" aria-hidden="true"></span>
-              <span class="ln v r" aria-hidden="true"></span>
-              <p class="metric-tag">03 · OWNERSHIP</p>
-              <p class="metric-value"><span data-count-to="100" data-decimals="0">100</span><span class="unit">%</span></p>
-              <p class="metric-desc">Clean Git repo. Zero retainers.</p>
-            </article>
-          </div>
-
-          <div class="contact-summons" data-reveal>
-            <div style="margin-bottom: 1.1rem;">
-              <button
-                type="button"
-                class="hanko-seal"
-                data-hanko-stamp
-                aria-label="Stamp D4RKRYZ traditional Hanko seal"
-                title="Stamp D4RKRYZ Seal (極)"
-              >
-                極
+          <!-- Integrated Direct Start Summons (blended directly on same Moonlit Washi surface) -->
+          <div id="contact" class="summons reveal">
+            <span class="summons-line" aria-hidden="true"></span>
+            <p class="summons-script" aria-hidden="true">Start</p>
+            <h2 class="summons-title">READY FOR A WEBSITE THAT<br />COMMANDS ATTENTION?</h2>
+            <div class="summons-actions">
+              <button type="button" class="btn-primary btn-lg magnetic" data-open-inquiry data-cursor="START">
+                <span>START YOUR WEBSITE</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" id="copy-email-btn" class="btn-subtle">
+                <span>hello@d4rkryz.studio</span>
               </button>
             </div>
-            <p class="contact-brush-script" aria-hidden="true">Contact</p>
-            <h2 id="contact-heading" class="contact-manifesto-stack">
-              Tools Change.<br />
-              Only The Craft Endures.
-              <span class="gap-line">Summon D4RKRYZ.</span>
-            </h2>
-
-            <div class="contact-double-rule" aria-hidden="true">
-              <div class="thick"></div>
-              <div class="thin"></div>
-            </div>
-
-            <button
-              type="button"
-              class="contact-giant-btn"
-              data-magnetic
-              data-open-brief="KATANA · Flagship Site"
-            >
-              START BRIEF
-            </button>
-            <p class="contact-sub-note">INTERACTIVE BRIEF CONSOLE · ZERO TRACKING</p>
           </div>
         </div>
       </section>
+
+      <!-- SEAMLESS ORGANIC INK-WAVE BLEND 3: Moonlit Washi (#eff3f9) -> Obsidian Footer (#04060c) -->
+      <canvas
+        class="blend-seam"
+        data-blend-seam
+        data-from="#eff3f9"
+        data-to="#04060c"
+        data-glow="rgba(0, 240, 255, 0.42)"
+        data-glow-alt="rgba(157, 92, 255, 0.28)"
+        aria-hidden="true"
+      ></canvas>
     </main>
 
-    <!-- OBSIDIAN FOOTER + MARQUEE -->
-    <footer class="studio-footer" data-polarity="dark">
+    <!-- Minimal Obsidian Footer -->
+    <footer class="footer" data-polarity="dark">
       <canvas id="footer-canvas" class="footer-canvas" aria-hidden="true"></canvas>
 
-      <div class="footer-reg-bar" aria-hidden="true">
-        <span>+</span><span class="rule"></span><span>+</span>
-      </div>
-
-      <div class="footer-grid">
-        <div class="footer-colophon">
-          <h3>D4RKRYZ STUDIO</h3>
-          <p>INK &amp; STEEL · ダークライズ</p>
-          <a href="#contact" class="footer-email" data-open-brief="KATANA · Flagship Site">
-            studio@d4rkryz.com
-          </a>
-          <p style="margin-top: 1.25rem; font-size: 0.68rem; opacity: 0.6;">© 2026 D4RKRYZ Studio.</p>
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div>
+            <a href="#hero" class="footer-brand">D4rkryz.</a>
+            <p class="footer-tagline">Bespoke Website Design &amp; Engineering</p>
+          </div>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#craft">HOW WE BUILD</a>
+            <a href="#works">WEBSITES</a>
+            <a href="#process">PROCESS</a>
+            <a href="#packages">PACKAGES</a>
+            <a href="https://github.com/D4RKRYZ/d4rkryz" target="_blank" rel="noopener noreferrer">GITHUB</a>
+            <button type="button" class="footer-link-btn" data-open-inquiry>START A SITE</button>
+          </nav>
         </div>
 
-        <div class="footer-center-target" aria-hidden="true">
-          <div class="stem"></div>
-          <button type="button" class="hanko-seal hanko-seal--on-dark" data-hanko-stamp aria-label="Stamp D4RKRYZ seal">極</button>
-        </div>
-
-        <div class="footer-right">
-          <ul class="footer-nav">
-            <li><a href="#hero">TOP</a></li>
-            <li><a href="#works">WORKS</a></li>
-            <li><a href="#tiers">SCOPES</a></li>
-            <li><a href="#about">ABOUT</a></li>
-            <li><a href="#flow">FLOW</a></li>
-            <li><a href="#contact">CONTACT</a></li>
-          </ul>
-
-          <div class="clock-readout">
-            <div><span class="plus">+</span><span data-clock-time>Studio Time (UTC)</span></div>
-            <div><span class="plus">+</span><span data-clock-phase>Nocturne Watch</span></div>
+        <div class="footer-marquee" aria-hidden="true">
+          <div class="footer-marquee-track">
+            <span>D4RKRYZ · CUSTOM WEBSITES FORGED IN INK &amp; STEEL · 120FPS MOTION · CLOUDFLARE EDGE · </span>
+            <span>D4RKRYZ · CUSTOM WEBSITES FORGED IN INK &amp; STEEL · 120FPS MOTION · CLOUDFLARE EDGE · </span>
           </div>
         </div>
-      </div>
 
-      <div class="footer-marquee" aria-hidden="true">
-        <div class="footer-marquee-track">
-          <span>INK TO STEEL · ダークライズ · CRAFT BEYOND MEDIUMS · </span>
-          <span>INK TO STEEL · ダークライズ · CRAFT BEYOND MEDIUMS · </span>
+        <div class="footer-bottom">
+          <span>© 2026 D4RKRYZ STUDIO</span>
+          <span>100% HAND-CODED · CLIENT-OWNED GIT</span>
         </div>
-      </div>
-
-      <p class="footer-bottom-caption">INK &amp; STEEL — ONLY THE CRAFT STAYS HUMAN.</p>
-
-      <div class="footer-reg-bar" aria-hidden="true">
-        <span>+</span><span class="rule"></span><span>+</span>
       </div>
     </footer>
 
-    <!-- FULL-SCREEN INK-FLOOD MENU OVERLAY -->
-    <div id="menu-overlay" class="menu-overlay" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
-      <div class="menu-overlay-inner">
-        <div>
-          <p class="menu-sidebar-kicker">D4RKRYZ · ダークライズ</p>
-          <ul class="menu-primary-nav">
-            <li><a href="#hero"><span class="menu-nav-idx">00</span><span class="menu-nav-label">TOP</span></a></li>
-            <li><a href="#manifesto"><span class="menu-nav-idx">01</span><span class="menu-nav-label">MANIFESTO</span></a></li>
-            <li><a href="#about"><span class="menu-nav-idx">02</span><span class="menu-nav-label">ABOUT</span></a></li>
-            <li><a href="#works"><span class="menu-nav-idx">03</span><span class="menu-nav-label">WORKS</span></a></li>
-            <li><a href="#approach"><span class="menu-nav-idx">04</span><span class="menu-nav-label">APPROACH</span></a></li>
-            <li><a href="#tiers"><span class="menu-nav-idx">05</span><span class="menu-nav-label">SCOPES</span></a></li>
-            <li><a href="#flow"><span class="menu-nav-idx">06</span><span class="menu-nav-label">FLOW</span></a></li>
-            <li><a href="#contact"><span class="menu-nav-idx">07</span><span class="menu-nav-label">CONTACT</span></a></li>
-          </ul>
+    <!-- =================================================================
+         MODAL 1 — INTERACTIVE WEBSITE INSPECTOR (Desktop / Mobile / Before-After)
+         ================================================================= -->
+    <div id="case-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="case-modal-title">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-panel case-panel">
+        <div class="modal-head">
+          <div>
+            <span id="case-modal-type" class="modal-eyebrow">E-COMMERCE WEBSITE</span>
+            <h2 id="case-modal-title" class="modal-title">KURO ATELIER</h2>
+          </div>
+          <button type="button" class="modal-close" data-close-modal aria-label="Close website preview">CLOSE ✕</button>
+        </div>
 
-          <div style="margin-top: 1.8rem; display:flex; flex-wrap:wrap; align-items:center; gap: 1.4rem;">
-            <button type="button" class="cta-roll is-crimson" data-open-brief="KATANA · Flagship Site" data-label="START A BUILD" data-arrow>
-              START A BUILD
-            </button>
-            <div class="clock-readout">
-              <div><span class="plus">+</span><span data-clock-time>Studio Time (UTC)</span></div>
+        <div class="case-tabs" role="tablist" aria-label="Preview mode">
+          <button type="button" class="case-tab is-active" data-case-tab="desktop">DESKTOP UI</button>
+          <button type="button" class="case-tab" data-case-tab="mobile">MOBILE UI</button>
+          <button type="button" class="case-tab" data-case-tab="compare">BEFORE / AFTER</button>
+        </div>
+
+        <div class="case-body">
+          <div class="case-stage-col">
+            <!-- Desktop Preview -->
+            <div id="case-view-desktop" class="case-view is-active">
+              <div class="mock-browser">
+                <div class="mock-bar">
+                  <span class="mock-dots"><i></i><i></i><i></i></span>
+                  <span id="case-url-desktop" class="mock-url">kuroatelier.jp</span>
+                  <span id="case-metric-desktop" class="mock-pill">0.4s LOAD</span>
+                </div>
+                <div class="mock-screen">
+                  <img id="case-img-desktop" src="./assets/images/work-kuro.jpg" alt="" />
+                  <div class="mock-overlay">
+                    <span id="case-badge-desktop" class="mock-badge">E-COMMERCE FLAGSHIP</span>
+                    <strong id="case-headline-desktop">STILLNESS IN STONE.</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Preview -->
+            <div id="case-view-mobile" class="case-view">
+              <div class="mock-phone">
+                <div class="mock-phone-notch" aria-hidden="true"></div>
+                <div class="mock-phone-screen">
+                  <img id="case-img-mobile" src="./assets/images/work-kuro.jpg" alt="" />
+                  <div class="mock-overlay">
+                    <span id="case-badge-mobile" class="mock-badge">MOBILE FIRST</span>
+                    <strong id="case-headline-mobile">STILLNESS IN STONE.</strong>
+                    <span id="case-metric-mobile" class="mock-pill">0.4s LOAD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Before / After Draggable Slider -->
+            <div id="case-view-compare" class="case-view">
+              <div id="compare-box" class="compare-box">
+                <div class="compare-after">
+                  <img id="case-img-after" src="./assets/images/work-kuro.jpg" alt="" />
+                  <span class="compare-label compare-label-after">D4RKRYZ BUILD</span>
+                </div>
+                <div id="compare-before-layer" class="compare-before">
+                  <div class="compare-generic">
+                    <div class="cg-nav"><span>Generic Template</span><span>Home · About · Blog</span></div>
+                    <div class="cg-hero">
+                      <div class="cg-box">Stock Theme Banner<br />4.8s Load · 18 Plugins</div>
+                      <div class="cg-btn">Learn More</div>
+                    </div>
+                    <div class="cg-grid"><span></span><span></span><span></span></div>
+                  </div>
+                  <span class="compare-label compare-label-before">GENERIC TEMPLATE</span>
+                </div>
+                <input
+                  id="compare-range"
+                  class="compare-range"
+                  type="range"
+                  min="5"
+                  max="95"
+                  value="46"
+                  aria-label="Slide to compare generic template vs D4RKRYZ custom website"
+                />
+                <div id="compare-handle" class="compare-handle" aria-hidden="true">↔</div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <aside class="menu-sidebar">
-          <p class="menu-sidebar-kicker">SUMI-E KATANA EDITION</p>
-          <img
-            class="menu-sidebar-art"
-            src="./assets/images/sumi-katana.jpg"
-            alt="Traditional Japanese sumi-e samurai katana artwork"
-          />
-          <h3 class="menu-sidebar-title">Traditional Poise × Live WebGL</h3>
-          <button
-            id="specs-toggle-btn"
-            type="button"
-            class="cta-roll on-dark"
-            aria-expanded="false"
-            aria-controls="specs-drawer"
-            data-label="SYSTEM SPECS"
-            data-arrow
-          >
-            SYSTEM SPECS
-          </button>
-          <div id="specs-drawer" class="specs-drawer"></div>
-        </aside>
-      </div>
-    </div>
-
-    <!-- INTERACTIVE CASE STUDY + LIVE UI / BEFORE-AFTER INSPECTOR MODAL -->
-    <div id="case-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Case study details" aria-hidden="true" inert>
-      <div class="modal-panel">
-        <button id="case-modal-close" type="button" class="modal-close">CLOSE ×</button>
-        <div id="case-modal-body"></div>
-      </div>
-    </div>
-
-    <!-- 2-COLUMN PROJECT SUMMONS BRIEF CONSOLE MODAL -->
-    <div id="brief-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title" aria-hidden="true" inert>
-      <div class="modal-panel">
-        <button id="brief-modal-close" type="button" class="modal-close">CLOSE ×</button>
-        <p class="menu-sidebar-kicker">D4RKRYZ · BRIEF CONSOLE</p>
-        <h2 id="brief-modal-title" style="font-family: var(--font-serif); font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 500;">
-          Initiate your build.
-        </h2>
-
-        <div class="brief-readiness">
-          <span>READINESS</span>
-          <span id="brief-readiness-pct">25%</span>
-        </div>
-        <div class="brief-readiness-bar" aria-hidden="true">
-          <div id="brief-readiness-fill" class="brief-readiness-fill"></div>
-        </div>
-
-        <div class="brief-grid">
-          <form id="brief-form" novalidate>
-            <div class="field-group">
-              <label for="brief-name">Name</label>
-              <input id="brief-name" class="field-input" type="text" placeholder="Kenji Takahashi" autocomplete="name" required />
-            </div>
-
-            <div class="field-group">
-              <label for="brief-email">Email</label>
-              <input id="brief-email" class="field-input" type="email" placeholder="you@brand.com" autocomplete="email" required />
-            </div>
-
-            <div class="field-group">
-              <label>Scope</label>
-              <input id="brief-scope" type="hidden" value="KATANA · Flagship Site" />
-              <div id="scope-card-grid" class="scope-card-grid" role="group" aria-label="Engagement scope">
-                <button type="button" class="scope-choice" data-scope-val="STRIKE · Launch Page">
-                  <span class="scope-choice-title">01 · STRIKE</span>
-                  <span class="scope-choice-sub">1–2 wks</span>
-                </button>
-                <button type="button" class="scope-choice is-selected" data-scope-val="KATANA · Flagship Site">
-                  <span class="scope-choice-title">02 · KATANA</span>
-                  <span class="scope-choice-sub">3–5 wks</span>
-                </button>
-                <button type="button" class="scope-choice" data-scope-val="OVERDRIVE · Custom WebGL">
-                  <span class="scope-choice-title">03 · OVERDRIVE</span>
-                  <span class="scope-choice-sub">5–9 wks</span>
-                </button>
-                <button type="button" class="scope-choice" data-scope-val="EXPLORE · Custom">
-                  <span class="scope-choice-title">00 · CUSTOM</span>
-                  <span class="scope-choice-sub">Let's talk</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="field-group">
-              <label for="brief-goals">Notes</label>
-              <div class="prompt-chips">
-                <button type="button" class="prompt-chip" data-prompt="Flagship redesign: ">+ Redesign</button>
-                <button type="button" class="prompt-chip" data-prompt="Custom WebGL launch: ">+ WebGL</button>
-                <button type="button" class="prompt-chip" data-prompt="Brand + edge site: ">+ Brand + Site</button>
-              </div>
-              <textarea id="brief-goals" class="field-textarea" rows="3" placeholder="Brand, goals, timeline..."></textarea>
-            </div>
-
-            <button type="submit" class="cta-roll is-crimson" data-label="OPEN EMAIL DRAFT" data-arrow>
-              OPEN EMAIL DRAFT
+          <div class="case-info-col">
+            <p id="case-tagline" class="case-tagline"></p>
+            <div id="case-stack" class="case-stack"></div>
+            <div id="case-breakdown" class="case-breakdown"></div>
+            <button id="case-start-btn" type="button" class="btn-primary case-cta">
+              <span>BUILD A WEBSITE LIKE THIS</span>
+              <span aria-hidden="true">→</span>
             </button>
-          </form>
-
-          <div class="brief-preview-box">
-            <div>
-              <p class="menu-sidebar-kicker" style="margin-bottom:0.6rem;">LIVE PAYLOAD · UTF-8</p>
-              <pre id="brief-preview" class="brief-preview-pre"></pre>
-            </div>
-            <div>
-              <div class="brief-actions">
-                <button id="brief-copy-btn" type="button" class="cta-roll on-dark" data-label="COPY BRIEF">COPY BRIEF</button>
-                <button id="brief-download-btn" type="button" class="cta-roll on-dark" data-label=".TXT">.TXT</button>
-              </div>
-              <p id="brief-status" class="brief-status" role="status" aria-live="polite" style="margin-top:0.65rem;"></p>
-            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <script type="module" src="./src/js/app.js?v=7.2"></script>
+    <!-- =================================================================
+         MODAL 2 — CLEAN START YOUR WEBSITE INQUIRY
+         ================================================================= -->
+    <div id="inquiry-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="inquiry-title">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-panel inquiry-panel">
+        <div class="modal-head">
+          <div>
+            <span class="modal-eyebrow">DIRECT STUDIO INQUIRY</span>
+            <h2 id="inquiry-title" class="modal-title">START YOUR WEBSITE</h2>
+          </div>
+          <button type="button" class="modal-close" data-close-modal aria-label="Close inquiry modal">CLOSE ✕</button>
+        </div>
+
+        <form id="inquiry-form" class="inquiry-form" novalidate>
+          <div class="field-group">
+            <span class="field-label">SELECT PACKAGE</span>
+            <div id="inquiry-packages" class="package-pills" role="radiogroup" aria-label="Website package">
+              <button type="button" class="pkg-pill" data-pkg="LANDING PAGE · $1,850">LANDING PAGE</button>
+              <button type="button" class="pkg-pill is-active" data-pkg="FULL WEBSITE · $4,400">FULL WEBSITE</button>
+              <button type="button" class="pkg-pill" data-pkg="CUSTOM FLAGSHIP · $8,500+">CUSTOM FLAGSHIP</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">YOUR NAME</span>
+              <input id="inq-name" type="text" required placeholder="Alex Rivera" autocomplete="name" />
+            </label>
+            <label class="field">
+              <span class="field-label">EMAIL</span>
+              <input id="inq-email" type="email" required placeholder="alex@company.com" autocomplete="email" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label">WHAT ARE WE BUILDING? (CURRENT URL OR GOAL)</span>
+            <textarea
+              id="inq-goal"
+              rows="3"
+              placeholder="Tell us what kind of website you need, your launch goal, and any sites you admire..."
+            ></textarea>
+          </label>
+
+          <div class="inquiry-actions">
+            <button type="button" id="inq-copy" class="btn-subtle-dark">COPY BRIEF</button>
+            <button type="submit" class="btn-primary">
+              <span>SEND VIA EMAIL</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p id="inq-status" class="inquiry-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./src/js/app.js?v=8.0"></script>
   </body>
 </html>

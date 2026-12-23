@@ -1,8 +1,8 @@
-# D4RKRYZ (ダークライズ) — Ink & Steel · Neo-Edo Web Design & Kinetic Studio
+# D4RKRYZ — Bespoke Website Design & Engineering Studio
 
-> Ink to Steel. Only the Craft Stays Human.
+> Websites Forged in Ink & Steel.
 
-- **Palette:** Moonlit Washi (`#eff3f9`) × Midnight Sumi (`#050811`) × Electric Katana Cyan (`#00f0ff`) × Ion Violet (`#9d5cff`)
-- **Flagships:** `01 KURO ATELIER`, `02 VELOX`, `03 AETHER ACOUSTICS`, `04 NOCTURNE ARCHIVE` (horizontal Emakimono gallery + live Desktop/Mobile/CAD/Before-After inspector modal)
-- **Scopes:** `STRIKE` ($1,850), `KATANA` ($4,400), `OVERDRIVE` ($8,500+) — USD / GBP / EUR, 100% Git ownership.
-- **Engines:** WebGL silk-ink & katana-slash Hero, 4-edition halftone Manifesto w/ 3D aperture, WebGL cyan-violet plasma tear-burn, 3D Tsuba/Orbital particle vortex, Hirajoshi pentatonic koto Web Audio synth, interactive traditional Hanko seal (`極`), Cloudflare Workers edge delivery.
+- **Focus:** 100% custom website design, 60–120fps motion choreography, WebGL visual craft, and Cloudflare Workers edge launches.
+- **Palette:** Moonlit Washi (`#eff3f9`) x Midnight Sumi (`#050811`) x Electric Katana Cyan (`#00f0ff`) x Ion Violet (`#9d5cff`).
+- **Interactive Showcase:** Live 3-stage Website Blueprint Builder (`Wireframe` -> `Styled UI` -> `Cloudflare Edge`), pinned horizontal Emakimono website gallery (`01 KURO ATELIER`, `02 VELOX STUDIO`, `03 AETHER AUDIO`, `04 NOCTURNE STUDIO`) with Desktop / Mobile / Before-After comparison modal, WebGL Samurai Plasma tear-burn, and 3D Tsuba process vortex.
+- **Packages:** `LANDING PAGE` ($1,850), `FULL WEBSITE` ($4,400), `CUSTOM FLAGSHIP` ($8,500+) in USD / GBP / EUR — 100% client-owned Git repository, zero retainers.

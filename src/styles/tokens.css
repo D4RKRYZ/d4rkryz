@@ -1,61 +1,49 @@
 /* ==========================================================================
-   D4RKRYZ v7 — Neo-Edo Sumi × Katana Cyan Design System Tokens
-   Traditional Japanese Dual Polarity: Moonlit Washi (#eff3f9) × Midnight Sumi (#050811)
-   Electric Katana Cyan (#00f0ff / #008fb3) × Ion Violet (#9d5cff)
+   D4RKRYZ v8 — Neo-Edo Sumi x Electric Katana Cyan Design System Tokens
+   Traditional Japanese Dual Polarity: Moonlit Washi (#eff3f9) x Midnight Sumi (#050811)
    ========================================================================== */
 
 :root {
-  /* Polarity Surfaces — Traditional Moonlit Washi × Midnight Kurogane */
+  /* Polarity Surfaces */
   --paper: #eff3f9;
-  --paper-bright: #f6f9fd;
-  --paper-warm: #e4ebf5;
-  --ink: #060a14;
-  --sumi: #0b1120;
-  --charcoal: #111a2e;
+  --paper-bright: #f7fafe;
+  --paper-soft: #e3ebf6;
+  --midnight: #050811;
   --obsidian: #04060c;
+  --sumi: #0b1120;
+  --sumi-elevated: #10182b;
 
-  /* Electric Katana Cyan & Ion Violet Accents (mapped onto v4 accent slots) */
-  --crimson: #00b8e6;
-  --crimson-deep: #0077a8;
-  --crimson-bright: #00f0ff;
-  --ember: #9d5cff;
-  --ember-glow: rgba(0, 240, 255, 0.72);
+  /* Katana Cyan & Ion Violet Accents */
   --cyan: #00f0ff;
+  --cyan-ink: #0082a8;
+  --cyan-deep: #005f80;
   --violet: #9d5cff;
-  --mint: #22ffa8;
+  --violet-ink: #6432cc;
+  --mint: #16e69e;
 
   /* Text Hierarchy — On Dark */
   --text-light: #eef4ff;
   --text-light-soft: #c5d3ea;
-  --text-light-muted: #7c90b0;
-  --text-light-dim: #536482;
+  --text-light-muted: #7c90b2;
 
   /* Text Hierarchy — On Light (Moonlit Washi) */
   --text-dark: #070d1a;
-  --text-dark-soft: rgba(11, 17, 32, 0.78);
-  --text-dark-muted: #52637f;
-  --text-sepia: #4a5e7a;
+  --text-dark-soft: rgba(11, 17, 32, 0.8);
+  --text-dark-muted: #4c5e7b;
 
-  /* Hairlines & Registration Marks */
-  --line-dark: rgba(7, 13, 26, 0.16);
-  --line-dark-strong: rgba(7, 13, 26, 0.34);
-  --line-light: rgba(238, 244, 255, 0.16);
-  --line-light-strong: rgba(0, 240, 255, 0.42);
-
-  /* Midnight Glass */
-  --glass-bg: rgba(7, 12, 24, 0.94);
-  --glass-backdrop: rgba(4, 6, 12, 0.78);
-  --glass-border: rgba(0, 240, 255, 0.24);
+  /* Hairlines */
+  --line-dark: rgba(7, 13, 26, 0.14);
+  --line-dark-strong: rgba(7, 13, 26, 0.3);
+  --line-light: rgba(238, 244, 255, 0.14);
+  --line-cyan: rgba(0, 240, 255, 0.34);
 
   /* Traditional Japanese + Museum Editorial Typography Stack */
   --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
   --font-script: 'Mrs Saint Delafield', cursive;
   --font-script-editorial: 'Pinyon Script', cursive;
-  --font-script-ribbon: 'Corinthia', cursive;
   --font-serif: 'Cormorant Garamond', 'Noto Serif JP', Georgia, serif;
   --font-serif-caps: 'Cinzel', Georgia, serif;
   --font-jp: 'Noto Serif JP', serif;
-  --font-grotesk: 'Archivo', 'Jost', system-ui, sans-serif;
   --font-ui: 'Jost', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
@@ -64,14 +52,14 @@
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snap: cubic-bezier(0.76, 0, 0.24, 1);
 
-  /* Layout Rhythm */
-  --gutter: clamp(1.25rem, 4.2vw, 4rem);
-  --max-w: 1440px;
+  /* Layout Rhythm & Stacking */
+  --gutter: clamp(1.2rem, 4.2vw, 4rem);
+  --max-w: 1400px;
   --z-canvas: 1;
   --z-content: 10;
   --z-hud: 60;
   --z-menu: 80;
-  --z-modal: 90;
-  --z-preloader: 110;
-  --z-cursor: 120;
+  --z-modal: 100;
+  --z-preloader: 120;
+  --z-cursor: 130;
 }
