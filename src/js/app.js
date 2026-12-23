@@ -11,14 +11,14 @@ import {
   BLADE_PILLARS,
   FORGE_PHASES,
   CYBER_SCOPES
-} from './studio-data.js?v=5.2';
+} from './studio-data.js?v=6.0';
 import {
   initCyberHeroWebGL,
   initKatanaBladeCanvas,
   initCyberTsubaForge
-} from './cyber-shaders.js?v=5.2';
-import { initSmoothScroll } from './smooth-scroll.js?v=5.2';
-import { StudioAudio } from './audio-synth.js?v=5.2';
+} from './cyber-shaders.js?v=6.0';
+import { initSmoothScroll } from './smooth-scroll.js?v=6.0';
+import { StudioAudio } from './audio-synth.js?v=6.0';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
@@ -30,7 +30,7 @@ const state = {
   armoryView: 'desktop',
   forgePhase: 0,
   currency: 'USD',
-  briefScope: 'KATANA · Full Flagship',
+  briefScope: 'KATANA · Flagship',
   activeModal: null,
   lastFocused: null
 };
@@ -315,7 +315,6 @@ function initArmory() {
   const compareRange = document.getElementById('compare-range');
   const compareBrand = document.getElementById('compare-brand');
   const listEl = document.getElementById('armory-list');
-  const summaryEl = document.getElementById('armory-active-summary');
   const stackEl = document.getElementById('armory-active-stack');
   const openDossierBtn = document.getElementById('armory-open-dossier');
   const buildSimilarBtn = document.getElementById('armory-build-similar');
@@ -356,7 +355,6 @@ function initArmory() {
     if (statAVal) statAVal.textContent = work.uiStatA.val;
     if (statBLabel) statBLabel.textContent = work.uiStatB.label;
     if (statBVal) statBVal.textContent = work.uiStatB.val;
-    if (summaryEl) summaryEl.textContent = work.summary;
 
     if (stackEl) {
       stackEl.replaceChildren(
@@ -413,7 +411,7 @@ function initArmory() {
   openDossierBtn?.addEventListener('click', () => openDossierModal(ARMORY_WORKS[state.armoryIdx]));
   buildSimilarBtn?.addEventListener('click', () => {
     const work = ARMORY_WORKS[state.armoryIdx];
-    openBriefModal(work?.scopePreset || 'KATANA · Full Flagship', `Inspired by ${work?.client}: `);
+    openBriefModal(work?.scopePreset || 'KATANA · Flagship', `Inspired by ${work?.client}: `);
   });
 
   selectWork(0, false);
@@ -444,7 +442,7 @@ function initBladePillars() {
       card.className = 'pillar-card chamfer-sm';
       card.innerHTML = `
         <span class="pillar-card__kanji" aria-hidden="true">${p.kanji}</span>
-        <div class="pillar-card__code">${p.code} // PRECISION</div>
+        <div class="pillar-card__code">${p.code}</div>
         <h3 class="pillar-card__title">${p.title}</h3>
         <p class="pillar-card__desc">${p.desc}</p>
       `;
@@ -572,11 +570,10 @@ function initScopes() {
               <span class="scope-card__price">${s.prices[state.currency]}</span>
               <span class="scope-card__time">${s.timeline}</span>
             </div>
-            <p class="scope-card__summary">${s.summary}</p>
             <ul class="scope-card__list">${items}</ul>
           </div>
           <button class="btn ${s.featured ? 'btn--primary' : 'btn--ghost'} chamfer-sm" type="button">
-            COMMISSION ${s.name} →
+            SELECT ${s.name} →
           </button>
         `;
         card.querySelector('button')?.addEventListener('click', () => openBriefModal(s.preset));
@@ -816,7 +813,7 @@ function initBriefTerminal() {
 
   document.querySelectorAll('[data-open-brief]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      openBriefModal(trigger.getAttribute('data-open-brief') || 'KATANA · Full Flagship');
+      openBriefModal(trigger.getAttribute('data-open-brief') || 'KATANA · Flagship');
     });
   });
 

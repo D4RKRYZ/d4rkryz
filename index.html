@@ -3,19 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>D4RKRYZ // Japanese Cybertech Web Design &amp; Kinetic Engineering Studio</title>
+    <title>D4RKRYZ // Forged in Code &amp; Steel</title>
     <meta
       name="description"
-      content="D4RKRYZ is an independent Japanese cybertech web design studio forging sharp digital flagships, real-time WebGL shaders, interactive UI mockups, and sub-second Cloudflare edge builds."
+      content="D4RKRYZ — Japanese cybertech web design, real-time WebGL shaders, and Cloudflare edge builds."
     />
     <meta name="theme-color" content="#04060c" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="D4RKRYZ // Forged in Code &amp; Steel" />
-    <meta
-      property="og:description"
-      content="Independent Japanese cybertech web design &amp; kinetic engineering studio."
-    />
+    <meta property="og:description" content="Japanese cybertech web design &amp; WebGL engineering studio." />
     <meta property="og:image" content="./assets/images/cyber-katana-hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
 
@@ -27,8 +24,8 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./src/styles/tokens.css?v=5.2" />
-    <link rel="stylesheet" href="./src/styles/main.css?v=5.2" />
+    <link rel="stylesheet" href="./src/styles/tokens.css?v=6.0" />
+    <link rel="stylesheet" href="./src/styles/main.css?v=6.0" />
 
     <script type="application/ld+json">
       {
@@ -36,23 +33,16 @@
         "@type": "DesignAgency",
         "name": "D4RKRYZ",
         "alternateName": "ダークライズ",
-        "description": "Independent Japanese cybertech web design and kinetic WebGL engineering studio.",
-        "url": "https://d4rkryz.zakariyakhan218999.workers.dev/",
-        "knowsAbout": [
-          "Web Design",
-          "Japanese Cybertech UI",
-          "WebGL Shaders",
-          "Interactive Product Launches",
-          "Cloudflare Workers Edge Engineering"
-        ]
+        "description": "Japanese cybertech web design and kinetic WebGL studio.",
+        "url": "https://d4rkryz.zakariyakhan218999.workers.dev/"
       }
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Katana Diagonal Slash Preloader -->
+    <!-- Katana Slash Preloader -->
     <div id="preloader" class="preloader" aria-hidden="true">
       <div class="preloader__half preloader__half--top"></div>
       <div class="preloader__half preloader__half--bot"></div>
@@ -60,12 +50,12 @@
       <div class="preloader__core">
         <div class="preloader__brand">
           <div class="preloader__word">D4RKRYZ</div>
-          <div class="preloader__sub">ダークライズ // CYBERTECH FORGE</div>
+          <div class="preloader__sub">ダークライズ</div>
         </div>
       </div>
     </div>
 
-    <!-- Precision Cyber Crosshair Cursor -->
+    <!-- Cyber Crosshair Cursor -->
     <div id="cyber-cursor" class="cyber-cursor" aria-hidden="true">
       <div id="cursor-dot" class="cursor-dot"></div>
       <div id="cursor-ring" class="cursor-ring"></div>
@@ -87,10 +77,10 @@
 
       <nav class="site-nav" aria-label="Primary Navigation">
         <a class="nav-link is-active" data-section="hero" href="#hero">01 Forge</a>
-        <a class="nav-link" data-section="studio" href="#studio">02 Blueprint</a>
+        <a class="nav-link" data-section="studio" href="#studio">02 Lab</a>
         <a class="nav-link" data-section="works" href="#works">03 Armory</a>
         <a class="nav-link" data-section="blade" href="#blade">04 Katana</a>
-        <a class="nav-link" data-section="forge" href="#forge">05 Protocol</a>
+        <a class="nav-link" data-section="forge" href="#forge">05 Tsuba</a>
         <a class="nav-link" data-section="scopes" href="#scopes">06 Scopes</a>
       </nav>
 
@@ -99,8 +89,8 @@
           <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
           <span id="audio-label"><span class="audio-word-full">AUDIO </span><span id="audio-state">OFF</span></span>
         </button>
-        <button class="btn btn--primary btn--sm chamfer-sm header-cta-desktop" type="button" data-open-brief="KATANA · Full Flagship">
-          INITIATE →
+        <button class="btn btn--primary btn--sm chamfer-sm header-cta-desktop" type="button" data-open-brief="KATANA · Flagship">
+          START →
         </button>
         <button id="mobile-menu-btn" class="mobile-menu-btn chamfer-sm" type="button" aria-expanded="false" aria-controls="mobile-nav">
           MENU
@@ -111,26 +101,26 @@
     <!-- Mobile Cyber Navigation Overlay -->
     <div id="mobile-nav" class="menu-overlay" aria-hidden="true">
       <div class="menu-overlay__top">
-        <span class="eyebrow"><span class="pulse-dot"></span><span>NAVIGATION</span><span class="jp">ダークライズ</span></span>
-        <button id="mobile-nav-close" class="modal__close chamfer-sm" type="button">CLOSE [ESC]</button>
+        <span class="eyebrow"><span class="pulse-dot"></span><span>MENU</span><span class="jp">ダークライズ</span></span>
+        <button id="mobile-nav-close" class="modal__close chamfer-sm" type="button">ESC</button>
       </div>
       <nav class="menu-overlay__links" aria-label="Mobile Navigation">
-        <a class="menu-overlay__link" href="#hero"><span>01</span> FORGE HOME</a>
+        <a class="menu-overlay__link" href="#hero"><span>01</span> FORGE</a>
         <a class="menu-overlay__link" href="#studio"><span>02</span> BLUEPRINT LAB</a>
-        <a class="menu-overlay__link" href="#works"><span>03</span> THE ARMORY</a>
-        <a class="menu-overlay__link" href="#blade"><span>04</span> KATANA PRECISION</a>
-        <a class="menu-overlay__link" href="#forge"><span>05</span> TSUBA PROTOCOL</a>
-        <a class="menu-overlay__link" href="#scopes"><span>06</span> SCOPES &amp; PRICING</a>
+        <a class="menu-overlay__link" href="#works"><span>03</span> ARMORY</a>
+        <a class="menu-overlay__link" href="#blade"><span>04</span> KATANA</a>
+        <a class="menu-overlay__link" href="#forge"><span>05</span> TSUBA</a>
+        <a class="menu-overlay__link" href="#scopes"><span>06</span> SCOPES</a>
       </nav>
       <div>
-        <button class="btn btn--primary chamfer-sm" type="button" data-open-brief="KATANA · Full Flagship">
-          LAUNCH BRIEF TERMINAL →
+        <button class="btn btn--primary chamfer-sm" type="button" data-open-brief="KATANA · Flagship">
+          START BUILD →
         </button>
       </div>
     </div>
 
     <main id="main-content">
-      <!-- STAGE 01: HERO (Cyber WebGL + Katana Hologram Split) -->
+      <!-- STAGE 01: HERO (Visual-First Katana Split) -->
       <section id="hero" class="hero" data-polarity="dark">
         <canvas id="hero-webgl" class="hero__canvas" aria-hidden="true"></canvas>
 
@@ -138,7 +128,7 @@
           <div class="hero__copy">
             <div class="hero__pill chamfer-sm">
               <span class="pulse-dot" aria-hidden="true"></span>
-              <span>JAPANESE CYBERTECH STUDIO // 01</span>
+              <span>CYBERTECH STUDIO // 01</span>
             </div>
 
             <h1 class="hero__title">
@@ -146,30 +136,27 @@
               <span class="hero__title-line hero__title-accent">CODE &amp; STEEL.</span>
             </h1>
 
-            <p class="hero__lead">
-              D4RKRYZ is an independent Japanese cybertech web design studio—crafting razor-sharp visual identities,
-              real-time WebGL shaders, interactive product showcases, and sub-second Cloudflare edge builds.
-            </p>
+            <p class="hero__lead">Japanese cybertech web design, WebGL &amp; edge craft.</p>
 
             <div class="hero__cta-row">
-              <button class="btn btn--primary chamfer-sm" type="button" data-open-brief="KATANA · Full Flagship">
-                INITIATE PROJECT →
+              <button class="btn btn--primary chamfer-sm" type="button" data-open-brief="KATANA · Flagship">
+                START BUILD →
               </button>
-              <a class="btn btn--ghost chamfer-sm" href="#works">EXPLORE ARMORY ↓</a>
+              <a class="btn btn--ghost chamfer-sm" href="#works">ARMORY ↓</a>
             </div>
 
             <div class="hero__metrics">
               <div>
-                <span class="hero__metric-val">60–120 FPS</span>
-                <span class="hero__metric-label">GPU Tuned Motion</span>
+                <span class="hero__metric-val">120 FPS</span>
+                <span class="hero__metric-label">GPU MOTION</span>
               </div>
               <div>
                 <span class="hero__metric-val">ZERO CMS</span>
-                <span class="hero__metric-label">Pure Edge Static Code</span>
+                <span class="hero__metric-label">EDGE STATIC</span>
               </div>
               <div>
                 <span class="hero__metric-val">100% GIT</span>
-                <span class="hero__metric-label">Full Client Ownership</span>
+                <span class="hero__metric-label">OWNED CODE</span>
               </div>
             </div>
           </div>
@@ -180,7 +167,7 @@
                 <img
                   class="katana-frame__img"
                   src="./assets/images/cyber-katana-hero.jpg"
-                  alt="Futuristic Damascus carbon samurai katana glowing with electric cyan hamon wave and violet spine"
+                  alt="Damascus carbon cybertech samurai katana glowing with electric cyan hamon wave"
                   width="960"
                   height="1200"
                   fetchpriority="high"
@@ -191,15 +178,15 @@
                 </div>
               </div>
               <figcaption class="katana-frame__meta">
-                <span><strong>KATANA // MK-V</strong> DAMASCUS CARBON</span>
-                <span>CLICK HERO TO SLASH</span>
+                <span><strong>KATANA // MK-V</strong></span>
+                <span>CLICK TO SLASH</span>
               </figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      <!-- STAGE 02: ARCTIC CYBER-BLUEPRINT LAB (Cool Silver Light Polarity) -->
+      <!-- STAGE 02: ARCTIC CYBER-BLUEPRINT LAB -->
       <section id="studio" class="blueprint-stage" data-polarity="light">
         <div class="wrap blueprint__grid">
           <div class="blueprint__frame chamfer reveal">
@@ -207,7 +194,7 @@
               <img
                 class="blueprint__img"
                 src="./assets/images/cyber-torii-blueprint.jpg"
-                alt="Minimalist brushed titanium cybertech Torii gate sculpture framed by precision cyan CAD blueprint lines"
+                alt="Brushed titanium cybertech Torii gate framed by cyan CAD blueprint lines"
                 loading="lazy"
                 width="960"
                 height="1200"
@@ -215,7 +202,7 @@
               <div id="blueprint-laser" class="blueprint__laser" aria-hidden="true"></div>
             </div>
             <div class="blueprint__coords">
-              <span>CAD // TORII-09 ARCH</span>
+              <span>CAD // TORII-09</span>
               <span>35.6762° N · 139.6503° E</span>
             </div>
           </div>
@@ -227,7 +214,7 @@
             </div>
 
             <h2 id="blueprint-scrub" class="blueprint__scrub">
-              Templates blur into noise. We engineer unmistakable digital hardware.
+              Zero templates. Pure engineered craft.
             </h2>
 
             <div id="blueprint-modes" class="blueprint__tabs" role="tablist" aria-label="Studio Craft Disciplines"></div>
@@ -242,7 +229,7 @@
         </div>
       </section>
 
-      <!-- STAGE 03: THE ARMORY (Interactive Desktop / Mobile / Wireframe Showcase) -->
+      <!-- STAGE 03: THE ARMORY (Visual Showcase Theater) -->
       <section id="works" class="armory-stage" data-polarity="dark">
         <div class="wrap">
           <div class="armory__head reveal">
@@ -251,25 +238,24 @@
                 <span>03 // THE ARMORY</span>
                 <span class="jp">厳選実績</span>
               </div>
-              <h2 class="section-title">Interactive Flagship Showcase</h2>
+              <h2 class="section-title">Selected Builds</h2>
             </div>
 
             <div class="view-switcher chamfer-sm" role="group" aria-label="Viewport Inspection Mode">
-              <button class="armory-view-btn is-active" type="button" data-view="desktop" aria-pressed="true">DESKTOP UI</button>
-              <button class="armory-view-btn" type="button" data-view="mobile" aria-pressed="false">MOBILE UI</button>
+              <button class="armory-view-btn is-active" type="button" data-view="desktop" aria-pressed="true">DESKTOP</button>
+              <button class="armory-view-btn" type="button" data-view="mobile" aria-pressed="false">MOBILE</button>
               <button class="armory-view-btn" type="button" data-view="wireframe" aria-pressed="false">CAD SPEC</button>
               <button class="armory-view-btn" type="button" data-view="compare" aria-pressed="false">BEFORE / AFTER</button>
             </div>
           </div>
 
           <div class="armory__grid">
-            <!-- Left: Live Morphing Viewport Mockup -->
             <div id="armory-viewport" class="armory__viewport chamfer reveal" data-view="desktop">
               <div id="armory-stage-card" class="mockup-shell">
                 <div class="mockup-chrome">
                   <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span id="armory-url" class="chrome-url">https://kurogane.jp</span>
-                  <span>EDGE // 200 OK</span>
+                  <span>200 OK</span>
                 </div>
 
                 <div class="mockup-stage">
@@ -277,15 +263,15 @@
                     id="armory-img"
                     class="mockup-img"
                     src="./assets/images/work-kurogane.jpg"
-                    alt="KUROGANE ROBOTICS flagship preview"
+                    alt="KUROGANE flagship preview"
                     loading="lazy"
                   />
                   <div class="mockup-scrim" aria-hidden="true"></div>
 
                   <div class="mockup-ui-overlay">
                     <div class="mockup-ui-top">
-                      <span id="armory-ui-badge" class="mockup-badge">SERIES IX · BIO-ACTUATOR</span>
-                      <span class="mockup-live-pill">LIVE SPEC</span>
+                      <span id="armory-ui-badge" class="mockup-badge">SERIES IX · ACTUATOR</span>
+                      <span class="mockup-live-pill">LIVE</span>
                     </div>
 
                     <div class="mockup-ui-bottom">
@@ -305,8 +291,8 @@
 
                   <div class="mockup-wireframe" aria-hidden="true">
                     <div class="wire-tag-row">
-                      <span class="wire-tag">GRID // 12-COL FLUID</span>
-                      <span class="wire-tag">RENDER // 60–120 FPS</span>
+                      <span class="wire-tag">12-COL GRID</span>
+                      <span class="wire-tag">120 FPS</span>
                     </div>
                     <div id="armory-stack-wire" class="wire-tag-row"></div>
                   </div>
@@ -314,18 +300,18 @@
                   <div id="armory-compare" class="mockup-compare">
                     <div class="compare-before" aria-hidden="true">
                       <div class="compare-before__nav">
-                        <span id="compare-brand">KUROGANE ROBOTICS</span>
+                        <span id="compare-brand">KUROGANE</span>
                         <span class="compare-before__links"><span>Home</span><span>About</span><span>Contact</span></span>
                       </div>
                       <div class="compare-before__body">
-                        <span class="compare-before__pill">BEFORE // GENERIC TEMPLATE</span>
-                        <h4>Welcome to Our Official Website</h4>
-                        <p>Standard stock-template layout with slow CMS plugins, flat hierarchy, and zero distinct brand identity.</p>
+                        <span class="compare-before__pill">BEFORE // GENERIC</span>
+                        <h4>Welcome to Our Site</h4>
+                        <p>Stock template · Slow CMS · Zero edge.</p>
                         <span class="compare-before__btn">Learn More</span>
                       </div>
-                      <div class="compare-before__foot">LCP 4.8s · 19 THIRD-PARTY PLUGINS · GENERIC UI</div>
+                      <div class="compare-before__foot">LCP 4.8s · TEMPLATE BLOAT</div>
                     </div>
-                    <span class="compare-after-tag" aria-hidden="true">AFTER // D4RKRYZ CYBERTECH</span>
+                    <span class="compare-after-tag" aria-hidden="true">AFTER // D4RKRYZ</span>
                     <div class="compare-divider" aria-hidden="true">
                       <span class="compare-handle">⇆</span>
                     </div>
@@ -336,26 +322,24 @@
                       min="12"
                       max="88"
                       value="52"
-                      aria-label="Drag to compare generic template before and D4RKRYZ Cybertech flagship after"
+                      aria-label="Compare generic template before and D4RKRYZ flagship after"
                     />
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Right: Selectable Flagship Blades -->
             <div class="armory__sidebar reveal">
               <div id="armory-list" class="armory-list" role="tablist" aria-label="Selected Flagship Builds"></div>
 
               <div class="armory__details chamfer-sm">
-                <p id="armory-active-summary" class="armory__summary"></p>
                 <div id="armory-active-stack" class="stack-pills"></div>
                 <div class="armory__cta-row">
                   <button id="armory-open-dossier" class="btn btn--primary btn--sm chamfer-sm" type="button">
-                    OPEN DOSSIER →
+                    DOSSIER →
                   </button>
                   <button id="armory-build-similar" class="btn btn--ghost btn--sm chamfer-sm" type="button">
-                    BUILD LIKE THIS
+                    BUILD SIMILAR
                   </button>
                 </div>
               </div>
@@ -364,13 +348,13 @@
         </div>
       </section>
 
-      <!-- STAGE 04: SAMURAI SWORD CENTERPIECE (Katana Precision + 4 Engineering Pillars) -->
+      <!-- STAGE 04: SAMURAI SWORD CENTERPIECE -->
       <section id="blade" class="blade-stage" data-polarity="dark">
         <div class="blade-hero">
           <img
             class="blade-hero__img"
             src="./assets/images/cyber-katana-blade.jpg"
-            alt="Horizontal cybertech samurai katana blade with micro-etched electric cyan circuitry glowing along the steel edge"
+            alt="Horizontal cybertech samurai katana blade with glowing cyan circuitry edge"
             loading="lazy"
           />
           <div class="blade-hero__scrim" aria-hidden="true"></div>
@@ -386,10 +370,6 @@
                 RAZOR EDGE.
                 <span>ZERO BLOAT.</span>
               </h2>
-              <p class="blade-hero__desc">
-                Every pixel and shader is tempered like Damascus steel—engineered directly in clean, dependency-light
-                code so your brand cuts cleanly through every competitor in its market.
-              </p>
             </div>
           </div>
         </div>
@@ -399,7 +379,7 @@
         </div>
       </section>
 
-      <!-- STAGE 05: 3D CYBER-TSUBA FORGE PROTOCOL (Scroll-Scrubbed 4 Phases) -->
+      <!-- STAGE 05: 3D CYBER-TSUBA PROTOCOL -->
       <section id="forge" class="forge-stage" data-polarity="dark">
         <div id="forge-track" class="forge-track">
           <div class="forge-sticky">
@@ -408,22 +388,22 @@
             <div class="wrap forge-overlay">
               <div class="forge-card chamfer">
                 <div class="eyebrow">
-                  <span>05 // CYBER-TSUBA PROTOCOL</span>
+                  <span>05 // TSUBA PROTOCOL</span>
                   <span class="jp">制作工程</span>
                 </div>
 
                 <div class="forge-card__meta">
                   <span id="forge-step-code" class="forge-card__step">01 / 04</span>
-                  <span id="forge-jp" class="forge-card__jp">戦略と設計</span>
+                  <span id="forge-jp" class="forge-card__jp">戦略設計</span>
                 </div>
 
-                <h2 id="forge-title" class="forge-card__title">RECON &amp; ARCHITECTURE</h2>
+                <h2 id="forge-title" class="forge-card__title">ARCHITECTURE</h2>
                 <p id="forge-desc" class="forge-card__desc"></p>
 
                 <div id="forge-progress-bars" class="forge-bars" role="tablist" aria-label="Forge Process Phases"></div>
 
                 <div class="forge-controls">
-                  <span class="forge-hint">SCROLL OR STEP TO ORBIT 3D TSUBA</span>
+                  <span class="forge-hint">SCROLL TO ORBIT</span>
                   <div>
                     <button id="forge-prev" class="btn btn--ghost btn--sm chamfer-sm" type="button" aria-label="Previous phase">←</button>
                     <button id="forge-next" class="btn btn--ghost btn--sm chamfer-sm" type="button" aria-label="Next phase">→</button>
@@ -435,16 +415,16 @@
         </div>
       </section>
 
-      <!-- STAGE 06: TRANSPARENT CYBERTECH SCOPES -->
+      <!-- STAGE 06: SCOPES -->
       <section id="scopes" class="scopes-stage" data-polarity="dark">
         <div class="wrap">
           <div class="scopes__head reveal">
             <div>
               <div class="eyebrow">
-                <span>06 // TRANSPARENT SCOPES</span>
-                <span class="jp">料金とプラン</span>
+                <span>06 // SCOPES</span>
+                <span class="jp">料金プラン</span>
               </div>
-              <h2 class="section-title">Fixed Scopes. Total Ownership.</h2>
+              <h2 class="section-title">Fixed Scopes.</h2>
             </div>
 
             <div class="currency-switch chamfer-sm" role="group" aria-label="Currency Selector">
@@ -458,7 +438,7 @@
         </div>
       </section>
 
-      <!-- STAGE 07: INITIATION TERMINAL BANNER & MIDNIGHT FOOTER -->
+      <!-- STAGE 07: CONTACT & FOOTER -->
       <section id="contact" class="contact-stage" data-polarity="dark">
         <div class="wrap">
           <div class="contact-banner chamfer reveal">
@@ -466,37 +446,33 @@
               <div>
                 <div class="eyebrow">
                   <span class="pulse-dot" aria-hidden="true"></span>
-                  <span>07 // ACCEPTING NEW FLAGSHIPS</span>
-                  <span class="jp">新規案件受付中</span>
+                  <span>07 // OPEN FOR BUILDS</span>
+                  <span class="jp">新規案件</span>
                 </div>
-                <h2 class="contact-banner__title">READY TO FORGE YOUR FLAGSHIP?</h2>
-                <p class="contact-banner__desc">
-                  Assemble a structured project brief in under 60 seconds—choose your scope tier, add goals, and copy or
-                  send your spec directly with zero agency fluff.
-                </p>
+                <h2 class="contact-banner__title">FORGE YOUR<br />FLAGSHIP.</h2>
                 <div class="contact-banner__actions">
-                  <button class="btn btn--primary chamfer-sm" type="button" data-open-brief="KATANA · Full Flagship">
-                    LAUNCH BRIEF TERMINAL →
+                  <button class="btn btn--primary chamfer-sm" type="button" data-open-brief="KATANA · Flagship">
+                    START BRIEF →
                   </button>
                   <button id="open-specs-btn" class="btn btn--ghost chamfer-sm" type="button">
-                    SYSTEM TELEMETRY
+                    TELEMETRY
                   </button>
                 </div>
               </div>
 
               <div class="quick-launch chamfer-sm">
-                <div class="quick-launch__label">DIRECT PRESET INITIATION // SELECT TIER</div>
+                <div class="quick-launch__label">QUICK LAUNCH // TIER</div>
                 <div class="quick-launch__list">
-                  <button class="quick-scope-btn" type="button" data-open-brief="STRIKE · Launch Page">
-                    <strong>01 · STRIKE LAUNCH PAGE</strong>
+                  <button class="quick-scope-btn" type="button" data-open-brief="STRIKE · Launch">
+                    <strong>01 · STRIKE</strong>
                     <span>1–2 WKS →</span>
                   </button>
-                  <button class="quick-scope-btn" type="button" data-open-brief="KATANA · Full Flagship">
-                    <strong>02 · KATANA FULL FLAGSHIP</strong>
+                  <button class="quick-scope-btn" type="button" data-open-brief="KATANA · Flagship">
+                    <strong>02 · KATANA</strong>
                     <span>3–5 WKS →</span>
                   </button>
-                  <button class="quick-scope-btn" type="button" data-open-brief="OVERDRIVE · Custom WebGL">
-                    <strong>03 · OVERDRIVE 3D / WEBGL</strong>
+                  <button class="quick-scope-btn" type="button" data-open-brief="OVERDRIVE · 3D WebGL">
+                    <strong>03 · OVERDRIVE</strong>
                     <span>5–9 WKS →</span>
                   </button>
                 </div>
@@ -507,14 +483,12 @@
 
         <div class="marquee" aria-hidden="true">
           <div class="marquee__track">
-            <span class="marquee__item"><b>D4RKRYZ</b> // FORGED IN CODE &amp; STEEL</span>
-            <span class="marquee__item">ダークライズ · JAPANESE CYBERTECH STUDIO</span>
-            <span class="marquee__item"><b>CUSTOM WEBGL</b> · KINETIC UI · CLOUDFLARE EDGE</span>
-            <span class="marquee__item">ZERO BLOAT · TOTAL GIT OWNERSHIP · 60–120FPS</span>
-            <span class="marquee__item"><b>D4RKRYZ</b> // FORGED IN CODE &amp; STEEL</span>
-            <span class="marquee__item">ダークライズ · JAPANESE CYBERTECH STUDIO</span>
-            <span class="marquee__item"><b>CUSTOM WEBGL</b> · KINETIC UI · CLOUDFLARE EDGE</span>
-            <span class="marquee__item">ZERO BLOAT · TOTAL GIT OWNERSHIP · 60–120FPS</span>
+            <span class="marquee__item"><b>D4RKRYZ</b> // CODE &amp; STEEL</span>
+            <span class="marquee__item">ダークライズ · CYBERTECH STUDIO</span>
+            <span class="marquee__item"><b>WEBGL</b> · 120FPS · CLOUDFLARE EDGE</span>
+            <span class="marquee__item"><b>D4RKRYZ</b> // CODE &amp; STEEL</span>
+            <span class="marquee__item">ダークライズ · CYBERTECH STUDIO</span>
+            <span class="marquee__item"><b>WEBGL</b> · 120FPS · CLOUDFLARE EDGE</span>
           </div>
         </div>
 
@@ -536,23 +510,23 @@
               </div>
 
               <div class="footer__clocks">
-                <span>TOKYO JST <strong id="clock-tokyo">--:--:--</strong></span>
+                <span>TOKYO <strong id="clock-tokyo">--:--:--</strong></span>
                 <span>UTC <strong id="clock-utc">--:--:--</strong></span>
               </div>
 
               <div class="footer__links">
-                <a href="#studio">BLUEPRINT</a>
+                <a href="#studio">LAB</a>
                 <a href="#works">ARMORY</a>
                 <a href="#blade">KATANA</a>
-                <a href="#forge">PROTOCOL</a>
+                <a href="#forge">TSUBA</a>
                 <a href="https://github.com/D4RKRYZ/d4rkryz" target="_blank" rel="noopener noreferrer">GITHUB</a>
-                <button type="button" data-open-brief="KATANA · Full Flagship">CONTACT</button>
+                <button type="button" data-open-brief="KATANA · Flagship">CONTACT</button>
               </div>
             </div>
 
             <div class="footer__bottom">
-              <span>© 2026 D4RKRYZ CYBERTECH DESIGN STUDIO. ALL RIGHTS RESERVED.</span>
-              <span>ZERO COOKIES · EDGE DELIVERED · REDUCED MOTION READY</span>
+              <span>© 2026 D4RKRYZ</span>
+              <span>ZERO COOKIES · EDGE DELIVERED</span>
             </div>
           </div>
         </footer>
@@ -571,41 +545,41 @@
             <h3 id="dossier-client" class="section-title" style="font-size: clamp(1.5rem, 3vw, 2.2rem)"></h3>
             <p id="dossier-category" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 0.3rem"></p>
           </div>
-          <button class="modal__close chamfer-sm" type="button" data-modal-close>CLOSE [ESC]</button>
+          <button class="modal__close chamfer-sm" type="button" data-modal-close>ESC</button>
         </div>
 
         <img
           id="dossier-img"
           class="dossier__hero-img"
           src="./assets/images/work-kurogane.jpg"
-          alt="KUROGANE ROBOTICS flagship preview"
+          alt="KUROGANE flagship preview"
         />
-        <p id="dossier-headline" style="font-size: 1.05rem; color: var(--text-light); margin-bottom: 1rem"></p>
+        <p id="dossier-headline" style="font-size: 1rem; color: var(--text-light); margin-bottom: 0.9rem"></p>
         <div id="dossier-stack" class="stack-pills"></div>
         <div id="dossier-sections" class="dossier__grid"></div>
 
         <div class="armory__cta-row">
           <button id="dossier-commission-btn" class="btn btn--primary chamfer-sm" type="button">
-            COMMISSION SIMILAR BUILD →
+            BUILD SIMILAR →
           </button>
-          <button class="btn btn--ghost chamfer-sm" type="button" data-modal-close>RETURN TO ARMORY</button>
+          <button class="btn btn--ghost chamfer-sm" type="button" data-modal-close>CLOSE</button>
         </div>
       </div>
     </div>
 
-    <!-- MODAL 2: PROJECT INITIATION TERMINAL -->
+    <!-- MODAL 2: BRIEF TERMINAL -->
     <div id="brief-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="brief-title" aria-hidden="true">
       <div class="modal-panel modal-panel--wide chamfer">
         <div class="modal__head">
           <div>
             <div class="eyebrow">
               <span class="pulse-dot" aria-hidden="true"></span>
-              <span>INITIATION TERMINAL</span>
+              <span>BRIEF TERMINAL</span>
               <span class="jp">案件相談</span>
             </div>
-            <h3 id="brief-title" class="section-title" style="font-size: clamp(1.45rem, 2.8vw, 2rem)">Forge Your Brief</h3>
+            <h3 id="brief-title" class="section-title" style="font-size: clamp(1.4rem, 2.6vw, 1.9rem)">Start a Build</h3>
           </div>
-          <button class="modal__close chamfer-sm" type="button" data-modal-close>CLOSE [ESC]</button>
+          <button class="modal__close chamfer-sm" type="button" data-modal-close>ESC</button>
         </div>
 
         <form id="brief-form" class="brief-layout" novalidate>
@@ -613,38 +587,38 @@
             <div id="brief-scope-cards" class="scope-picker" role="radiogroup" aria-label="Select Engagement Scope"></div>
 
             <div class="chip-row" aria-label="Quick Mission Presets">
-              <button class="chip-btn" type="button" data-chip="Need a distinctive Japanese cybertech visual overhaul.">+ Cybertech Overhaul</button>
-              <button class="chip-btn" type="button" data-chip="Want custom WebGL / interactive 3D showcase.">+ Custom WebGL</button>
-              <button class="chip-btn" type="button" data-chip="Launching a flagship product or hardware brand.">+ Flagship Launch</button>
-              <button class="chip-btn" type="button" data-chip="Migrate off slow CMS to sub-second Cloudflare edge.">+ Edge Migration</button>
+              <button class="chip-btn" type="button" data-chip="Cybertech rebrand.">+ Cybertech</button>
+              <button class="chip-btn" type="button" data-chip="Custom WebGL 3D.">+ WebGL 3D</button>
+              <button class="chip-btn" type="button" data-chip="Product launch flagship.">+ Launch</button>
+              <button class="chip-btn" type="button" data-chip="Cloudflare edge migration.">+ Edge Speed</button>
             </div>
 
             <div class="form-grid">
               <div class="field">
-                <label for="brief-name">Your Name *</label>
-                <input id="brief-name" type="text" placeholder="Kenji Takahashi" autocomplete="name" required />
+                <label for="brief-name">Name *</label>
+                <input id="brief-name" type="text" placeholder="Kenji" autocomplete="name" required />
               </div>
               <div class="field">
-                <label for="brief-email">Email Address *</label>
-                <input id="brief-email" type="email" placeholder="you@company.com" autocomplete="email" required />
+                <label for="brief-email">Email *</label>
+                <input id="brief-email" type="email" placeholder="you@brand.com" autocomplete="email" required />
               </div>
             </div>
 
             <div class="field" style="margin-bottom: 0.9rem">
-              <label for="brief-brand">Brand / Website URL</label>
-              <input id="brief-brand" type="text" placeholder="kurogane.jp or Stealth Brand" />
+              <label for="brief-brand">Brand / URL</label>
+              <input id="brief-brand" type="text" placeholder="kurogane.jp" />
             </div>
 
             <div class="field">
-              <label for="brief-notes">Mission &amp; Aesthetic Notes *</label>
-              <textarea id="brief-notes" rows="3" placeholder="Tell us what you are building, your timeline, and what needs to feel unforgettable."></textarea>
+              <label for="brief-notes">Notes *</label>
+              <textarea id="brief-notes" rows="2" placeholder="Goals, aesthetic, timeline."></textarea>
             </div>
           </div>
 
           <div class="brief-console chamfer-sm">
             <div class="readiness" style="margin-top: 0">
               <div class="readiness__head">
-                <span>BRIEF TELEMETRY READINESS</span>
+                <span>READINESS</span>
                 <strong id="brief-readiness-label">25%</strong>
               </div>
               <div class="readiness__track">
@@ -655,9 +629,9 @@
             <pre id="brief-preview" class="brief-preview"></pre>
 
             <div class="brief-actions">
-              <button id="brief-copy-btn" class="btn btn--primary btn--sm chamfer-sm" type="button">COPY BRIEF</button>
-              <button id="brief-download-btn" class="btn btn--ghost btn--sm chamfer-sm" type="button">DOWNLOAD .TXT</button>
-              <a id="brief-mailto-btn" class="btn btn--ghost btn--sm chamfer-sm" href="mailto:hello@d4rkryz.studio">OPEN EMAIL DRAFT →</a>
+              <button id="brief-copy-btn" class="btn btn--primary btn--sm chamfer-sm" type="button">COPY</button>
+              <button id="brief-download-btn" class="btn btn--ghost btn--sm chamfer-sm" type="button">.TXT</button>
+              <a id="brief-mailto-btn" class="btn btn--ghost btn--sm chamfer-sm" href="mailto:hello@d4rkryz.studio">EMAIL →</a>
             </div>
 
             <div id="brief-status" class="brief-status" role="status" aria-live="polite"></div>
@@ -666,46 +640,38 @@
       </div>
     </div>
 
-    <!-- MODAL 3: SYSTEM TELEMETRY SPECS -->
+    <!-- MODAL 3: SYSTEM TELEMETRY -->
     <div id="specs-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="specs-title" aria-hidden="true">
       <div class="modal-panel modal-panel--narrow chamfer">
         <div class="modal__head">
           <div>
-            <div class="eyebrow"><span>DIAGNOSTICS // システム仕様</span></div>
-            <h3 id="specs-title" class="section-title" style="font-size: 1.65rem">System Telemetry</h3>
+            <div class="eyebrow"><span>TELEMETRY</span><span class="jp">仕様</span></div>
+            <h3 id="specs-title" class="section-title" style="font-size: 1.55rem">System Status</h3>
           </div>
-          <button class="modal__close chamfer-sm" type="button" data-modal-close>CLOSE [ESC]</button>
+          <button class="modal__close chamfer-sm" type="button" data-modal-close>ESC</button>
         </div>
 
         <div class="specs-grid">
           <div class="spec-box">
-            <span>LIVE FRAME RATE</span>
-            <strong id="specs-fps">-- FPS</strong>
+            <span>FPS</span>
+            <strong id="specs-fps">--</strong>
           </div>
           <div class="spec-box">
-            <span>SHADER PIPELINE</span>
-            <strong id="specs-webgl">CHECKING…</strong>
+            <span>SHADERS</span>
+            <strong id="specs-webgl">--</strong>
           </div>
           <div class="spec-box">
-            <span>PIXEL RATIO / CAP</span>
+            <span>DPR CAP</span>
             <strong id="specs-dpr">--</strong>
           </div>
           <div class="spec-box">
-            <span>ACTIVE VIEWPORT</span>
+            <span>VIEWPORT</span>
             <strong id="specs-viewport">--</strong>
-          </div>
-          <div class="spec-box">
-            <span>RUNTIME STACK</span>
-            <strong>NATIVE ESM · ZERO BLOAT</strong>
-          </div>
-          <div class="spec-box">
-            <span>EDGE SECURITY</span>
-            <strong>CF WORKERS · HSTS · CSP</strong>
           </div>
         </div>
       </div>
     </div>
 
-    <script type="module" src="./src/js/app.js?v=5.2"></script>
+    <script type="module" src="./src/js/app.js?v=6.0"></script>
   </body>
 </html>
