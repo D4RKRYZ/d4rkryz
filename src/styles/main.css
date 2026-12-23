@@ -1561,15 +1561,17 @@ html:not(.is-loading) .mask-line:nth-child(2) > span {
 
 .works-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1rem 1.5rem;
 }
 
 .works-controls {
   display: flex;
   align-items: center;
   gap: 1rem;
+  flex-shrink: 0;
 }
 
 .works-counter {
@@ -1577,6 +1579,8 @@ html:not(.is-loading) .mask-line:nth-child(2) > span {
   font-size: 0.76rem;
   letter-spacing: 0.18em;
   color: var(--text-dark-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .works-arrows {

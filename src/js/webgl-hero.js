@@ -125,11 +125,14 @@ void main() {
   float vignette = smoothstep(1.30, 0.26, length(p * vec2(0.84, 1.04)));
   col *= (1.0 - leftShadow) * (0.48 + 0.52 * vignette);
 
-  // Fine drifting silver-cyan mist specks
-  vec2 starUv = uv * vec2(aspect * 110.0, 110.0) + vec2(uTime * 1.2, -uTime * 1.9);
-  float speck = step(0.9962, hash(floor(starUv)));
-  float twinkle = 0.42 + 0.58 * sin(uTime * 2.5 + hash(floor(starUv) + 3.1) * 6.28);
-  col += vec3(0.75, 0.96, 1.0) * speck * twinkle * 0.36;
+  // Soft circular drifting silver-cyan mist embers (zero blocky grid pixels)
+  vec2 starUv = uv * vec2(aspect * 58.0, 58.0) + vec2(uTime * 0.45, -uTime * 0.72);
+  vec2 starCell = floor(starUv);
+  vec2 starF = fract(starUv) - 0.5;
+  float starRnd = hash(starCell);
+  float speck = step(0.986, starRnd) * smoothstep(0.28, 0.0, length(starF));
+  float twinkle = 0.42 + 0.58 * sin(uTime * 2.4 + starRnd * 38.0);
+  col += mix(vec3(0.70, 0.96, 1.0), vec3(0.75, 0.58, 1.0), step(0.993, starRnd)) * speck * twinkle * 0.55;
 
   // Subtle archival washi grain
   float grain = (hash(fract(uv * 300.0) * 120.0 + fract(uTime) * 31.0) - 0.5) * 0.045;

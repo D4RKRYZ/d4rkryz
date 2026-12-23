@@ -9,13 +9,13 @@ import {
   WEBSITE_WORKS,
   BUILD_STEPS,
   WEBSITE_PACKAGES
-} from './studio-data.js?v=8.0';
-import { initBlendSeams, initScrollChoreography } from './blend-engine.js?v=8.0';
-import { initHeroShader } from './webgl-hero.js?v=8.0';
-import { initEmberBurn } from './ember-burn.js?v=8.0';
-import { initFlowVortex, initFooterSmoke } from './flow-vortex.js?v=8.0';
-import { initApproachPetals } from './motion-frames.js?v=8.0';
-import { initSmoothScroll } from './smooth-scroll.js?v=8.0';
+} from './studio-data.js?v=8.1';
+import { initBlendSeams, initScrollChoreography } from './blend-engine.js?v=8.1';
+import { initHeroShader } from './webgl-hero.js?v=8.1';
+import { initEmberBurn } from './ember-burn.js?v=8.1';
+import { initFlowVortex, initFooterSmoke } from './flow-vortex.js?v=8.1';
+import { initApproachPetals } from './motion-frames.js?v=8.1';
+import { initSmoothScroll } from './smooth-scroll.js?v=8.1';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
