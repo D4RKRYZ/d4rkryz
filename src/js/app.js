@@ -81,7 +81,10 @@ function initCyberCursor() {
   window.addEventListener(
     'pointermove',
     (e) => {
-      if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      if (e.pointerType !== 'mouse' || window.innerWidth < 960) {
+        root.classList.remove('is-visible');
+        return;
+      }
       tx = e.clientX;
       ty = e.clientY;
       root.classList.add('is-visible');
@@ -94,6 +97,7 @@ function initCyberCursor() {
     { passive: true }
   );
 
+  window.addEventListener('touchstart', () => root.classList.remove('is-visible'), { passive: true });
   document.addEventListener('pointerleave', () => root.classList.remove('is-visible'), { passive: true });
 }
 
@@ -121,9 +125,9 @@ function initNavigationAndProgress() {
     }
 
     let current = sections[0]?.link;
-    const probe = scrollY + window.innerHeight * 0.34;
+    const threshold = Math.min(220, window.innerHeight * 0.28);
     for (const s of sections) {
-      if (s.el.offsetTop <= probe) current = s.link;
+      if (s.el.getBoundingClientRect().top <= threshold) current = s.link;
     }
     navLinks.forEach((l) => l.classList.toggle('is-active', l === current));
   }
@@ -194,12 +198,12 @@ function initHeroInteractions() {
   }
 
   const audioBtn = document.getElementById('audio-toggle');
-  const audioLabel = document.getElementById('audio-label');
+  const audioState = document.getElementById('audio-state');
   audioBtn?.addEventListener('click', async () => {
     const on = await audio.toggle();
     audioBtn.classList.toggle('is-on', on);
     audioBtn.setAttribute('aria-pressed', String(on));
-    if (audioLabel) audioLabel.textContent = on ? 'AUDIO ON' : 'AUDIO OFF';
+    if (audioState) audioState.textContent = on ? 'ON' : 'OFF';
   });
 }
 
@@ -307,11 +311,18 @@ function initArmory() {
   const statBLabel = document.getElementById('armory-stat-b-label');
   const statBVal = document.getElementById('armory-stat-b-val');
   const wireStackEl = document.getElementById('armory-stack-wire');
+  const compareEl = document.getElementById('armory-compare');
+  const compareRange = document.getElementById('compare-range');
+  const compareBrand = document.getElementById('compare-brand');
   const listEl = document.getElementById('armory-list');
   const summaryEl = document.getElementById('armory-active-summary');
   const stackEl = document.getElementById('armory-active-stack');
   const openDossierBtn = document.getElementById('armory-open-dossier');
   const buildSimilarBtn = document.getElementById('armory-build-similar');
+
+  compareRange?.addEventListener('input', () => {
+    if (compareEl) compareEl.style.setProperty('--compare', `${compareRange.value}%`);
+  });
 
   function setView(view) {
     state.armoryView = view;
@@ -340,6 +351,7 @@ function initArmory() {
     if (urlEl) urlEl.textContent = `https://${work.urlLabel}`;
     if (badgeEl) badgeEl.textContent = work.uiBadge;
     if (headlineEl) headlineEl.textContent = work.uiHeadline;
+    if (compareBrand) compareBrand.textContent = work.client;
     if (statALabel) statALabel.textContent = work.uiStatA.label;
     if (statAVal) statAVal.textContent = work.uiStatA.val;
     if (statBLabel) statBLabel.textContent = work.uiStatB.label;
@@ -905,11 +917,21 @@ function initClocksAndReveals() {
   updateClocks();
   setInterval(updateClocks, 1000);
 
-  const reveals = document.querySelectorAll('.reveal');
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
   if (reducedMotion || !('IntersectionObserver' in window)) {
     reveals.forEach((el) => el.classList.add('is-in'));
     return;
   }
+
+  const revealVisible = () => {
+    const vh = window.innerHeight || 900;
+    for (const el of reveals) {
+      if (el.classList.contains('is-in')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.top <= vh + 140) el.classList.add('is-in');
+    }
+  };
+
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -919,9 +941,11 @@ function initClocksAndReveals() {
         }
       }
     },
-    { threshold: 0.12 }
+    { threshold: 0.02, rootMargin: '0px 0px 140px 0px' }
   );
   reveals.forEach((el) => io.observe(el));
+  window.addEventListener('scroll', revealVisible, { passive: true });
+  revealVisible();
 }
 
 /* ==========================================================================

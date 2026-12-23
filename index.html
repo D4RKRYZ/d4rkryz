@@ -97,7 +97,7 @@
       <div class="header-actions">
         <button id="audio-toggle" class="audio-btn chamfer-sm" type="button" aria-pressed="false" aria-label="Toggle studio ambient audio">
           <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span id="audio-label">AUDIO OFF</span>
+          <span id="audio-label"><span class="audio-word-full">AUDIO </span><span id="audio-state">OFF</span></span>
         </button>
         <button class="btn btn--primary btn--sm chamfer-sm header-cta-desktop" type="button" data-open-brief="KATANA · Full Flagship">
           INITIATE →
@@ -111,7 +111,7 @@
     <!-- Mobile Cyber Navigation Overlay -->
     <div id="mobile-nav" class="menu-overlay" aria-hidden="true">
       <div class="menu-overlay__top">
-        <span class="eyebrow"><span class="pulse-dot"></span> NAVIGATION // ダークライズ</span>
+        <span class="eyebrow"><span class="pulse-dot"></span><span>NAVIGATION</span><span class="jp">ダークライズ</span></span>
         <button id="mobile-nav-close" class="modal__close chamfer-sm" type="button">CLOSE [ESC]</button>
       </div>
       <nav class="menu-overlay__links" aria-label="Mobile Navigation">
@@ -257,7 +257,8 @@
             <div class="view-switcher chamfer-sm" role="group" aria-label="Viewport Inspection Mode">
               <button class="armory-view-btn is-active" type="button" data-view="desktop" aria-pressed="true">DESKTOP UI</button>
               <button class="armory-view-btn" type="button" data-view="mobile" aria-pressed="false">MOBILE UI</button>
-              <button class="armory-view-btn" type="button" data-view="wireframe" aria-pressed="false">WIREFRAME SPEC</button>
+              <button class="armory-view-btn" type="button" data-view="wireframe" aria-pressed="false">CAD SPEC</button>
+              <button class="armory-view-btn" type="button" data-view="compare" aria-pressed="false">BEFORE / AFTER</button>
             </div>
           </div>
 
@@ -308,6 +309,35 @@
                       <span class="wire-tag">RENDER // 60–120 FPS</span>
                     </div>
                     <div id="armory-stack-wire" class="wire-tag-row"></div>
+                  </div>
+
+                  <div id="armory-compare" class="mockup-compare">
+                    <div class="compare-before" aria-hidden="true">
+                      <div class="compare-before__nav">
+                        <span id="compare-brand">KUROGANE ROBOTICS</span>
+                        <span class="compare-before__links"><span>Home</span><span>About</span><span>Contact</span></span>
+                      </div>
+                      <div class="compare-before__body">
+                        <span class="compare-before__pill">BEFORE // GENERIC TEMPLATE</span>
+                        <h4>Welcome to Our Official Website</h4>
+                        <p>Standard stock-template layout with slow CMS plugins, flat hierarchy, and zero distinct brand identity.</p>
+                        <span class="compare-before__btn">Learn More</span>
+                      </div>
+                      <div class="compare-before__foot">LCP 4.8s · 19 THIRD-PARTY PLUGINS · GENERIC UI</div>
+                    </div>
+                    <span class="compare-after-tag" aria-hidden="true">AFTER // D4RKRYZ CYBERTECH</span>
+                    <div class="compare-divider" aria-hidden="true">
+                      <span class="compare-handle">⇆</span>
+                    </div>
+                    <input
+                      id="compare-range"
+                      class="compare-range"
+                      type="range"
+                      min="12"
+                      max="88"
+                      value="52"
+                      aria-label="Drag to compare generic template before and D4RKRYZ Cybertech flagship after"
+                    />
                   </div>
                 </div>
               </div>
@@ -544,7 +574,13 @@
           <button class="modal__close chamfer-sm" type="button" data-modal-close>CLOSE [ESC]</button>
         </div>
 
-        <img id="dossier-img" class="dossier__hero-img" src="" alt="" />
+        <img
+          id="dossier-img"
+          class="dossier__hero-img"
+          src="./assets/images/work-kurogane.jpg"
+          alt="KUROGANE ROBOTICS flagship preview"
+          loading="lazy"
+        />
         <p id="dossier-headline" style="font-size: 1.05rem; color: var(--text-light); margin-bottom: 1rem"></p>
         <div id="dossier-stack" class="stack-pills"></div>
         <div id="dossier-sections" class="dossier__grid"></div>
@@ -560,68 +596,73 @@
 
     <!-- MODAL 2: PROJECT INITIATION TERMINAL -->
     <div id="brief-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="brief-title" aria-hidden="true">
-      <div class="modal-panel chamfer">
+      <div class="modal-panel modal-panel--wide chamfer">
         <div class="modal__head">
           <div>
             <div class="eyebrow">
               <span class="pulse-dot" aria-hidden="true"></span>
-              <span>INITIATION TERMINAL // 案件相談</span>
+              <span>INITIATION TERMINAL</span>
+              <span class="jp">案件相談</span>
             </div>
-            <h3 id="brief-title" class="section-title" style="font-size: clamp(1.5rem, 3vw, 2.1rem)">Forge Your Brief</h3>
+            <h3 id="brief-title" class="section-title" style="font-size: clamp(1.45rem, 2.8vw, 2rem)">Forge Your Brief</h3>
           </div>
           <button class="modal__close chamfer-sm" type="button" data-modal-close>CLOSE [ESC]</button>
         </div>
 
-        <form id="brief-form" novalidate>
-          <div id="brief-scope-cards" class="scope-picker" role="radiogroup" aria-label="Select Engagement Scope"></div>
+        <form id="brief-form" class="brief-layout" novalidate>
+          <div>
+            <div id="brief-scope-cards" class="scope-picker" role="radiogroup" aria-label="Select Engagement Scope"></div>
 
-          <div class="chip-row" aria-label="Quick Mission Presets">
-            <button class="chip-btn" type="button" data-chip="Need a distinctive Japanese cybertech visual overhaul.">+ Cybertech Overhaul</button>
-            <button class="chip-btn" type="button" data-chip="Want custom WebGL / interactive 3D showcase.">+ Custom WebGL</button>
-            <button class="chip-btn" type="button" data-chip="Launching a flagship product or hardware brand.">+ Flagship Launch</button>
-            <button class="chip-btn" type="button" data-chip="Migrate off slow CMS to sub-second Cloudflare edge.">+ Edge Migration</button>
-          </div>
+            <div class="chip-row" aria-label="Quick Mission Presets">
+              <button class="chip-btn" type="button" data-chip="Need a distinctive Japanese cybertech visual overhaul.">+ Cybertech Overhaul</button>
+              <button class="chip-btn" type="button" data-chip="Want custom WebGL / interactive 3D showcase.">+ Custom WebGL</button>
+              <button class="chip-btn" type="button" data-chip="Launching a flagship product or hardware brand.">+ Flagship Launch</button>
+              <button class="chip-btn" type="button" data-chip="Migrate off slow CMS to sub-second Cloudflare edge.">+ Edge Migration</button>
+            </div>
 
-          <div class="form-grid">
+            <div class="form-grid">
+              <div class="field">
+                <label for="brief-name">Your Name *</label>
+                <input id="brief-name" type="text" placeholder="Kenji Takahashi" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="brief-email">Email Address *</label>
+                <input id="brief-email" type="email" placeholder="you@company.com" autocomplete="email" required />
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom: 0.9rem">
+              <label for="brief-brand">Brand / Website URL</label>
+              <input id="brief-brand" type="text" placeholder="kurogane.jp or Stealth Brand" />
+            </div>
+
             <div class="field">
-              <label for="brief-name">Your Name *</label>
-              <input id="brief-name" type="text" placeholder="Kenji Takahashi" autocomplete="name" required />
-            </div>
-            <div class="field">
-              <label for="brief-email">Email Address *</label>
-              <input id="brief-email" type="email" placeholder="you@company.com" autocomplete="email" required />
+              <label for="brief-notes">Mission &amp; Aesthetic Notes *</label>
+              <textarea id="brief-notes" rows="3" placeholder="Tell us what you are building, your timeline, and what needs to feel unforgettable."></textarea>
             </div>
           </div>
 
-          <div class="field" style="margin-bottom: 0.9rem">
-            <label for="brief-brand">Brand / Website URL</label>
-            <input id="brief-brand" type="text" placeholder="kurogane.jp or Stealth Brand" />
-          </div>
-
-          <div class="field">
-            <label for="brief-notes">Mission &amp; Aesthetic Notes *</label>
-            <textarea id="brief-notes" rows="3" placeholder="Tell us what you are building, your timeline, and what needs to feel unforgettable."></textarea>
-          </div>
-
-          <div class="readiness">
-            <div class="readiness__head">
-              <span>BRIEF TELEMETRY READINESS</span>
-              <strong id="brief-readiness-label">25%</strong>
+          <div class="brief-console chamfer-sm">
+            <div class="readiness" style="margin-top: 0">
+              <div class="readiness__head">
+                <span>BRIEF TELEMETRY READINESS</span>
+                <strong id="brief-readiness-label">25%</strong>
+              </div>
+              <div class="readiness__track">
+                <div id="brief-readiness-bar" class="readiness__fill"></div>
+              </div>
             </div>
-            <div class="readiness__track">
-              <div id="brief-readiness-bar" class="readiness__fill"></div>
+
+            <pre id="brief-preview" class="brief-preview"></pre>
+
+            <div class="brief-actions">
+              <button id="brief-copy-btn" class="btn btn--primary btn--sm chamfer-sm" type="button">COPY BRIEF</button>
+              <button id="brief-download-btn" class="btn btn--ghost btn--sm chamfer-sm" type="button">DOWNLOAD .TXT</button>
+              <a id="brief-mailto-btn" class="btn btn--ghost btn--sm chamfer-sm" href="mailto:hello@d4rkryz.studio">OPEN EMAIL DRAFT →</a>
             </div>
+
+            <div id="brief-status" class="brief-status" role="status" aria-live="polite"></div>
           </div>
-
-          <pre id="brief-preview" class="brief-preview"></pre>
-
-          <div class="brief-actions">
-            <button id="brief-copy-btn" class="btn btn--primary btn--sm chamfer-sm" type="button">COPY BRIEF</button>
-            <button id="brief-download-btn" class="btn btn--ghost btn--sm chamfer-sm" type="button">DOWNLOAD .TXT</button>
-            <a id="brief-mailto-btn" class="btn btn--ghost btn--sm chamfer-sm" href="mailto:hello@d4rkryz.studio">OPEN EMAIL DRAFT →</a>
-          </div>
-
-          <div id="brief-status" class="brief-status" role="status" aria-live="polite"></div>
         </form>
       </div>
     </div>

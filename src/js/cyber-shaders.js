@@ -451,9 +451,10 @@ export function initCyberTsubaForge(canvas) {
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
-    // Vertical cyber-optical particle stream
-    const streamX = w * 0.47 + ptr.x * 22;
-    const maxR = Math.min(w * 0.26, 320);
+    // Vertical cyber-optical particle stream (spans full width cleanly on mobile too)
+    const isMobile = w < 768;
+    const streamX = isMobile ? w * 0.5 + ptr.x * 16 : w * 0.47 + ptr.x * 22;
+    const maxR = isMobile ? w * 0.48 : Math.min(w * 0.26, 320);
     for (let i = 0; i < COUNT; i++) {
       const o = i * 5;
       let ht = pts[o];
@@ -464,7 +465,7 @@ export function initCyberTsubaForge(canvas) {
         pts[o + 1] += dt * (0.4 + ht * 1.1) * cam.speed;
       }
       const a = pts[o + 1];
-      const r = (Math.pow(1 - ht, 1.7) * maxR + 18) * pts[o + 2];
+      const r = (Math.pow(1 - ht, isMobile ? 1.15 : 1.7) * maxR + (isMobile ? 28 : 18)) * pts[o + 2];
       const px = streamX + Math.cos(a) * r;
       const py = ht * (h + 30) - 15;
       const alpha = pts[o + 4] * (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(a)));
@@ -486,13 +487,18 @@ export function initCyberTsubaForge(canvas) {
       ctx.lineTo(x2, h);
       ctx.stroke();
     };
-    drawBeam(w * 0.44, w * (0.44 + cam.tilt * 0.4), 'rgba(0, 240, 255, 0.55)');
-    drawBeam(w * 0.465, w * (0.51 + cam.tilt * 0.7), 'rgba(157, 92, 255, 0.42)');
+    if (isMobile) {
+      drawBeam(w * 0.14, w * (0.14 + cam.tilt * 0.25), 'rgba(0, 240, 255, 0.36)');
+      drawBeam(w * 0.86, w * (0.86 + cam.tilt * 0.35), 'rgba(157, 92, 255, 0.34)');
+    } else {
+      drawBeam(w * 0.44, w * (0.44 + cam.tilt * 0.4), 'rgba(0, 240, 255, 0.55)');
+      drawBeam(w * 0.465, w * (0.51 + cam.tilt * 0.7), 'rgba(157, 92, 255, 0.42)');
+    }
 
     // 3D Projected Samurai Cyber-Tsuba Geometry
-    const cx = w < 900 ? w * 0.34 : w * 0.23;
-    const cy = h * 0.52;
-    const sc = (Math.min(w, h) / 760) * cam.scale;
+    const cx = isMobile ? w * 0.5 : w < 960 ? w * 0.34 : w * 0.23;
+    const cy = isMobile ? h * 0.3 : h * 0.52;
+    const sc = (Math.min(w, h) / (isMobile ? 480 : 760)) * cam.scale;
     const rx = cam.rotX + ptr.y * 0.25 + Math.sin(time * 0.35) * 0.05;
     const ry = cam.rotY + time * 0.22 + ptr.x * 0.32;
     const fov = 760;

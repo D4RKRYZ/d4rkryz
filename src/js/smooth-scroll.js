@@ -132,7 +132,7 @@ export function initSmoothScroll() {
     { passive: true, signal: ac.signal }
   );
 
-  // Smooth anchor links
+  // Smooth anchor links with fixed-header breathing offset
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener(
       'click',
@@ -142,8 +142,9 @@ export function initSmoothScroll() {
         const targetEl = document.querySelector(href);
         if (!targetEl) return;
         e.preventDefault();
+        const headerOffset = href === '#hero' || href === '#forge' ? 0 : 88;
         currentY = window.scrollY;
-        targetY = clamp(targetEl.getBoundingClientRect().top + window.scrollY);
+        targetY = clamp(targetEl.getBoundingClientRect().top + window.scrollY - headerOffset);
         start();
       },
       { signal: ac.signal }
