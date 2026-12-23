@@ -34,7 +34,7 @@ export default {
       }
       const resp = Response.json({
         studio: 'D4RKRYZ',
-        version: '7.1',
+        version: '7.2',
         theme: 'neo-edo-sumi-cyan',
         status: 'nominal',
         runtime: 'cloudflare-workers'

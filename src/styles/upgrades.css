@@ -869,14 +869,14 @@ section[id] {
   pointer-events: auto;
 }
 .hud[data-polarity='dark']:not(.is-hidden-brand) {
-  background: rgba(5, 8, 17, 0.96);
+  background: #050811;
   color: #eef4ff;
-  border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.18);
 }
 .hud[data-polarity='light']:not(.is-hidden-brand) {
-  background: rgba(239, 243, 249, 0.97);
+  background: #eff3f9;
   color: #070d1a;
-  border-bottom: 1px solid rgba(7, 13, 26, 0.14);
+  border-bottom: 1px solid rgba(7, 13, 26, 0.15);
   box-shadow: 0 6px 24px rgba(7, 13, 26, 0.08);
 }
 .hud[data-polarity='light'] .hud-brand,
@@ -1347,26 +1347,35 @@ body.modal-open .studio-cursor {
     padding: 0.34rem 0.56rem;
   }
   .manifesto-header {
-    padding-top: 4.5rem;
+    padding-top: 4.8rem;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.3rem;
+    gap: 0.45rem;
   }
   .manifesto-header .manifesto-edition-label {
     text-align: left !important;
     font-size: 0.62rem;
+    line-height: 1.5;
+  }
+  .manifesto-header .manifesto-edition-label strong {
+    display: block;
   }
   .change-ribbon {
-    width: 124px;
-    height: 124px;
+    width: auto;
+    height: auto;
+    right: 1rem;
+    bottom: 1rem;
+    overflow: visible;
   }
   .change-ribbon-strip {
-    right: -36px;
-    bottom: 28px;
-    width: 168px;
-    padding: 0.32rem 0;
+    position: static;
+    transform: none !important;
+    width: auto;
+    padding: 0.38rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 240, 255, 0.42);
   }
   .change-ribbon-text {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
   }
 }

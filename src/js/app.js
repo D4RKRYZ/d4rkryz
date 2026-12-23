@@ -166,7 +166,7 @@ function initPolarityAndChapterRail() {
     .filter((item) => Boolean(item.el));
 
   function sync() {
-    const probeY = 52;
+    const probeY = 76;
     let activePolarity = 'dark';
     for (const sec of sections) {
       const rect = sec.getBoundingClientRect();
