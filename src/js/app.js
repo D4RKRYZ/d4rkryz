@@ -825,6 +825,7 @@ function initOverlays() {
     menuOverlay.inert = !open;
     menuBtn.classList.toggle('is-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('menu-is-open', open);
     audio.accentShift();
     syncBodyLock();
     if (open) menuOverlay.querySelector('a')?.focus();

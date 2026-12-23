@@ -862,22 +862,74 @@ section[id] {
   color: #04060c;
 }
 
-/* Solid Crisp HUD Controls (Zero Underlying Bleed-Through) */
+/* Solid Crisp HUD Controls & Scrolled Polarity Bar (Zero Bleed-Through / High Contrast) */
+.hud:not(.is-hidden-brand) {
+  padding-top: 0.72rem;
+  padding-bottom: 0.72rem;
+  pointer-events: auto;
+}
+.hud[data-polarity='dark']:not(.is-hidden-brand) {
+  background: rgba(5, 8, 17, 0.96);
+  color: #eef4ff;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+}
+.hud[data-polarity='light']:not(.is-hidden-brand) {
+  background: rgba(239, 243, 249, 0.97);
+  color: #070d1a;
+  border-bottom: 1px solid rgba(7, 13, 26, 0.14);
+  box-shadow: 0 6px 24px rgba(7, 13, 26, 0.08);
+}
+.hud[data-polarity='light'] .hud-brand,
+.hud[data-polarity='light'] .hud-script,
+.hud[data-polarity='light'] .hud-tagline {
+  color: #070d1a;
+}
+
 .hud[data-polarity='dark'] .sound-btn,
 .hud[data-polarity='dark'] .menu-pill {
-  background: rgba(5, 8, 17, 0.94);
-  border-color: rgba(0, 240, 255, 0.32);
+  background: rgba(5, 8, 17, 0.95);
+  border-color: rgba(0, 240, 255, 0.42);
+  color: #eef4ff;
 }
 .hud[data-polarity='light'] .sound-btn,
 .hud[data-polarity='light'] .menu-pill {
-  background: rgba(244, 248, 253, 0.96);
-  border-color: rgba(7, 13, 26, 0.28);
-  color: var(--text-dark);
+  background: rgba(244, 248, 253, 0.98);
+  border-color: rgba(7, 13, 26, 0.34);
+  color: #070d1a;
+}
+.hud .menu-pill:hover {
+  background: var(--cyan) !important;
+  border-color: var(--cyan) !important;
+  color: #04060c !important;
 }
 .sound-btn,
 .menu-pill {
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+/* Keep HUD CLOSE pill strictly above open Ink-Flood Menu so pointer clicks never get blocked */
+body.menu-is-open .hud {
+  z-index: 95;
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+  color: #eef4ff !important;
+}
+body.menu-is-open .hud .hud-brand,
+body.menu-is-open .hud .hud-script,
+body.menu-is-open .hud .hud-tagline {
+  color: #eef4ff !important;
+}
+body.menu-is-open .hud .menu-pill.is-open {
+  background: var(--cyan) !important;
+  border-color: var(--cyan) !important;
+  color: #04060c !important;
+}
+body.menu-is-open .hud .sound-btn {
+  background: rgba(5, 8, 17, 0.95) !important;
+  border-color: rgba(0, 240, 255, 0.42) !important;
+  color: #eef4ff !important;
 }
 
 /* Harmonize warm red accents in legacy v4 studio prints cleanly with Midnight Indigo & Cyan */
@@ -993,13 +1045,19 @@ section[id] {
   border: 1px solid rgba(0, 240, 255, 0.24);
 }
 .case-mode-btn {
+  background: transparent;
+  border: 0;
   padding: 0.42rem 0.78rem;
   font-family: var(--font-mono);
   font-size: 0.66rem;
   letter-spacing: 0.1em;
-  color: var(--text-light-muted);
+  color: #a6b9d8;
   white-space: nowrap;
+  cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+.case-mode-btn:hover {
+  color: #ffffff;
 }
 .case-mode-btn.is-active {
   background: var(--cyan);
@@ -1287,5 +1345,28 @@ body.modal-open .studio-cursor {
   .works-pill {
     font-size: 0.62rem;
     padding: 0.34rem 0.56rem;
+  }
+  .manifesto-header {
+    padding-top: 4.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+  .manifesto-header .manifesto-edition-label {
+    text-align: left !important;
+    font-size: 0.62rem;
+  }
+  .change-ribbon {
+    width: 124px;
+    height: 124px;
+  }
+  .change-ribbon-strip {
+    right: -36px;
+    bottom: 28px;
+    width: 168px;
+    padding: 0.32rem 0;
+  }
+  .change-ribbon-text {
+    font-size: 1.4rem;
   }
 }
