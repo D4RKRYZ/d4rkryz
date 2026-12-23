@@ -465,7 +465,9 @@ export function initCyberTsubaForge(canvas) {
         pts[o + 1] += dt * (0.4 + ht * 1.1) * cam.speed;
       }
       const a = pts[o + 1];
-      const r = (Math.pow(1 - ht, isMobile ? 1.15 : 1.7) * maxR + (isMobile ? 28 : 18)) * pts[o + 2];
+      const r = isMobile
+        ? (0.28 + 0.72 * pts[o + 2]) * maxR
+        : (Math.pow(1 - ht, 1.7) * maxR + 18) * pts[o + 2];
       const px = streamX + Math.cos(a) * r;
       const py = ht * (h + 30) - 15;
       const alpha = pts[o + 4] * (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(a)));

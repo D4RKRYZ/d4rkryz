@@ -11,14 +11,14 @@ import {
   BLADE_PILLARS,
   FORGE_PHASES,
   CYBER_SCOPES
-} from './studio-data.js';
+} from './studio-data.js?v=5.2';
 import {
   initCyberHeroWebGL,
   initKatanaBladeCanvas,
   initCyberTsubaForge
-} from './cyber-shaders.js';
-import { initSmoothScroll } from './smooth-scroll.js';
-import { StudioAudio } from './audio-synth.js';
+} from './cyber-shaders.js?v=5.2';
+import { initSmoothScroll } from './smooth-scroll.js?v=5.2';
+import { StudioAudio } from './audio-synth.js?v=5.2';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
